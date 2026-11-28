@@ -118,9 +118,11 @@ public class CherryCakeMailService {
             helper.setSubject(email.subject());
             helper.setText(email.text(), email.html());
 
-            ClassPathResource logo = new ClassPathResource(LOGO_RESOURCE_PATH);
-            if (logo.exists()) {
-                helper.addInline("cherryLogo", logo, "image/png");
+            if (email.html().contains("cid:cherryLogo")) {
+                ClassPathResource logo = new ClassPathResource(LOGO_RESOURCE_PATH);
+                if (logo.exists()) {
+                    helper.addInline("cherryLogo", logo, "image/png");
+                }
             }
 
             sender.send(mimeMessage);

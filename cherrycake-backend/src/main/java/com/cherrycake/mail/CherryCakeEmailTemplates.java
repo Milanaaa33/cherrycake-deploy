@@ -71,7 +71,7 @@ public final class CherryCakeEmailTemplates {
                 + infoRow("!", "Didn't request this code?",
                         "Someone entered your email on Cherry Cake. If this wasn't you, you can safely ignore this message — your account remains protected.");
 
-        String html = wrapDarkShell(preheader, "SECURITY &amp; ACCESS", hero, detailsBox + cta, infoRows);
+        String html = wrapDarkShell(preheader, "SECURITY &amp; ACCESS", logoSrc(baseUrl), hero, detailsBox + cta, infoRows);
 
         String text = "Your Cherry Cake sign-in code: " + code
                 + "\n\nAccount: " + email
@@ -85,7 +85,8 @@ public final class CherryCakeEmailTemplates {
 
     public static RenderedEmail orderConfirmation(OrderEmailDetails details, String appUrl) {
         OrderResponse order = details.order();
-        String accountUrl = normalizeBaseUrl(appUrl) + "/account";
+        String baseUrl = normalizeBaseUrl(appUrl);
+        String accountUrl = baseUrl + "/account";
         String customerName = order.customer().name();
         String customerPhone = order.customer().phone();
         String customerEmail = order.customer().email();
@@ -235,7 +236,7 @@ public final class CherryCakeEmailTemplates {
                                 + "\" style=\"color:#fdf2f5;text-decoration:none;\">" + escapeHtml(customerEmail)
                                 + "</a></strong> to view your full order receipt and history on any device.");
 
-        String html = wrapDarkShell(preheader, "ORDER RECEIPT", hero, detailsBox + receiptSection + cta, infoRows);
+        String html = wrapDarkShell(preheader, "ORDER RECEIPT", logoSrc(baseUrl), hero, detailsBox + receiptSection + cta, infoRows);
 
         StringBuilder text = new StringBuilder();
         text.append("Thank you for your Cherry Cake order, ").append(customerName).append("!\n\n")
@@ -277,6 +278,7 @@ public final class CherryCakeEmailTemplates {
     private static String wrapDarkShell(
             String preheader,
             String eyebrow,
+            String logoSrc,
             String heroContent,
             String bodyContent,
             String infoRows) {
@@ -305,7 +307,7 @@ public final class CherryCakeEmailTemplates {
                 + "              <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"margin-bottom:20px;\">"
                 + "                <tr>"
                 + "                  <td style=\"width:36px;vertical-align:middle;\">"
-                + "                    <img src=\"cid:cherryLogo\" width=\"34\" height=\"34\" alt=\"Cherry Cake\" style=\"display:block;border:0;border-radius:8px;\" />"
+                + "                    <img src=\"" + logoSrc + "\" width=\"34\" height=\"34\" alt=\"Cherry Cake\" style=\"display:block;border:0;border-radius:8px;\" />"
                 + "                  </td>"
                 + "                  <td style=\"padding-left:10px;vertical-align:middle;\">"
                 + "                    <div style=\"font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;color:#fdf2f5;line-height:1.1;\">Cherry Cake</div>"
@@ -332,7 +334,7 @@ public final class CherryCakeEmailTemplates {
                 + "              <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">"
                 + "                <tr>"
                 + "                  <td style=\"width:24px;vertical-align:middle;\">"
-                + "                    <img src=\"cid:cherryLogo\" width=\"20\" height=\"20\" alt=\"Cherry Cake\" style=\"display:block;border:0;border-radius:4px;\" />"
+                + "                    <img src=\"" + logoSrc + "\" width=\"20\" height=\"20\" alt=\"Cherry Cake\" style=\"display:block;border:0;border-radius:4px;\" />"
                 + "                  </td>"
                 + "                  <td style=\"padding-left:8px;vertical-align:middle;font-size:11px;color:#b894a3;\">"
                 + "&copy; 2026 Cherry Cake &middot; Artisan Bakery &amp; Café"
@@ -452,6 +454,13 @@ public final class CherryCakeEmailTemplates {
                 + "  <td style=\"padding:4px 0;text-align:right;font-size:13px;font-weight:600;color:" + valueColor + ";white-space:nowrap;\">"
                 + escapeHtml(value) + "</td>"
                 + "</tr>";
+    }
+
+    private static String logoSrc(String baseUrl) {
+        if (baseUrl != null && baseUrl.startsWith("https://")) {
+            return escapeHtml(baseUrl + "/android-chrome-192x192.png");
+        }
+        return "cid:cherryLogo";
     }
 
     private static String normalizeBaseUrl(String appUrl) {
