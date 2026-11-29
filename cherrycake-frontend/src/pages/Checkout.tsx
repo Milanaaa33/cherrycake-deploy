@@ -19,6 +19,7 @@ type CheckoutForm = {
   phone: string;
   email: string;
   orderDate: string;
+  comment: string;
 };
 
 type CalculatedItem = {
@@ -112,6 +113,7 @@ export default function Checkout() {
     phone: '',
     email: signedInEmail ?? '',
     orderDate: todayString(),
+    comment: '',
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState('');
@@ -358,6 +360,7 @@ export default function Checkout() {
           email: form.email.trim(),
         },
         orderDate: timingMode === 'now' ? todayString() : form.orderDate,
+        comment: form.comment.trim() || undefined,
         // The backend requires fulfillmentType whenever a point, zone or time slot is sent.
         fulfillmentType: deliveryType === 'delivery' ? 'DELIVERY' : 'PICKUP',
         ...(deliveryType === 'delivery'
@@ -471,6 +474,14 @@ export default function Checkout() {
                     type="email"
                     readOnly={Boolean(signedInEmail)}
                     hint={signedInEmail ? <>{t('checkout.signedInHint', 'Signed in with this email')} · <Link to="/account">{t('checkout.changeEmail', 'Change')}</Link></> : undefined}
+                  />
+                  <Field
+                    id="checkout-comment"
+                    label={t('checkout.comment', 'Comment (optional)')}
+                    value={form.comment}
+                    onChange={(v) => update('comment', v)}
+                    placeholder={t('checkout.commentPlaceholder', 'Cake inscription, gate code, or delivery note...')}
+                    wide
                   />
                 </div>
               </div>

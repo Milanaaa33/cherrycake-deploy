@@ -93,6 +93,15 @@ class SeedDataTests {
                 + "WHERE LOWER(table_name) IN ('seed_modifiers', 'seed_product_kinds')")).isZero();
     }
 
+    @Test
+    void seedsSixMonthHistoricalOrdersAcrossCoreRegions() {
+        assertThat(count("SELECT COUNT(*) FROM orders WHERE order_number LIKE 'CC-2026-0000%'")).isEqualTo(30);
+        assertThat(jdbc.queryForList(
+                "SELECT DISTINCT r.code FROM orders o JOIN regions r ON r.id = o.region_id "
+                        + "WHERE o.order_number LIKE 'CC-2026-0000%' ORDER BY r.code",
+                String.class)).containsExactly("CHN", "GEO", "KAZ", "UKR", "UZB");
+    }
+
     private int count(String sql) {
         return jdbc.queryForObject(sql, Integer.class);
     }

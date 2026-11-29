@@ -125,6 +125,7 @@ public class OrderService {
         order.setPickupPointId(fulfillment.pickupPointId());
         order.setDeliveryZoneId(fulfillment.deliveryZoneId());
         order.setTimeSlotId(fulfillment.timeSlotId());
+        order.setComment(request.comment() == null || request.comment().isBlank() ? null : request.comment().trim());
 
         List<CalculateCartResponse.Item> pricedItems = calculated.items();
         for (int i = 0; i < pricedItems.size(); i++) {
@@ -272,6 +273,7 @@ public class OrderService {
                 order.getFulfillmentType(),
                 order.getPickupPointId(),
                 order.getDeliveryZoneId(),
-                order.getTimeSlotId());
+                order.getTimeSlotId(),
+                order.getComment());
     }
 }
