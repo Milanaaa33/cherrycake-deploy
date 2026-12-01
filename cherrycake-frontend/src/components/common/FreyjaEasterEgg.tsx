@@ -9,6 +9,18 @@ import artCelestialGrid from "../../assets/quest/art-celestial-grid.jpg";
 import artCaucasusPines from "../../assets/quest/art-caucasus-pines.jpg";
 import artCodePeaks from "../../assets/quest/art-code-peaks.jpg";
 
+const SECRET_MODAL_SEQUENCE = ["KeyI", "KeyW", "KeyA", "KeyL", "KeyY", "KeyM"] as const;
+const SECRET_MODAL_LETTERS = ["I", "W", "A", "L", "Y", "M"] as const;
+const SECRET_SEQUENCE_TIMEOUT_MS = 5000;
+const MODIFIER_KEYS = new Set(["Control", "Shift", "Alt", "Meta"]);
+
+function matchesSecretStep(e: KeyboardEvent, stepIdx: number): boolean {
+  if (e.code) {
+    return e.code === SECRET_MODAL_SEQUENCE[stepIdx];
+  }
+  return e.key?.toUpperCase() === SECRET_MODAL_LETTERS[stepIdx];
+}
+
 interface Chapter {
   id: number;
   tag: string;
@@ -319,7 +331,59 @@ Atunci care este rostul acestei vieți și pentru ce să mai trăiești?
 Ни силы страшней, ни прекрасней нет в мире, чем Любовь,
 Она ранит, но и дарит душе небесный покров.
 И если сердце не знает, кого ему нежно хранить,
-Тогда в чём смысл этой жизни и зачем дальше жить?`,
+Тогда в чём смысл этой жизни и зачем дальше жить?
+
+— ✦ —
+
+Пусть сотни столетий легли между нами,
+И дух мой, о свет, остаётся в плену, -
+И в свете, и в тьме, и под злыми ветрами
+Сквозь вечность люблю я тебя лишь одну.
+
+Скажи, не встречались ли мы в мирозданье,
+В других измереньях, где время - лишь прах?
+Быть может, пылали в едином сиянье,
+Храня всю надежду в горячих руках?
+
+А может, я странником, тихо, незримо,
+Звал имя твоё в беспросветной глуши,
+А ты безмятежно скользила всё мимо,
+Не видя огня одинокой души?
+
+А может быть, было всё вовсе иначе,
+И в каждой из жизней, в счастливый наш час,
+Ты, чувств не тая, без тревоги и плача,
+Меня выбирала, как я, и не раз!
+
+Пусть в этой судьбе нам разлука осталась,
+Ни зла, ни обиды в душе не таю:
+Мне чужды неволя, упрёки и жалость,
+Я светлой любовью свободу дарю.
+
+Без просьб и причин, как заря золотая,
+Что свет проливает с высоких вершин,
+Пусть сердце твоё мне шепнёт, не скрывая:
+"Из тысяч миров мне он дорог один".
+
+И если в неведомой, солнечной дали
+Отступит навеки глухая зима,
+Не я позову сквозь туманы печали -
+Отыщешь меня ты на свете сама.
+
+Зачем разделять то, что было и будет,
+Зачем забывать нашу прошлую жизнь…
+Клянусь, и грядущее нас не погубит!
+Ты только за душу покрепче держись…
+
+И в этой, и в прошлой, и в будущей жизнях
+Мы были и будем с тобою всегда!
+И пусть исчезают эпохи и люди,
+Моя ты навеки! Моя ты жена…
+
+Пусть ветер нас гонит, к разлуке толкая,
+Пусть дом наш с тобой затерялся во снах,
+Сквозь призму судьбы на ушедшее глядя,
+Друг друга мы встретим в грядущих веках!`,
     choices: [
       { text: "Сохранить этот свет в сердце и вернуться в реальность ✨", nextChapter: 0 },
     ],
@@ -363,6 +427,7 @@ export const FreyjaEasterEgg: React.FC = () => {
   const pausedMediaRef = useRef<{ el: HTMLMediaElement; vol: number }[]>([]);
   const isClosingRef = useRef(false);
   const keyBufferRef = useRef("");
+  const secretSeqRef = useRef<{ index: number; lastAt: number }>({ index: 0, lastAt: 0 });
   const boxRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   // Background Audio Lifecycle & Crossfade
@@ -522,6 +587,7 @@ export const FreyjaEasterEgg: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Escape handling
       if (e.key === "Escape") {
+        secretSeqRef.current = { index: 0, lastAt: 0 };
         if (isKeyModalOpen) {
           setIsKeyModalOpen(false);
           return;
@@ -532,8 +598,11 @@ export const FreyjaEasterEgg: React.FC = () => {
         }
       }
 
-      const target = e.target as HTMLElement;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)
+      ) {
         return;
       }
 
@@ -561,12 +630,60 @@ export const FreyjaEasterEgg: React.FC = () => {
         }
       }
 
-      keyBufferRef.current = (keyBufferRef.current + e.key.toLowerCase()).slice(-10);
-      if (targetCodes.some((code) => keyBufferRef.current.endsWith(code))) {
-        setIsKeyModalOpen(false);
-        setIsQuestOpen(true);
-        setCurrentChapterIndex(0);
-        keyBufferRef.current = "";
+      if (!isQuestOpen && !isKeyModalOpen && !e.repeat && !MODIFIER_KEYS.has(e.key)) {
+        const now = Date.now();
+        if (
+          secretSeqRef.current.index > 0 &&
+          now - secretSeqRef.current.lastAt > SECRET_SEQUENCE_TIMEOUT_MS
+        ) {
+          secretSeqRef.current = { index: 0, lastAt: 0 };
+        }
+
+        const isStartTrigger =
+          e.ctrlKey && e.shiftKey && !e.altKey && !e.metaKey && matchesSecretStep(e, 0);
+        const step = secretSeqRef.current.index;
+
+        if (step === 0) {
+          if (isStartTrigger) {
+            e.preventDefault();
+            secretSeqRef.current = { index: 1, lastAt: now };
+            return;
+          }
+        } else if (!e.altKey && !e.metaKey && matchesSecretStep(e, step)) {
+          if (e.ctrlKey || e.shiftKey || step === SECRET_MODAL_SEQUENCE.length - 1) {
+            e.preventDefault();
+          }
+          const nextIndex = step + 1;
+          if (nextIndex === SECRET_MODAL_SEQUENCE.length) {
+            secretSeqRef.current = { index: 0, lastAt: 0 };
+            keyBufferRef.current = "";
+            setBoxes(["", "", "", "", "", ""]);
+            setHasError(false);
+            setErrorMessage("");
+            setIsKeyModalOpen(true);
+            return;
+          }
+          secretSeqRef.current = { index: nextIndex, lastAt: now };
+          return;
+        } else {
+          secretSeqRef.current = isStartTrigger
+            ? { index: 1, lastAt: now }
+            : { index: 0, lastAt: 0 };
+          if (isStartTrigger) {
+            e.preventDefault();
+            return;
+          }
+        }
+      }
+
+      if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.length === 1) {
+        keyBufferRef.current = (keyBufferRef.current + e.key.toLowerCase()).slice(-10);
+        if (targetCodes.some((code) => keyBufferRef.current.endsWith(code))) {
+          setIsKeyModalOpen(false);
+          setIsQuestOpen(true);
+          setCurrentChapterIndex(0);
+          keyBufferRef.current = "";
+        }
       }
     };
 
@@ -682,44 +799,6 @@ export const FreyjaEasterEgg: React.FC = () => {
 
   return (
     <>
-      {/* Redesigned Noir Velvet Floating Trigger Button in Bottom-Right Corner (Icon only, no text) */}
-      {!isQuestOpen && !isKeyModalOpen && (
-        <button
-          type="button"
-          className="cc-freyja-floating-trigger"
-          onClick={() => {
-            setBoxes(["", "", "", "", "", ""]);
-            setHasError(false);
-            setErrorMessage("");
-            setIsKeyModalOpen(true);
-          }}
-          title={easterEgg.keyTriggerTooltip || "Secret Cipher Key"}
-          aria-label={easterEgg.keyTitle}
-        >
-          <span className="cc-freyja-trigger-icon-wrap" aria-hidden="true">
-            <svg
-              className="cc-freyja-trigger-key-icon"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              {/* Antique royal skeleton key: ornate bow at top, straight vertical shaft, classic cut teeth */}
-              <circle cx="12" cy="6" r="4.5" />
-              <circle cx="12" cy="6" r="1.5" fill="currentColor" />
-              <line x1="12" y1="10.5" x2="12" y2="21.5" />
-              <line x1="12" y1="16.5" x2="16" y2="16.5" />
-              <line x1="12" y1="19.5" x2="15" y2="19.5" />
-            </svg>
-            <span className="cc-freyja-trigger-pulse-dot" />
-          </span>
-        </button>
-      )}
-
       {/* Noir Key Input Popup Modal */}
       {isKeyModalOpen && (
         <div
