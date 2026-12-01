@@ -48,27 +48,26 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/admin")
 @Tag(name = "Admin", description = "Catalog, prices, availability, regions and roles. VIEWER reads, STAFF edits prices and stock, ADMIN edits everything")
-@ApiResponse(responseCode = "401", description = "Missing or expired session token",
-        content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-@ApiResponse(responseCode = "403", description = "The role does not allow this action",
-        content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-public class AdminController {
-
+@ApiResponse(responseCode = "401", description = "Missing or expired session token", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+@ApiResponse(responseCode = "403", description = "The role does not allow this action", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+public class AdminController
+{
     private static final String AUTH = "Authorization";
-
     private final AdminCatalogService admin;
     private final AuthService auth;
 
-    public AdminController(AdminCatalogService admin, AuthService auth) {
+    public AdminController(AdminCatalogService admin, AuthService auth)
+    {
         this.admin = admin;
         this.auth = auth;
     }
 
-    // ---------------------------------------------------------------- categories
+    // === categories ===
 
     @GetMapping("/categories")
     @Operation(summary = "Categories with product counts (VIEWER)")
-    public List<AdminCategoryResponse> getCategories(@RequestHeader(value = AUTH, required = false) String token) {
+    public List<AdminCategoryResponse> getCategories(@RequestHeader(value = AUTH, required = false) String token)
+    {
         auth.requireRole(token, Role.VIEWER);
         return admin.getCategories();
     }
@@ -76,19 +75,25 @@ public class AdminController {
     @PostMapping("/categories")
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Create a category (ADMIN)")
-    public AdminCategoryResponse createCategory(
-            @RequestHeader(value = AUTH, required = false) String token,
-            @Valid @RequestBody CategoryRequest request) {
+    public AdminCategoryResponse createCategory
+    (
+        @RequestHeader(value = AUTH, required = false) String token,
+        @Valid @RequestBody CategoryRequest request
+    )
+    {
         auth.requireRole(token, Role.ADMIN);
         return admin.createCategory(request);
     }
 
     @PutMapping("/categories/{id}")
     @Operation(summary = "Rename or reorder a category (ADMIN)")
-    public AdminCategoryResponse updateCategory(
-            @RequestHeader(value = AUTH, required = false) String token,
-            @PathVariable Long id,
-            @Valid @RequestBody CategoryRequest request) {
+    public AdminCategoryResponse updateCategory
+    (
+        @RequestHeader(value = AUTH, required = false) String token,
+        @PathVariable Long id,
+        @Valid @RequestBody CategoryRequest request
+    )
+    {
         auth.requireRole(token, Role.ADMIN);
         return admin.updateCategory(id, request);
     }
@@ -96,18 +101,23 @@ public class AdminController {
     @DeleteMapping("/categories/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Delete an empty category (ADMIN)")
-    @ApiResponse(responseCode = "409", description = "The category still has products",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    public void deleteCategory(@RequestHeader(value = AUTH, required = false) String token, @PathVariable Long id) {
+    @ApiResponse(responseCode = "409", description = "The category still has products", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    public void deleteCategory
+    (
+        @RequestHeader(value = AUTH, required = false) String token,
+        @PathVariable Long id
+    )
+    {
         auth.requireRole(token, Role.ADMIN);
         admin.deleteCategory(id);
     }
 
-    // ---------------------------------------------------------------- products
+    // === products ===
 
     @GetMapping("/products")
     @Operation(summary = "All products with their price and availability in every region (VIEWER)")
-    public List<AdminProductResponse> getProducts(@RequestHeader(value = AUTH, required = false) String token) {
+    public List<AdminProductResponse> getProducts(@RequestHeader(value = AUTH, required = false) String token)
+    {
         auth.requireRole(token, Role.VIEWER);
         return admin.getProducts();
     }
@@ -115,19 +125,25 @@ public class AdminController {
     @PostMapping("/products")
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Create a product; it gets the same CU price in every region (ADMIN)")
-    public AdminProductResponse createProduct(
-            @RequestHeader(value = AUTH, required = false) String token,
-            @Valid @RequestBody ProductRequest request) {
+    public AdminProductResponse createProduct
+    (
+        @RequestHeader(value = AUTH, required = false) String token,
+        @Valid @RequestBody ProductRequest request
+    )
+    {
         auth.requireRole(token, Role.ADMIN);
         return admin.createProduct(request);
     }
 
     @PutMapping("/products/{id}")
     @Operation(summary = "Edit a product's category, name, description and photo (ADMIN)")
-    public AdminProductResponse updateProduct(
-            @RequestHeader(value = AUTH, required = false) String token,
-            @PathVariable Long id,
-            @Valid @RequestBody ProductRequest request) {
+    public AdminProductResponse updateProduct
+    (
+        @RequestHeader(value = AUTH, required = false) String token,
+        @PathVariable Long id,
+        @Valid @RequestBody ProductRequest request
+    )
+    {
         auth.requireRole(token, Role.ADMIN);
         return admin.updateProduct(id, request);
     }
@@ -135,69 +151,87 @@ public class AdminController {
     @DeleteMapping("/products/{id}")
     @Operation(summary = "Delete a product; a product that was ever ordered is hidden instead (ADMIN)")
     @ApiResponse(responseCode = "200", description = "deleted=true when removed, false when only hidden")
-    public Map<String, Boolean> deleteProduct(
-            @RequestHeader(value = AUTH, required = false) String token, @PathVariable Long id) {
+    public Map<String, Boolean> deleteProduct
+    (
+        @RequestHeader(value = AUTH, required = false) String token,
+        @PathVariable Long id
+    )
+    {
         auth.requireRole(token, Role.ADMIN);
         return Map.of("deleted", admin.deleteProduct(id));
     }
 
-    // ---------------------------------------------------------------- prices and availability
+    // === prices and availability ===
 
     @PutMapping("/products/{id}/prices/{regionCode}")
     @Operation(summary = "Set the CU price and availability of a product in one region (STAFF)")
-    public AdminProductResponse updatePrice(
-            @RequestHeader(value = AUTH, required = false) String token,
-            @PathVariable Long id,
-            @PathVariable String regionCode,
-            @Valid @RequestBody PriceRequest request) {
+    public AdminProductResponse updatePrice
+    (
+        @RequestHeader(value = AUTH, required = false) String token,
+        @PathVariable Long id,
+        @PathVariable String regionCode,
+        @Valid @RequestBody PriceRequest request
+    )
+    {
         auth.requireRole(token, Role.STAFF);
         return admin.updatePrice(id, regionCode, request);
     }
 
     @PatchMapping("/products/{id}/availability/{regionCode}")
     @Operation(summary = "Mark a product in or out of stock in one region (STAFF)")
-    public AdminProductResponse updateAvailability(
-            @RequestHeader(value = AUTH, required = false) String token,
-            @PathVariable Long id,
-            @PathVariable String regionCode,
-            @Valid @RequestBody AvailabilityRequest request) {
+    public AdminProductResponse updateAvailability
+    (
+        @RequestHeader(value = AUTH, required = false) String token,
+        @PathVariable Long id,
+        @PathVariable String regionCode,
+        @Valid @RequestBody AvailabilityRequest request
+    )
+    {
         auth.requireRole(token, Role.STAFF);
         return admin.updateAvailability(id, regionCode, request);
     }
 
-    // ---------------------------------------------------------------- regions
+    // === regions ===
 
     @GetMapping("/regions")
     @Operation(summary = "Regions with VAT and exchange rates (VIEWER)")
-    public List<AdminRegionResponse> getRegions(@RequestHeader(value = AUTH, required = false) String token) {
+    public List<AdminRegionResponse> getRegions(@RequestHeader(value = AUTH, required = false) String token)
+    {
         auth.requireRole(token, Role.VIEWER);
         return admin.getRegions();
     }
 
     @PutMapping("/regions/{code}")
     @Operation(summary = "Change a region's VAT rate (fraction) and exchange rate (ADMIN)")
-    public AdminRegionResponse updateRegion(
-            @RequestHeader(value = AUTH, required = false) String token,
-            @PathVariable String code,
-            @Valid @RequestBody RegionRequest request) {
+    public AdminRegionResponse updateRegion
+    (
+        @RequestHeader(value = AUTH, required = false) String token,
+        @PathVariable String code,
+        @Valid @RequestBody RegionRequest request
+    )
+    {
         auth.requireRole(token, Role.ADMIN);
         return admin.updateRegion(code, request);
     }
 
-    // ---------------------------------------------------------------- users and roles
+    // === users and roles ===
 
     @GetMapping("/users")
     @Operation(summary = "Emails with an assigned role (VIEWER)")
-    public List<UserRoleResponse> getUserRoles(@RequestHeader(value = AUTH, required = false) String token) {
+    public List<UserRoleResponse> getUserRoles(@RequestHeader(value = AUTH, required = false) String token)
+    {
         auth.requireRole(token, Role.VIEWER);
         return admin.getUserRoles();
     }
 
     @PutMapping("/users")
     @Operation(summary = "Assign ADMIN, STAFF or VIEWER to an email (ADMIN)")
-    public UserRoleResponse setUserRole(
-            @RequestHeader(value = AUTH, required = false) String token,
-            @Valid @RequestBody UserRoleRequest request) {
+    public UserRoleResponse setUserRole
+    (
+        @RequestHeader(value = AUTH, required = false) String token,
+        @Valid @RequestBody UserRoleRequest request
+    )
+    {
         AuthenticatedUser actor = auth.requireRole(token, Role.ADMIN);
         return admin.setUserRole(request, actor.email());
     }
@@ -205,8 +239,12 @@ public class AdminController {
     @DeleteMapping("/users/{email}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Remove an email's role; it becomes a plain customer again (ADMIN)")
-    public void deleteUserRole(
-            @RequestHeader(value = AUTH, required = false) String token, @PathVariable String email) {
+    public void deleteUserRole
+    (
+        @RequestHeader(value = AUTH, required = false) String token,
+        @PathVariable String email
+    )
+    {
         AuthenticatedUser actor = auth.requireRole(token, Role.ADMIN);
         admin.deleteUserRole(email, actor.email());
     }

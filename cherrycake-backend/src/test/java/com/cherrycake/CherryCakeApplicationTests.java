@@ -6,9 +6,8 @@ import org.springframework.test.context.ActiveProfiles;
 
 @SpringBootTest
 @ActiveProfiles("test")
-class CherryCakeApplicationTests {
-
+class CherryCakeApplicationTests
+{
     @Test
-    void contextLoads() {
-    }
+    void contextLoads() {}
 }

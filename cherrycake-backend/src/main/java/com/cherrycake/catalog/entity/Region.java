@@ -11,63 +11,39 @@ import java.math.RoundingMode;
 
 @Entity
 @Table(name = "regions")
-public class Region {
-
+public class Region
+{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String code;
-
     private String name;
-
     @Column(name = "currency_code")
     private String currencyCode;
-
     @Column(name = "currency_symbol")
     private String currencySymbol;
-
     @Column(name = "vat_rate")
     private BigDecimal vatRate;
-
     @Column(name = "exchange_rate")
     private BigDecimal exchangeRate;
 
-    protected Region() {
-    }
+    protected Region() {}
 
-    /**
-     * Converts an amount in conventional units to this region's currency.
-     */
-    public BigDecimal toLocalCurrency(BigDecimal conventionalUnits) {
-        return conventionalUnits.multiply(exchangeRate).setScale(2, RoundingMode.HALF_UP);
-    }
+    // Converts an amount in conventional units to this region's currency.
+    public BigDecimal toLocalCurrency(BigDecimal conventionalUnits)
+    { return conventionalUnits.multiply(exchangeRate).setScale(2, RoundingMode.HALF_UP); }
 
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
 
-    public String getCode() {
-        return code;
-    }
+    public String getCode() { return code; }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
 
-    public String getCurrencyCode() {
-        return currencyCode;
-    }
+    public String getCurrencyCode() { return currencyCode; }
 
-    public String getCurrencySymbol() {
-        return currencySymbol;
-    }
+    public String getCurrencySymbol() { return currencySymbol; }
 
-    public BigDecimal getVatRate() {
-        return vatRate;
-    }
+    public BigDecimal getVatRate() { return vatRate; }
 
-    public BigDecimal getExchangeRate() {
-        return exchangeRate;
-    }
+    public BigDecimal getExchangeRate() { return exchangeRate; }
 }

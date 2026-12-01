@@ -22,44 +22,32 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api")
 @Tag(name = "Fulfillment", description = "Pickup points, delivery zones and time slots for checkout")
-public class FulfillmentController {
-
+public class FulfillmentController
+{
     private final FulfillmentService fulfillmentService;
 
-    public FulfillmentController(FulfillmentService fulfillmentService) {
-        this.fulfillmentService = fulfillmentService;
-    }
+    public FulfillmentController(FulfillmentService fulfillmentService) { this.fulfillmentService = fulfillmentService; }
 
     @GetMapping("/pickup-points")
     @Operation(summary = "Open pickup points of a region")
     @ApiResponse(responseCode = "200", description = "Pickup points")
-    @ApiResponse(responseCode = "400", description = "Region is missing",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    @ApiResponse(responseCode = "404", description = "Unknown region",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    public List<PickupPointResponse> getPickupPoints(@Parameter(example = "UZB") @RequestParam String region) {
-        return fulfillmentService.getPickupPoints(region);
-    }
+    @ApiResponse(responseCode = "400", description = "Region is missing", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Unknown region", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    public List<PickupPointResponse> getPickupPoints(@Parameter(example = "UZB") @RequestParam String region)
+    { return fulfillmentService.getPickupPoints(region); }
 
     @GetMapping("/delivery-zones")
     @Operation(summary = "Delivery zones of a region with the delivery price in the region's currency")
     @ApiResponse(responseCode = "200", description = "Delivery zones, cheapest first")
-    @ApiResponse(responseCode = "400", description = "Region is missing",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    @ApiResponse(responseCode = "404", description = "Unknown region",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    public List<DeliveryZoneResponse> getDeliveryZones(@Parameter(example = "UZB") @RequestParam String region) {
-        return fulfillmentService.getDeliveryZones(region);
-    }
+    @ApiResponse(responseCode = "400", description = "Region is missing", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Unknown region", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    public List<DeliveryZoneResponse> getDeliveryZones(@Parameter(example = "UZB") @RequestParam String region)
+    { return fulfillmentService.getDeliveryZones(region); }
 
     @GetMapping("/time-slots")
     @Operation(summary = "Time slots of a date with the places left")
     @ApiResponse(responseCode = "200", description = "All slots of the day; full ones have isAvailable = false")
-    @ApiResponse(responseCode = "400", description = "Date is missing, malformed or in the past",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    public List<TimeSlotResponse> getTimeSlots(
-            @Parameter(example = "2026-12-31") @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-            LocalDate date) {
-        return fulfillmentService.getTimeSlots(date);
-    }
+    @ApiResponse(responseCode = "400", description = "Date is missing, malformed or in the past", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    public List<TimeSlotResponse> getTimeSlots(@Parameter(example = "2026-12-31") @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date)
+    { return fulfillmentService.getTimeSlots(date); }
 }

@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -eu
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+JAR_PATH="$SCRIPT_DIR/target/hrafnavik.jar"
+if [ ! -f "$JAR_PATH" ]; then
+  (cd "$SCRIPT_DIR" && mvn -q package -DskipTests)
+fi
+exec java -jar "$JAR_PATH" "$@"

@@ -19,63 +19,96 @@ import org.springframework.transaction.annotation.Transactional;
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 @Transactional
-class BookingControllerTests {
-    @Autowired private MockMvc mvc;
-    @Autowired private JdbcTemplate jdbc;
+class BookingControllerTests
+{
+    @Autowired
+    private MockMvc mvc;
+    @Autowired
+    private JdbcTemplate jdbc;
 
     @Test
-    void createsBookingUsingNestedCustomerContract() throws Exception {
-        Long slotId = jdbc.queryForObject("SELECT id FROM time_slots ORDER BY start_time LIMIT 1", Long.class);
+    void createsBookingUsingNestedCustomerContract() throws Exception
+    {
+        Long slotId = jdbc.queryForObject
+        (
+            "SELECT id FROM time_slots ORDER BY start_time LIMIT 1",
+            Long.class
+        );
         String body = """
-                {"date":"%s","timeSlotId":%d,"guestsCount":4,
-                 "customer":{"name":"Test Customer","phone":"+995555123456","email":"test@example.com"},
-                 "region":"GEO"}
-                """.formatted(LocalDate.now().plusDays(2), slotId);
-
+            {"date":"%s","timeSlotId":%d,"guestsCount":4,
+             "customer":{"name":"Test Customer","phone":"+995555123456","email":"test@example.com"},
+             "region":"GEO"}
+            """.formatted
+        (
+            LocalDate.now().plusDays(2),
+            slotId
+        );
         mvc.perform(post("/api/bookings").contentType(MediaType.APPLICATION_JSON).content(body))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.bookingNumber").isNotEmpty())
-                .andExpect(jsonPath("$.tableNumber").isNumber())
-                .andExpect(jsonPath("$.date").value(LocalDate.now().plusDays(2).toString()))
-                .andExpect(jsonPath("$.guestsCount").value(4));
-
-        org.junit.jupiter.api.Assertions.assertEquals(1,
-                jdbc.queryForObject("SELECT COUNT(*) FROM bookings", Integer.class));
+        .andExpect(status().isCreated())
+        .andExpect(jsonPath("$.bookingNumber").isNotEmpty())
+        .andExpect(jsonPath("$.tableNumber").isNumber())
+        .andExpect(jsonPath("$.date").value(LocalDate.now().plusDays(2).toString()))
+        .andExpect(jsonPath("$.guestsCount").value(4));
+        org.junit.jupiter.api.Assertions.assertEquals
+        (
+            1,
+            jdbc.queryForObject("SELECT COUNT(*) FROM bookings", Integer.class)
+        );
     }
 
     @Test
-    void rejectsPastDateAndInvalidGuestCount() throws Exception {
-        Long slotId = jdbc.queryForObject("SELECT id FROM time_slots ORDER BY start_time LIMIT 1", Long.class);
+    void rejectsPastDateAndInvalidGuestCount() throws Exception
+    {
+        Long slotId = jdbc.queryForObject
+        (
+            "SELECT id FROM time_slots ORDER BY start_time LIMIT 1",
+            Long.class
+        );
         String pastDate = """
-                {"date":"%s","timeSlotId":%d,"guestsCount":2,
-                 "customer":{"name":"Test","phone":"+995555123456","email":"test@example.com"}}
-                """.formatted(LocalDate.now().minusDays(1), slotId);
+            {"date":"%s","timeSlotId":%d,"guestsCount":2,
+             "customer":{"name":"Test","phone":"+995555123456","email":"test@example.com"}}
+            """.formatted
+        (
+            LocalDate.now().minusDays(1),
+            slotId
+        );
         mvc.perform(post("/api/bookings").contentType(MediaType.APPLICATION_JSON).content(pastDate))
-                .andExpect(status().isBadRequest());
-
+        .andExpect(status().isBadRequest());
         String invalidGuests = """
-                {"date":"%s","timeSlotId":%d,"guestsCount":13,
-                 "customer":{"name":"Test","phone":"+995555123456","email":"test@example.com"}}
-                """.formatted(LocalDate.now().plusDays(1), slotId);
+            {"date":"%s","timeSlotId":%d,"guestsCount":13,
+             "customer":{"name":"Test","phone":"+995555123456","email":"test@example.com"}}
+            """.formatted
+        (
+            LocalDate.now().plusDays(1),
+            slotId
+        );
         mvc.perform(post("/api/bookings").contentType(MediaType.APPLICATION_JSON).content(invalidGuests))
-                .andExpect(status().isBadRequest());
+        .andExpect(status().isBadRequest());
     }
 
     @Test
-    void returnsConflictWhenNoTableCanFitTheGuests() throws Exception {
-        Long slotId = jdbc.queryForObject("SELECT id FROM time_slots ORDER BY start_time LIMIT 1", Long.class);
+    void returnsConflictWhenNoTableCanFitTheGuests() throws Exception
+    {
+        Long slotId = jdbc.queryForObject
+        (
+            "SELECT id FROM time_slots ORDER BY start_time LIMIT 1",
+            Long.class
+        );
         String body = """
-                {"date":"%s","timeSlotId":%d,"guestsCount":12,
-                 "customer":{"name":"Test Customer","phone":"+995555123456","email":"test@example.com"},
-                 "region":"GEO"}
-                """.formatted(LocalDate.now().plusDays(3), slotId);
-
+            {"date":"%s","timeSlotId":%d,"guestsCount":12,
+             "customer":{"name":"Test Customer","phone":"+995555123456","email":"test@example.com"},
+             "region":"GEO"}
+            """.formatted
+        (
+            LocalDate.now().plusDays(3),
+            slotId
+        );
         mvc.perform(post("/api/bookings").contentType(MediaType.APPLICATION_JSON).content(body))
-                .andExpect(status().isCreated());
+        .andExpect(status().isCreated());
         mvc.perform(post("/api/bookings").contentType(MediaType.APPLICATION_JSON).content(body))
-                .andExpect(status().isCreated());
+        .andExpect(status().isCreated());
         mvc.perform(post("/api/bookings").contentType(MediaType.APPLICATION_JSON).content(body))
-                .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.status").value(409));
+        .andExpect(status().isConflict())
+        .andExpect(jsonPath("$.status").value(409));
     }
 }

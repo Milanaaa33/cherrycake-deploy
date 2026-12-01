@@ -9,29 +9,19 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "modifiers")
-public class Modifier {
-
+public class Modifier
+{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     @Column(name = "group_id")
     private Long groupId;
-
     private String name;
+    protected Modifier() {}
 
-    protected Modifier() {
-    }
+    public Long getId() { return id; }
 
-    public Long getId() {
-        return id;
-    }
+    public Long getGroupId() { return groupId; }
 
-    public Long getGroupId() {
-        return groupId;
-    }
-
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
 }

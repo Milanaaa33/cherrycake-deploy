@@ -10,15 +10,13 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "delivery_zones")
-public class DeliveryZone {
-
+public class DeliveryZone
+{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     @Column(name = "region_id", nullable = false)
     private Long regionId;
-
     @Column(name = "name", nullable = false, length = 100)
     private String name;
 
@@ -29,26 +27,15 @@ public class DeliveryZone {
     @Column(name = "is_available", nullable = false)
     private boolean available;
 
-    protected DeliveryZone() {
-    }
+    protected DeliveryZone() {}
 
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
 
-    public Long getRegionId() {
-        return regionId;
-    }
+    public Long getRegionId() { return regionId; }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
 
-    public BigDecimal getDeliveryFee() {
-        return deliveryFee;
-    }
+    public BigDecimal getDeliveryFee() { return deliveryFee; }
 
-    public boolean isAvailable() {
-        return available;
-    }
+    public boolean isAvailable() { return available; }
 }

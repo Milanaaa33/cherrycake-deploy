@@ -11,43 +11,28 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "modifier_groups")
-public class ModifierGroup {
-
+public class ModifierGroup
+{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     @Column(name = "product_id")
     private Long productId;
-
     private String name;
-
     @Enumerated(EnumType.STRING)
     private ModifierType type;
-
     @Column(name = "is_required")
     private boolean required;
 
-    protected ModifierGroup() {
-    }
+    protected ModifierGroup() {}
 
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
 
-    public Long getProductId() {
-        return productId;
-    }
+    public Long getProductId() { return productId; }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
 
-    public ModifierType getType() {
-        return type;
-    }
+    public ModifierType getType() { return type; }
 
-    public boolean isRequired() {
-        return required;
-    }
+    public boolean isRequired() { return required; }
 }

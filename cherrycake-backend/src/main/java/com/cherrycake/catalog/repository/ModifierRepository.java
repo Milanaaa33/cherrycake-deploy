@@ -5,7 +5,5 @@ import java.util.Collection;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface ModifierRepository extends JpaRepository<Modifier, Long> {
-
-    List<Modifier> findByGroupIdInOrderById(Collection<Long> groupIds);
-}
+public interface ModifierRepository extends JpaRepository<Modifier, Long>
+{ List<Modifier> findByGroupIdInOrderById(Collection<Long> groupIds); }

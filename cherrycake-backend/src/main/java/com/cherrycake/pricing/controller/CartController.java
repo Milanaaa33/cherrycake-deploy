@@ -21,16 +21,19 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/cart")
 @Tag(name = "Cart", description = "Cart totals calculated by the server")
-public class CartController {
-
+public class CartController
+{
     private final CartCalculationService cartCalculationService;
     private final FulfillmentService fulfillmentService;
     private final CatalogService catalogService;
 
-    public CartController(
-            CartCalculationService cartCalculationService,
-            FulfillmentService fulfillmentService,
-            CatalogService catalogService) {
+    public CartController
+    (
+        CartCalculationService cartCalculationService,
+        FulfillmentService fulfillmentService,
+        CatalogService catalogService
+    )
+    {
         this.cartCalculationService = cartCalculationService;
         this.fulfillmentService = fulfillmentService;
         this.catalogService = catalogService;
@@ -39,18 +42,18 @@ public class CartController {
     @PostMapping("/calculate")
     @Operation(summary = "Calculate cart lines, VAT, discount and total in the region's currency")
     @ApiResponse(responseCode = "200", description = "Calculated cart")
-    @ApiResponse(responseCode = "400", description = "Missing region, empty cart, invalid quantity or modifiers",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    @ApiResponse(responseCode = "404", description = "Unknown region, product or delivery zone",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    @ApiResponse(responseCode = "409", description = "Product is out of stock",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    public CalculateCartResponse calculate(@Valid @RequestBody CalculateCartRequest request) {
-        if (request.deliveryZoneId() == null) {
+    @ApiResponse(responseCode = "400", description = "Missing region, empty cart, invalid quantity or modifiers", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Unknown region, product or delivery zone", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "Product is out of stock", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    public CalculateCartResponse calculate(@Valid @RequestBody CalculateCartRequest request)
+    {
+        if (request.deliveryZoneId() == null)
             return cartCalculationService.calculate(request);
-        }
-        BigDecimal deliveryFee = fulfillmentService.getDeliveryFee(
-                request.deliveryZoneId(), catalogService.getRegion(request.region()));
+        BigDecimal deliveryFee = fulfillmentService.getDeliveryFee
+        (
+            request.deliveryZoneId(),
+            catalogService.getRegion(request.region())
+        );
         return cartCalculationService.calculate(request, deliveryFee);
     }
 }
