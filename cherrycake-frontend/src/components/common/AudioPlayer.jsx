@@ -41,8 +41,9 @@ export function AudioPlayer() {
   const bar1Ref = useRef(null);
   const bar2Ref = useRef(null);
   const bar3Ref = useRef(null);
-  const hasInteractedRef = useRef(false);
-  const startPlaybackRef = useRef(null);
+  // Temporarily commented out for presentation so music does not auto-play on first click/open.
+  // const hasInteractedRef = useRef(false);
+  // const startPlaybackRef = useRef(null);
 
   // Load playlist from JSON
   useEffect(() => {
@@ -212,26 +213,26 @@ export function AudioPlayer() {
     }, 50);
   };
 
-  useEffect(() => {
-    startPlaybackRef.current = startPlayback;
-  });
-
-  // User's requirement: music on VITE must start automatically when user first clicks on the page
-  useEffect(() => {
-    const handleFirstClick = () => {
-      if (!hasInteractedRef.current) {
-        hasInteractedRef.current = true;
-        if (audioRef.current && audioRef.current.paused) {
-          startPlaybackRef.current?.();
-        }
-      }
-    };
-
-    document.addEventListener('click', handleFirstClick, { once: true });
-    return () => {
-      document.removeEventListener('click', handleFirstClick);
-    };
-  }, []);
+  // Temporarily commented out for presentation so music does not auto-play on first click/open.
+  // useEffect(() => {
+  //   startPlaybackRef.current = startPlayback;
+  // });
+  //
+  // useEffect(() => {
+  //   const handleFirstClick = () => {
+  //     if (!hasInteractedRef.current) {
+  //       hasInteractedRef.current = true;
+  //       if (audioRef.current && audioRef.current.paused) {
+  //         startPlaybackRef.current?.();
+  //       }
+  //     }
+  //   };
+  //
+  //   document.addEventListener('click', handleFirstClick, { once: true });
+  //   return () => {
+  //     document.removeEventListener('click', handleFirstClick);
+  //   };
+  // }, []);
 
   // Clean up on unmount
   useEffect(() => {

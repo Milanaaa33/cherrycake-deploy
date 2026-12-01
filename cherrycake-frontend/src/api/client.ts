@@ -14,7 +14,7 @@ declare module "axios" {
 // In development Vite proxies /api to the backend (see vite.config.ts).
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || "/api",
-  timeout: 10000,
+  timeout: 65000,
 });
 
 // Endpoints that read the session token: orders, the signed-in user, sign-out, the admin panel and reports.

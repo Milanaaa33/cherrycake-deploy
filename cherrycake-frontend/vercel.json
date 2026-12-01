@@ -1,1 +1,45 @@
-{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]} 
+{
+  "cleanUrls": false,
+  "headers": [
+    {
+      "source": "/(.*).html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://thecherrycake.onrender.com/api/:path*"
+    },
+    {
+      "source": "/v3/api-docs",
+      "destination": "https://thecherrycake.onrender.com/v3/api-docs"
+    },
+    {
+      "source": "/v3/api-docs/:path*",
+      "destination": "https://thecherrycake.onrender.com/v3/api-docs/:path*"
+    },
+    {
+      "source": "/swagger-ui",
+      "destination": "/swagger.html"
+    },
+    {
+      "source": "/((?!assets|api|v3|swagger|mockups|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

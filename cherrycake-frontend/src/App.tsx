@@ -26,6 +26,7 @@ import SakuraBackground from './components/common/SakuraBackground';
 import AudioPlayer from './components/common/AudioPlayer';
 import CartDrawer from './components/common/CartDrawer';
 import AboutHoursModal from './components/common/AboutHoursModal';
+import IntroLoader from './components/common/IntroLoader';
 import { FreyjaEasterEgg } from './components/common/FreyjaEasterEgg';
 
 // Loaded on demand: the About page carries three.js and the globe, the admin panel is for staff only.
@@ -111,6 +112,7 @@ export default function App() {
 
   return (
     <div className="cc-app">
+      <IntroLoader />
       <SakuraBackground />
       <Header />
 

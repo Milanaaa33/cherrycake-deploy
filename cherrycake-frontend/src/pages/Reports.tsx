@@ -191,16 +191,10 @@ export default function Reports() {
         <h2>{t('reports.title', 'Reports')}</h2>
       </div>
 
-      <div
-        style={{
-          display: 'grid',
-          gap: 16,
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-        }}
-      >
+      <div className="cc-reports-kpi-grid">
         {kpis.map(([label, value]) => (
-          <Card key={label} title={label}>
-            <strong style={{ fontSize: 28 }}>{value}</strong>
+          <Card key={label} title={label} className="cc-reports-kpi-card">
+            <strong className="cc-reports-kpi-value">{value}</strong>
           </Card>
         ))}
       </div>
@@ -221,9 +215,9 @@ export default function Reports() {
             <input
               id="report-start-date"
               type="date"
+              className="cc-reports-date-input"
               value={startDate}
               onChange={(event) => setStartDate(event.target.value)}
-              style={{ minHeight: 44, padding: 12, border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)' }}
             />
           </div>
           <div style={{ display: 'grid', gap: 6 }}>
@@ -231,9 +225,9 @@ export default function Reports() {
             <input
               id="report-end-date"
               type="date"
+              className="cc-reports-date-input"
               value={endDate}
               onChange={(event) => setEndDate(event.target.value)}
-              style={{ minHeight: 44, padding: 12, border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)' }}
             />
           </div>
           <Select
