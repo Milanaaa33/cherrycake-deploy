@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Hrafnavik: Format Current Java File",
+      "type": "shell",
+      "command": "${workspaceFolder}/tools/hrafnavik/hrafnavik.cmd",
+      "args": ["${file}"],
+      "group": "build",
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Hrafnavik: Format Backend (All Java)",
+      "type": "shell",
+      "command": "${workspaceFolder}/tools/hrafnavik/hrafnavik.cmd",
+      "args": ["${workspaceFolder}/cherrycake-backend/src"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Hrafnavik: Check Backend Formatting",
+      "type": "shell",
+      "command": "${workspaceFolder}/tools/hrafnavik/hrafnavik.cmd",
+      "args": ["--check", "${workspaceFolder}/cherrycake-backend/src"],
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -9,8 +9,8 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-public interface OrderRepository extends JpaRepository<Order, Long> {
-
+public interface OrderRepository extends JpaRepository<Order, Long>
+{
     Optional<Order> findByOrderNumber(String orderNumber);
 
     // Newest first; items are loaded together with the orders to avoid one query per order.
@@ -18,6 +18,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     List<Order> findByClientIdOrderByCreatedAtDescIdDesc(String clientId);
 
     // History of a signed-in customer: orders with their email plus orders made in this browser.
+
     // Pass "" (never a stored id) instead of null for clientId, null would match every order without an owner.
     @EntityGraph(attributePaths = "items")
     List<Order> findByEmailIgnoreCaseOrderByCreatedAtDescIdDesc(String email);
@@ -28,10 +29,12 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     // Adds earlier guest orders (no owner yet) with the same email and phone to a browser's history.
     @Modifying(flushAutomatically = true, clearAutomatically = true)
-    @Query(value = "UPDATE orders SET client_id = :clientId "
-            + "WHERE client_id IS NULL AND LOWER(email) = LOWER(:email) AND phone = :phone",
-            nativeQuery = true)
-    int claimUnownedOrders(@Param("clientId") String clientId,
-            @Param("email") String email,
-            @Param("phone") String phone);
+    @Query(value = "UPDATE orders SET client_id = :clientId " +
+    "WHERE client_id IS NULL AND LOWER(email) = LOWER(:email) AND phone = :phone", nativeQuery = true)
+    int claimUnownedOrders
+    (
+        @Param("clientId") String clientId,
+        @Param("email") String email,
+        @Param("phone") String phone
+    );
 }

@@ -319,16 +319,6 @@ html[data-reveal-ready="true"] .cc-reveal.is-visible {
   transform: translateY(-2px);
 }
 
-@media (max-width: 600px) {
-  .audio-bar {
-    animation: ccPageEnter 420ms var(--ease-silk) 150ms both;
-  }
-
-  .audio-bar:hover {
-    transform: translateX(50%) translateY(-2px);
-  }
-}
-
 /* --------------------------------------------------------------------------
    5. MENU & CARDS
    -------------------------------------------------------------------------- */

@@ -28,85 +28,161 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
  * go through {@link ResponseEntityExceptionHandler} and end up in {@link #handleExceptionInternal}.
  */
 @RestControllerAdvice
-public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
-
+public class GlobalExceptionHandler extends ResponseEntityExceptionHandler
+{
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
-
     private static final String VALIDATION_FAILED = "Validation failed";
 
     @ExceptionHandler(ApiException.class)
-    public ResponseEntity<ErrorResponse> handleApiException(ApiException ex, HttpServletRequest request) {
-        if (ex instanceof TooManyRequestsException tooMany && tooMany.getRetryAfterSeconds() != null) {
+    public ResponseEntity<ErrorResponse> handleApiException(ApiException ex, HttpServletRequest request)
+    {
+        if (ex instanceof TooManyRequestsException tooMany && tooMany.getRetryAfterSeconds() != null)
+        {
             return ResponseEntity.status(ex.getStatus())
-                    .header(HttpHeaders.RETRY_AFTER, String.valueOf(tooMany.getRetryAfterSeconds()))
-                    .body(ErrorResponse.of(ex.getStatus().value(), ex.getMessage(), List.of(), request.getRequestURI()));
+            .header(HttpHeaders.RETRY_AFTER, String.valueOf(tooMany.getRetryAfterSeconds()))
+            .body
+            (
+                ErrorResponse.of
+                (
+                    ex.getStatus().value(),
+                    ex.getMessage(),
+                    List.of(),
+                    request.getRequestURI()
+                )
+            );
         }
         return build(ex.getStatus(), ex.getMessage(), List.of(), request.getRequestURI());
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
-    public ResponseEntity<ErrorResponse> handleConstraintViolation(
-            ConstraintViolationException ex, HttpServletRequest request) {
-        List<ErrorResponse.FieldError> errors = ex.getConstraintViolations().stream()
-                .map(v -> new ErrorResponse.FieldError(v.getPropertyPath().toString(), v.getMessage()))
-                .toList();
+    public ResponseEntity<ErrorResponse> handleConstraintViolation
+    (
+        ConstraintViolationException ex,
+        HttpServletRequest request
+    )
+    {
+        List<ErrorResponse.FieldError> errors = ex.getConstraintViolations()
+        .stream()
+        .map
+        (
+            v -> new ErrorResponse.FieldError
+            (
+                v.getPropertyPath().toString(),
+                v.getMessage()
+            )
+        )
+        .toList();
         return build(HttpStatus.BAD_REQUEST, VALIDATION_FAILED, errors, request.getRequestURI());
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<ErrorResponse> handleDataIntegrityViolation(
-            DataIntegrityViolationException ex, HttpServletRequest request) {
-        log.warn("Data integrity violation on {}: {}", request.getRequestURI(), ex.getMostSpecificCause().getMessage());
-        return build(HttpStatus.CONFLICT, "Request conflicts with existing data", List.of(), request.getRequestURI());
+    public ResponseEntity<ErrorResponse> handleDataIntegrityViolation
+    (
+        DataIntegrityViolationException ex,
+        HttpServletRequest request
+    )
+    {
+        log.warn
+        (
+            "Data integrity violation on {}: {}",
+            request.getRequestURI(),
+            ex.getMostSpecificCause().getMessage()
+        );
+        return build
+        (
+            HttpStatus.CONFLICT,
+            "Request conflicts with existing data",
+            List.of(),
+            request.getRequestURI()
+        );
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleUnexpected(Exception ex, HttpServletRequest request) {
+    public ResponseEntity<ErrorResponse> handleUnexpected(Exception ex, HttpServletRequest request)
+    {
         log.error("Unexpected error on {}", request.getRequestURI(), ex);
-        return build(HttpStatus.INTERNAL_SERVER_ERROR, "Internal server error", List.of(), request.getRequestURI());
+        return build
+        (
+            HttpStatus.INTERNAL_SERVER_ERROR,
+            "Internal server error",
+            List.of(),
+            request.getRequestURI()
+        );
     }
 
     @Override
-    protected ResponseEntity<Object> handleMethodArgumentNotValid(
-            MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        List<ErrorResponse.FieldError> errors = ex.getBindingResult().getFieldErrors().stream()
-                .map(e -> new ErrorResponse.FieldError(e.getField(), e.getDefaultMessage()))
-                .toList();
+    protected ResponseEntity<Object> handleMethodArgumentNotValid
+    (
+        MethodArgumentNotValidException ex,
+        HttpHeaders headers,
+        HttpStatusCode status,
+        WebRequest request
+    )
+    {
+        List<ErrorResponse.FieldError> errors = ex.getBindingResult()
+        .getFieldErrors()
+        .stream()
+        .map(e -> new ErrorResponse.FieldError(e.getField(), e.getDefaultMessage()))
+        .toList();
         return toObject(build(status, VALIDATION_FAILED, errors, pathOf(request)));
     }
 
     @Override
-    protected ResponseEntity<Object> handleHandlerMethodValidationException(
-            HandlerMethodValidationException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        List<ErrorResponse.FieldError> errors = ex.getAllValidationResults().stream()
-                .flatMap(result -> result.getResolvableErrors().stream()
-                        .map(e -> new ErrorResponse.FieldError(
-                                result.getMethodParameter().getParameterName(), e.getDefaultMessage())))
-                .toList();
+    protected ResponseEntity<Object> handleHandlerMethodValidationException
+    (
+        HandlerMethodValidationException ex,
+        HttpHeaders headers,
+        HttpStatusCode status,
+        WebRequest request
+    )
+    {
+        List<ErrorResponse.FieldError> errors = ex.getAllValidationResults()
+        .stream()
+        .flatMap
+        (
+            result -> result.getResolvableErrors()
+            .stream()
+            .map
+            (
+                e -> new ErrorResponse.FieldError
+                (
+                    result.getMethodParameter().getParameterName(),
+                    e.getDefaultMessage()
+                )
+            )
+        )
+        .toList();
         return toObject(build(status, VALIDATION_FAILED, errors, pathOf(request)));
     }
 
     @Override
-    protected ResponseEntity<Object> handleExceptionInternal(
-            Exception ex, @Nullable Object body, HttpHeaders headers, HttpStatusCode statusCode, WebRequest request) {
-        String message = body instanceof ProblemDetail problem && problem.getDetail() != null
-                ? problem.getDetail()
-                : ex.getMessage();
+    protected ResponseEntity<Object> handleExceptionInternal
+    (
+        Exception ex,
+        @Nullable Object body,
+        HttpHeaders headers,
+        HttpStatusCode statusCode,
+        WebRequest request
+    )
+    {
+        String message = body instanceof ProblemDetail problem && problem.getDetail() != null ? problem.getDetail() : ex.getMessage();
         ErrorResponse error = ErrorResponse.of(statusCode.value(), message, List.of(), pathOf(request));
         return ResponseEntity.status(statusCode).headers(headers).body(error);
     }
 
-    private static ResponseEntity<ErrorResponse> build(
-            HttpStatusCode status, String message, List<ErrorResponse.FieldError> errors, String path) {
-        return ResponseEntity.status(status).body(ErrorResponse.of(status.value(), message, errors, path));
-    }
+    private static ResponseEntity<ErrorResponse> build
+    (
+        HttpStatusCode status,
+        String message,
+        List<ErrorResponse.FieldError> errors,
+        String path
+    )
+    { return ResponseEntity.status(status).body(ErrorResponse.of(status.value(), message, errors, path)); }
 
     @SuppressWarnings("unchecked")
-    private static ResponseEntity<Object> toObject(ResponseEntity<ErrorResponse> response) {
-        return (ResponseEntity<Object>) (ResponseEntity<?>) response;
-    }
+    private static ResponseEntity<Object> toObject(ResponseEntity<ErrorResponse> response)
+    { return (ResponseEntity<Object>) (ResponseEntity<?>) response; }
 
-    private static String pathOf(WebRequest request) {
-        return request instanceof ServletWebRequest servlet ? servlet.getRequest().getRequestURI() : null;
-    }
+    private static String pathOf(WebRequest request)
+    { return request instanceof ServletWebRequest servlet ? servlet.getRequest().getRequestURI() : null; }
 }

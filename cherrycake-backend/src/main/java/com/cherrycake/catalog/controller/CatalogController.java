@@ -21,49 +21,41 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api")
 @Tag(name = "Catalog", description = "Regions, categories and products with prices in the region's currency")
-public class CatalogController {
-
+public class CatalogController
+{
     private final CatalogService catalogService;
 
-    public CatalogController(CatalogService catalogService) {
-        this.catalogService = catalogService;
-    }
+    public CatalogController(CatalogService catalogService) { this.catalogService = catalogService; }
 
     @GetMapping("/regions")
     @Operation(summary = "Regions with currency and VAT rate")
-    public List<RegionResponse> getRegions() {
-        return catalogService.getRegions();
-    }
+    public List<RegionResponse> getRegions() { return catalogService.getRegions(); }
 
     @GetMapping("/categories")
     @Operation(summary = "Categories for the menu tabs")
-    public List<CategoryResponse> getCategories() {
-        return catalogService.getCategories();
-    }
+    public List<CategoryResponse> getCategories() { return catalogService.getCategories(); }
 
     @GetMapping("/products")
     @Operation(summary = "Product cards for a region, optionally filtered by category")
     @ApiResponse(responseCode = "200", description = "Product cards without modifier groups")
-    @ApiResponse(responseCode = "400", description = "Region is missing",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    @ApiResponse(responseCode = "404", description = "Unknown region",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    public List<ProductResponse> getProducts(
-            @Parameter(example = "UZB") @RequestParam String region,
-            @RequestParam(required = false) Long categoryId) {
-        return catalogService.getProducts(region, categoryId);
-    }
+    @ApiResponse(responseCode = "400", description = "Region is missing", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Unknown region", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    public List<ProductResponse> getProducts
+    (
+        @Parameter(example = "UZB") @RequestParam String region,
+        @RequestParam(required = false) Long categoryId
+    )
+    { return catalogService.getProducts(region, categoryId); }
 
     @GetMapping("/products/{id}")
     @Operation(summary = "Product card with modifier groups and prices for a region")
     @ApiResponse(responseCode = "200", description = "Product card with modifier groups")
-    @ApiResponse(responseCode = "400", description = "Region is missing",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    @ApiResponse(responseCode = "404", description = "Unknown region or product",
-            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    public ProductResponse getProduct(
-            @PathVariable Long id,
-            @Parameter(example = "UZB") @RequestParam String region) {
-        return catalogService.getProduct(id, region);
-    }
+    @ApiResponse(responseCode = "400", description = "Region is missing", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "Unknown region or product", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    public ProductResponse getProduct
+    (
+        @PathVariable Long id,
+        @Parameter(example = "UZB") @RequestParam String region
+    )
+    { return catalogService.getProduct(id, region); }
 }

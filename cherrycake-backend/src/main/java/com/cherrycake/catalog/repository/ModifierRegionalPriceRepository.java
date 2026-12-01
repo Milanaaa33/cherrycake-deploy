@@ -5,8 +5,5 @@ import java.util.Collection;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface ModifierRegionalPriceRepository
-        extends JpaRepository<ModifierRegionalPrice, ModifierRegionalPrice.Key> {
-
-    List<ModifierRegionalPrice> findByRegionIdAndModifierIdIn(Long regionId, Collection<Long> modifierIds);
-}
+public interface ModifierRegionalPriceRepository extends JpaRepository<ModifierRegionalPrice, ModifierRegionalPrice.Key>
+{ List<ModifierRegionalPrice> findByRegionIdAndModifierIdIn(Long regionId, Collection<Long> modifierIds); }

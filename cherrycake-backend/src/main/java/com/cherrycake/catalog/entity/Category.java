@@ -9,29 +9,20 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "categories")
-public class Category {
-
+public class Category
+{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String name;
-
     @Column(name = "sort_order")
     private Integer sortOrder;
 
-    protected Category() {
-    }
+    protected Category() {}
 
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
 
-    public Integer getSortOrder() {
-        return sortOrder;
-    }
+    public Integer getSortOrder() { return sortOrder; }
 }

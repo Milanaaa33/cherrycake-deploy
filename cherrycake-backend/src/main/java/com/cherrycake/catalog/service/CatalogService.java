@@ -27,8 +27,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional(readOnly = true)
-public class CatalogService {
-
+public class CatalogService
+{
     private final RegionRepository regionRepository;
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;
@@ -37,14 +37,17 @@ public class CatalogService {
     private final ModifierRepository modifierRepository;
     private final ModifierRegionalPriceRepository modifierRegionalPriceRepository;
 
-    public CatalogService(
-            RegionRepository regionRepository,
-            CategoryRepository categoryRepository,
-            ProductRepository productRepository,
-            RegionalPriceRepository regionalPriceRepository,
-            ModifierGroupRepository modifierGroupRepository,
-            ModifierRepository modifierRepository,
-            ModifierRegionalPriceRepository modifierRegionalPriceRepository) {
+    public CatalogService
+    (
+        RegionRepository regionRepository,
+        CategoryRepository categoryRepository,
+        ProductRepository productRepository,
+        RegionalPriceRepository regionalPriceRepository,
+        ModifierGroupRepository modifierGroupRepository,
+        ModifierRepository modifierRepository,
+        ModifierRegionalPriceRepository modifierRegionalPriceRepository
+    )
+    {
         this.regionRepository = regionRepository;
         this.categoryRepository = categoryRepository;
         this.productRepository = productRepository;
@@ -54,74 +57,127 @@ public class CatalogService {
         this.modifierRegionalPriceRepository = modifierRegionalPriceRepository;
     }
 
-    public List<RegionResponse> getRegions() {
-        return regionRepository.findAllByOrderById().stream()
-                .map(r -> new RegionResponse(
-                        r.getId(), r.getCode(), r.getName(), r.getCurrencyCode(), r.getCurrencySymbol(), r.getVatRate()))
-                .toList();
+    public List<RegionResponse> getRegions()
+    {
+        return regionRepository.findAllByOrderById()
+        .stream()
+        .map
+        (
+            r -> new RegionResponse
+            (
+                r.getId(),
+                r.getCode(),
+                r.getName(),
+                r.getCurrencyCode(),
+                r.getCurrencySymbol(),
+                r.getVatRate()
+            )
+        )
+        .toList();
     }
 
-    public List<CategoryResponse> getCategories() {
-        return categoryRepository.findAllByOrderBySortOrder().stream()
-                .map(c -> new CategoryResponse(c.getId(), c.getName()))
-                .toList();
+    public List<CategoryResponse> getCategories()
+    {
+        return categoryRepository.findAllByOrderBySortOrder()
+        .stream()
+        .map(c -> new CategoryResponse(c.getId(), c.getName()))
+        .toList();
     }
 
-    public List<ProductResponse> getProducts(String regionCode, Long categoryId) {
+    public List<ProductResponse> getProducts(String regionCode, Long categoryId)
+    {
         Region region = getRegion(regionCode);
-        Map<Long, RegionalPrice> prices = regionalPriceRepository.findByRegionId(region.getId()).stream()
-                .collect(Collectors.toMap(RegionalPrice::getProductId, Function.identity()));
-        List<Product> products = categoryId == null
-                ? productRepository.findAllByOrderById()
-                : productRepository.findByCategoryIdOrderById(categoryId);
+        Map<Long, RegionalPrice> prices = regionalPriceRepository.findByRegionId(region.getId())
+        .stream()
+        .collect(Collectors.toMap(RegionalPrice::getProductId, Function.identity()));
+        List<Product> products = categoryId == null ? productRepository.findAllByOrderById() : productRepository.findByCategoryIdOrderById(categoryId);
         return products.stream()
-                .filter(p -> prices.containsKey(p.getId()))
-                .map(p -> toResponse(p, prices.get(p.getId()), region, null))
-                .toList();
+        .filter(p -> prices.containsKey(p.getId()))
+        .map(p -> toResponse(p, prices.get(p.getId()), region, null))
+        .toList();
     }
 
-    public ProductResponse getProduct(Long id, String regionCode) {
+    public ProductResponse getProduct(Long id, String regionCode)
+    {
         Region region = getRegion(regionCode);
         Product product = productRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Product " + id + " not found"));
+        .orElseThrow(() -> new NotFoundException("Product " + id + " not found"));
         RegionalPrice price = regionalPriceRepository.findById(new RegionalPrice.Key(id, region.getId()))
-                .orElseThrow(() -> new NotFoundException("Product " + id + " is not sold in " + regionCode));
+        .orElseThrow(() -> new NotFoundException("Product " + id + " is not sold in " + regionCode));
         return toResponse(product, price, region, getModifierGroups(id, region));
     }
 
-    public Region getRegion(String code) {
+    public Region getRegion(String code)
+    {
         return regionRepository.findByCode(code)
-                .orElseThrow(() -> new NotFoundException("Region " + code + " not found"));
+        .orElseThrow(() -> new NotFoundException("Region " + code + " not found"));
     }
 
-    private List<ProductResponse.ModifierGroup> getModifierGroups(Long productId, Region region) {
+    private List<ProductResponse.ModifierGroup> getModifierGroups(Long productId, Region region)
+    {
         List<ModifierGroup> groups = modifierGroupRepository.findByProductIdInOrderById(List.of(productId));
-        List<Modifier> modifiers = modifierRepository.findByGroupIdInOrderById(
-                groups.stream().map(ModifierGroup::getId).toList());
-        Map<Long, BigDecimal> deltas = modifierRegionalPriceRepository.findByRegionIdAndModifierIdIn(
-                        region.getId(), modifiers.stream().map(Modifier::getId).toList()).stream()
-                .collect(Collectors.toMap(
-                        ModifierRegionalPrice::getModifierId, ModifierRegionalPrice::getPriceDelta));
+        List<Modifier> modifiers = modifierRepository.findByGroupIdInOrderById
+        (
+            groups.stream()
+            .map(ModifierGroup::getId)
+            .toList()
+        );
+        Map<Long, BigDecimal> deltas = modifierRegionalPriceRepository.findByRegionIdAndModifierIdIn
+        (
+            region.getId(),
+            modifiers.stream()
+            .map(Modifier::getId)
+            .toList()
+        )
+        .stream()
+        .collect(Collectors.toMap
+        (
+            ModifierRegionalPrice::getModifierId,
+            ModifierRegionalPrice::getPriceDelta
+        ));
         return groups.stream()
-                .map(g -> new ProductResponse.ModifierGroup(
-                        g.getId(), g.getName(), g.getType(), g.isRequired(),
-                        modifiers.stream()
-                                .filter(m -> m.getGroupId().equals(g.getId()) && deltas.containsKey(m.getId()))
-                                .map(m -> new ProductResponse.Modifier(
-                                        m.getId(), m.getName(), region.toLocalCurrency(deltas.get(m.getId()))))
-                                .toList()))
-                .toList();
+        .map
+        (
+            g -> new ProductResponse.ModifierGroup
+            (
+                g.getId(),
+                g.getName(),
+                g.getType(),
+                g.isRequired(),
+                modifiers.stream()
+                .filter(m -> m.getGroupId().equals(g.getId()) && deltas.containsKey(m.getId()))
+                .map
+                (
+                    m -> new ProductResponse.Modifier
+                    (
+                        m.getId(),
+                        m.getName(),
+                        region.toLocalCurrency(deltas.get(m.getId()))
+                    )
+                )
+                .toList()
+            )
+        )
+        .toList();
     }
 
-    private static ProductResponse toResponse(
-            Product product, RegionalPrice price, Region region, List<ProductResponse.ModifierGroup> modifierGroups) {
-        return new ProductResponse(
-                product.getId(),
-                product.getName(),
-                product.getDescription(),
-                product.getPhotoUrl(),
-                region.toLocalCurrency(price.getPrice()),
-                price.isInStock(),
-                modifierGroups);
+    private static ProductResponse toResponse
+    (
+        Product product,
+        RegionalPrice price,
+        Region region,
+        List<ProductResponse.ModifierGroup> modifierGroups
+    )
+    {
+        return new ProductResponse
+        (
+            product.getId(),
+            product.getName(),
+            product.getDescription(),
+            product.getPhotoUrl(),
+            region.toLocalCurrency(price.getPrice()),
+            price.isInStock(),
+            modifierGroups
+        );
     }
 }

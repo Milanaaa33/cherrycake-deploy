@@ -9,42 +9,27 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "products")
-public class Product {
-
+public class Product
+{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     @Column(name = "category_id")
     private Long categoryId;
-
     private String name;
-
     private String description;
-
     @Column(name = "photo_url")
     private String photoUrl;
 
-    protected Product() {
-    }
+    protected Product() {}
 
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
 
-    public Long getCategoryId() {
-        return categoryId;
-    }
+    public Long getCategoryId() { return categoryId; }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
 
-    public String getDescription() {
-        return description;
-    }
+    public String getDescription() { return description; }
 
-    public String getPhotoUrl() {
-        return photoUrl;
-    }
+    public String getPhotoUrl() { return photoUrl; }
 }
