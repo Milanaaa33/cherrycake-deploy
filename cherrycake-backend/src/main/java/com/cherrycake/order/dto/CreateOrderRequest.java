@@ -45,7 +45,24 @@ public record CreateOrderRequest(
         Long deliveryZoneId,
 
         @Schema(example = "3", description = "From GET /api/time-slots for orderDate")
-        Long timeSlotId) {
+        Long timeSlotId,
+
+        @Schema(example = "Please write Happy Birthday on the cake", nullable = true,
+                description = "Optional customer note for the order (CC-31)")
+        @Size(max = 500, message = "comment must be at most 500 characters")
+        String comment) {
+
+    public CreateOrderRequest(
+            String region,
+            Customer customer,
+            LocalDate orderDate,
+            List<CalculateCartRequest.Item> items,
+            FulfillmentType fulfillmentType,
+            Long pickupPointId,
+            Long deliveryZoneId,
+            Long timeSlotId) {
+        this(region, customer, orderDate, items, fulfillmentType, pickupPointId, deliveryZoneId, timeSlotId, null);
+    }
 
     @Schema(name = "OrderCustomerRequest")
     public record Customer(

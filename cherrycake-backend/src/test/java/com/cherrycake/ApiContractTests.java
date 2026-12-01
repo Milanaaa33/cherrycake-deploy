@@ -34,7 +34,7 @@ class ApiContractTests {
         spec.path("paths").fieldNames().forEachRemaining(paths::add);
         assertThat(paths).containsExactlyInAnyOrder("/api/regions", "/api/categories", "/api/products",
         "/api/products/{id}", "/api/cart/calculate", "/api/orders", "/api/orders/my", "/api/orders/my/claim",
-        "/api/pickup-points", "/api/delivery-zones", "/api/time-slots",
+        "/api/pickup-points", "/api/delivery-zones", "/api/time-slots", "/api/bookings",
         "/api/reports/sales", "/api/reports/export",
         "/api/auth/request-code", "/api/auth/verify-code", "/api/auth/logout", "/api/auth/me",
         "/api/admin/categories", "/api/admin/categories/{id}", "/api/admin/products", "/api/admin/products/{id}",
@@ -57,6 +57,9 @@ class ApiContractTests {
         }
         assertSuccess(spec, "/api/cart/calculate", "post", "409", "ErrorResponse", false);
         assertSuccess(spec, "/api/orders", "post", "409", "ErrorResponse", false);
+        assertSuccess(spec, "/api/bookings", "post", "201", "BookingResponse", false);
+        assertSuccess(spec, "/api/bookings", "post", "400", "ErrorResponse", false);
+        assertSuccess(spec, "/api/bookings", "post", "409", "ErrorResponse", false);
         assertSuccess(spec, "/api/orders/my", "get", "200", "OrderResponse", true);
         assertSuccess(spec, "/api/orders/my", "get", "400", "ErrorResponse", false);
         assertSuccess(spec, "/api/orders/my/claim", "post", "200", "OrderResponse", true);

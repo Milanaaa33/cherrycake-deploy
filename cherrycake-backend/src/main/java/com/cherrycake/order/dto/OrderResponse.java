@@ -30,7 +30,33 @@ public record OrderResponse(
         @Schema(example = "DELIVERY", nullable = true) FulfillmentType fulfillmentType,
         @Schema(nullable = true) Long pickupPointId,
         @Schema(nullable = true) Long deliveryZoneId,
-        @Schema(nullable = true) Long timeSlotId) {
+        @Schema(nullable = true) Long timeSlotId,
+        @Schema(nullable = true) String comment) {
+
+    public OrderResponse(
+            String orderNumber,
+            LocalDate orderDate,
+            String region,
+            Customer customer,
+            List<Item> items,
+            BigDecimal subtotal,
+            BigDecimal vatRate,
+            BigDecimal vatAmount,
+            BigDecimal amountInclVat,
+            BigDecimal discountRate,
+            BigDecimal discountAmount,
+            BigDecimal deliveryFee,
+            BigDecimal total,
+            String currencyCode,
+            LocalDateTime createdAt,
+            FulfillmentType fulfillmentType,
+            Long pickupPointId,
+            Long deliveryZoneId,
+            Long timeSlotId) {
+        this(orderNumber, orderDate, region, customer, items, subtotal, vatRate, vatAmount, amountInclVat,
+                discountRate, discountAmount, deliveryFee, total, currencyCode, createdAt,
+                fulfillmentType, pickupPointId, deliveryZoneId, timeSlotId, null);
+    }
 
     @Schema(name = "OrderCustomerResponse")
     public record Customer(String name, String phone, String email) {

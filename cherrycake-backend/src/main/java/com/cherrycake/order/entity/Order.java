@@ -90,6 +90,9 @@ public class Order {
     @Column(name = "time_slot_id")
     private Long timeSlotId;
 
+    @Column(name = "comment", length = 500)
+    private String comment;
+
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItem> items = new ArrayList<>();
 
@@ -266,6 +269,14 @@ public class Order {
 
     public void setTimeSlotId(Long timeSlotId) {
         this.timeSlotId = timeSlotId;
+    }
+
+    public String getComment() {
+        return comment;
+    }
+
+    public void setComment(String comment) {
+        this.comment = comment;
     }
 
     public List<OrderItem> getItems() {
