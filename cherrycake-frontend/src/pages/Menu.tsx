@@ -90,14 +90,14 @@ function translateCategoryName(t: TranslateFn, name: string): string {
 
 const imageBoxStyle: CSSProperties = {
   width: '100%',
-  aspectRatio: '4 / 3',
+  aspectRatio: '16 / 9',
+  maxHeight: 170,
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
   background: 'var(--color-surface-soft)',
   borderRadius: 'var(--radius-md)',
   overflow: 'hidden',
-  marginBottom: 14,
   border: '1px solid var(--cherry-border)',
 };
 
@@ -211,7 +211,7 @@ function ProductModal({
 
   return (
     <Modal open={open} title={displayTitle} onClose={onClose} closeLabel={t('common.close', 'Close')}>
-      <div style={{ display: 'grid', gap: 18 }}>
+      <div style={{ display: 'grid', gap: 14 }}>
         <div style={imageBoxStyle}>
           <img
             src={productImage}
@@ -219,7 +219,7 @@ function ProductModal({
             style={imageStyle}
           />
         </div>
-        <p style={{ margin: 0, color: 'var(--text-dim)', lineHeight: 1.6 }}>
+        <p style={{ margin: 0, color: 'var(--text-dim)', lineHeight: 1.5, fontSize: '0.92rem' }}>
           {displayDescription}
         </p>
 

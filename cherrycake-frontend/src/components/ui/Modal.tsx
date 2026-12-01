@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from "react";
+import { createPortal } from "react-dom";
 import type { ReactNode } from "react";
 
 // Generic UI component: no translation hook here (it must render without a Redux Provider).
@@ -29,6 +30,10 @@ export default function Modal({ open, title, children, onClose, closeLabel = "Cl
 
     focusable()[0]?.focus();
 
+    // The page behind the dialog must not scroll while it is open.
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -58,13 +63,17 @@ export default function Modal({ open, title, children, onClose, closeLabel = "Cl
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
       previousFocus?.focus();
     };
   }, [open, onClose]);
 
   if (!open) return null;
 
-  return (
+  // Rendered into <body> through a portal: an ancestor with `transform` / `animation`
+  // (e.g. the page transition wrapper) would otherwise turn `position: fixed` into
+  // a position relative to that ancestor and the dialog would open far below the viewport.
+  return createPortal(
     <div
       className="cc-modal-backdrop"
       onClick={(e) => {
@@ -74,12 +83,14 @@ export default function Modal({ open, title, children, onClose, closeLabel = "Cl
         position: "fixed",
         inset: 0,
         padding: 16,
-        background: "rgba(0, 0, 0, 0.6)",
+        background: "rgba(0, 0, 0, 0.55)",
         backdropFilter: "blur(6px)",
         WebkitBackdropFilter: "blur(6px)",
-        display: "grid",
-        placeItems: "center",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
         zIndex: 1000,
+        overscrollBehavior: "contain",
       }}
     >
       <div
@@ -91,13 +102,15 @@ export default function Modal({ open, title, children, onClose, closeLabel = "Cl
         style={{
           background: "var(--color-surface)",
           color: "var(--color-text)",
-          padding: 28,
+          padding: 20,
           borderRadius: "var(--radius-xl)",
           border: "1.5px solid var(--cherry-border)",
-          width: "min(92vw, 480px)",
-          maxHeight: "90vh",
+          width: "min(100%, 400px)",
+          maxHeight: "min(84vh, 640px)",
           overflowY: "auto",
+          boxSizing: "border-box",
           boxShadow: "0 24px 80px rgba(35, 10, 20, 0.25)",
+          overscrollBehavior: "contain",
         }}
       >
         <div
@@ -106,7 +119,7 @@ export default function Modal({ open, title, children, onClose, closeLabel = "Cl
             alignItems: "center",
             justifyContent: "space-between",
             gap: 12,
-            marginBottom: 16,
+            marginBottom: 12,
           }}
         >
           <h2
@@ -114,7 +127,7 @@ export default function Modal({ open, title, children, onClose, closeLabel = "Cl
             style={{
               margin: 0,
               color: "var(--color-text)",
-              fontSize: "1.45rem",
+              fontSize: "1.2rem",
               lineHeight: 1.25,
             }}
           >
@@ -134,6 +147,7 @@ export default function Modal({ open, title, children, onClose, closeLabel = "Cl
 
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

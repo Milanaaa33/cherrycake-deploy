@@ -15,7 +15,6 @@ import RequireRole from './components/auth/RequireRole';
 import Home from './pages/Home';
 import Loader from './components/ui/Loader';
 import SakuraBackground from './components/common/SakuraBackground';
-import AudioPlayer from './components/common/AudioPlayer';
 import CartDrawer from './components/common/CartDrawer';
 import AboutHoursModal from './components/common/AboutHoursModal';
 import IntroLoader from './components/common/IntroLoader';
@@ -162,7 +161,6 @@ export default function App() {
         onClose={() => dispatch(hideToast())}
       />
 
-      <AudioPlayer />
       <CartDrawer />
       <AboutHoursModal />
       <Suspense fallback={null}>
