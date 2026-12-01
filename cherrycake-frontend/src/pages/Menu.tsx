@@ -88,10 +88,10 @@ function translateCategoryName(t: TranslateFn, name: string): string {
   }
 }
 
-const imageBoxStyle: CSSProperties = {
+// Product photos are portrait (roughly 3:4 … 9:16), so the frame is portrait too and the
+// photo is fitted inside it (`contain`) instead of being cropped.
+const imageFrameBase: CSSProperties = {
   width: '100%',
-  aspectRatio: '16 / 9',
-  maxHeight: 170,
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
@@ -101,12 +101,25 @@ const imageBoxStyle: CSSProperties = {
   border: '1px solid var(--cherry-border)',
 };
 
+// Menu card: 4:5 frame, the whole photo is visible.
+const cardImageBoxStyle: CSSProperties = {
+  ...imageFrameBase,
+  aspectRatio: '4 / 5',
+  marginBottom: 14,
+};
+
+// Product dialog: a fixed, modest height so the dialog stays compact.
+const modalImageBoxStyle: CSSProperties = {
+  ...imageFrameBase,
+  height: 220,
+};
+
 const imageStyle: CSSProperties = {
-  maxWidth: '100%',
-  maxHeight: '100%',
   width: '100%',
   height: '100%',
-  objectFit: 'cover',
+  objectFit: 'contain',
+  objectPosition: 'center',
+  display: 'block',
 };
 
 function ProductModal({
@@ -212,7 +225,7 @@ function ProductModal({
   return (
     <Modal open={open} title={displayTitle} onClose={onClose} closeLabel={t('common.close', 'Close')}>
       <div style={{ display: 'grid', gap: 14 }}>
-        <div style={imageBoxStyle}>
+        <div style={modalImageBoxStyle}>
           <img
             src={productImage}
             alt={displayDetailName}
@@ -731,7 +744,7 @@ export default function Menu() {
                 } as CSSProperties & Record<string, string | number>}
               >
                 <div>
-                  <div style={imageBoxStyle}>
+                  <div style={cardImageBoxStyle}>
                     <img
                       src={getProductImage(product.name)}
                       alt={displayProductName}
