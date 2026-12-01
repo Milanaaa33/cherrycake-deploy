@@ -195,7 +195,7 @@ export const hy: Dictionary = {
   'checkout.stepOrderDate': 'Պատվերի ամսաթիվ',
   'checkout.stepConfirm': 'Հաստատում',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'Կոնտակտային տվյալներ',
   'checkout.contactText': 'Ո՞ւմ հետ կապվենք ձեր պատվերի վերաբերյալ։',
   'checkout.fullName': 'Անուն, ազգանուն',
@@ -207,7 +207,7 @@ export const hy: Dictionary = {
   'checkout.signedInHint': 'Մուտք եք գործել այս էլ. փոստով',
   'checkout.changeEmail': 'Փոխել',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'Պատվերի մանրամասներ',
   'checkout.detailsText': 'Ընտրեք, թե ինչպես և երբ եք ուզում ստանալ պատվերը։',
   'checkout.receivingMethod': 'Ստացման եղանակ',
@@ -229,7 +229,7 @@ export const hy: Dictionary = {
   'checkout.slotsLeft': 'մնաց {count}',
   'checkout.slotUnavailable': 'Զբաղված է',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'Հաստատեք պատվերը',
   'checkout.confirmText': 'Ստուգեք տվյալները և կատարեք պատվերը։',
   'checkout.reviewDateCountry': 'Պատվերի ամսաթիվ՝ {date} · Երկիր՝ {country}',

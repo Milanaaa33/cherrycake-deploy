@@ -1,8 +1,8 @@
-# CC-34 — Menu & Cart Responsive & Functional Report (`320 / 768 / 1200 px`)
+# CC-34 - Menu & Cart Responsive & Functional Report (`320 / 768 / 1200 px`)
 
-**Task:** CC-34 (QAF — Mandatory, Week 2)  
+**Task:** CC-34 (QAF - Mandatory, Week 2)  
 **Routes Covered:** `/menu`, Product Modifiers Modal, `/cart`  
-**Verification Basis:** `cherrycake-frontend` Vitest store tests (`store/index.test.ts` — 4/4 passing), `tsc -b && vite build`, `oxlint` (`0` errors), and CSS/component inspection against [`CC-17-responsive-matrix.md`](./CC-17-responsive-matrix.md).
+**Verification Basis:** `cherrycake-frontend` Vitest store tests (`store/index.test.ts` - 4/4 passing), `tsc -b && vite build`, `oxlint` (`0` errors), and CSS/component inspection against [`CC-17-responsive-matrix.md`](./CC-17-responsive-matrix.md).
 
 ---
 

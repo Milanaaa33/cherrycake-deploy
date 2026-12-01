@@ -1,6 +1,6 @@
-# CC-63 — Final Staging Regression & Release Readiness Report (QAJ + QAF)
+# CC-63 - Final Staging Regression & Release Readiness Report (QAJ + QAF)
 
-**Task:** CC-63 (QAJ + QAF — Final Staging Regression)  
+**Task:** CC-63 (QAJ + QAF - Final Staging Regression)  
 **Target Environment:** `https://cherrycake-deploy.onrender.com` (Backend) & `https://cherrycake-deploy.vercel.app` (Frontend)  
 **Base Commit Reviewed:** `Milanaaa33/cherrycake-deploy@master` (`e4b7f07`)
 

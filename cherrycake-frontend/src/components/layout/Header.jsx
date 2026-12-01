@@ -132,11 +132,11 @@ export function Header() {
             <span id="themeToggleLabel">{currentTheme === 'dark' ? t('nav.lightMode', 'Light') : t('nav.darkMode', 'Dark')}</span>
           </button>
 
-          {/* Region Switcher */}
-          <CountrySwitcher />
-
-          {/* Language Switcher */}
-          <LanguageSwitcher />
+          {/* Desktop-bar Region & Language Switchers (hidden below 480px; available inside drawer) */}
+          <div className="navbar-desktop-switchers">
+            <CountrySwitcher />
+            <LanguageSwitcher />
+          </div>
 
           {/* Cart */}
           <CartBadge />
@@ -169,7 +169,7 @@ export function Header() {
       {/* Adaptive Mobile / Tablet Drawer */}
       {isMobileMenuOpen && (
         <div className="mobile-nav-drawer" role="dialog" aria-label="Mobile Navigation">
-          <div style={{ padding: '6px 16px 10px', display: 'flex', gap: '10px', alignItems: 'center', borderBottom: '1px solid var(--cherry-border)', marginBottom: '8px' }}>
+          <div className="mobile-nav-switchers" style={{ padding: '6px 16px 10px', display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center', borderBottom: '1px solid var(--cherry-border)', marginBottom: '8px' }}>
             <LanguageSwitcher />
             <CountrySwitcher />
           </div>

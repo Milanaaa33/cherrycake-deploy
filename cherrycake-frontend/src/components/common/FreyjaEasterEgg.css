@@ -692,3 +692,33 @@
     display: none;
   }
 }
+
+@media (max-width: 380px) {
+  .cc-freyja-key-card {
+    padding: 20px 14px;
+  }
+
+  .cc-freyja-boxes-row {
+    gap: 6px;
+  }
+
+  .cc-freyja-box-input {
+    width: 36px;
+    height: 44px;
+    font-size: 18px;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 280px) {
+  .cc-freyja-boxes-row {
+    gap: 4px;
+  }
+
+  .cc-freyja-box-input {
+    width: 28px;
+    height: 36px;
+    font-size: 15px;
+    border-radius: 6px;
+  }
+}

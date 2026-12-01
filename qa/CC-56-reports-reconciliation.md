@@ -1,6 +1,6 @@
-# CC-56 — Sales Reports Reconciliation Protocol (`Web = PDF = SQL`)
+# CC-56 - Sales Reports Reconciliation Protocol (`Web = PDF = SQL`)
 
-**Task:** CC-56 (QAJ — Mandatory, Week 4)  
+**Task:** CC-56 (QAJ - Mandatory, Week 4)  
 **Web Route:** `/reports` (requires signed-in user with `STAFF` or `ADMIN` role)  
 **API Endpoints:** `GET /api/reports/sales` & `GET /api/reports/export?format=PDF`  
 **SQL Queries:** [`CC-56-reconciliation-queries.sql`](./CC-56-reconciliation-queries.sql)  

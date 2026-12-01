@@ -48,6 +48,14 @@
   padding: 32px 24px 96px;
   box-sizing: border-box;
   flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 1600px) {
+  .cc-header-inner,
+  .cc-content {
+    max-width: 1320px;
+  }
 }
 
 /* Home */
@@ -132,5 +140,25 @@
 
   .cc-placeholder {
     padding: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cc-content {
+    padding: 14px 10px 88px;
+  }
+
+  .cc-hero {
+    padding: 24px 14px;
+  }
+
+  .cc-placeholder {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 280px) {
+  .cc-content {
+    padding: 10px 6px 84px;
   }
 }

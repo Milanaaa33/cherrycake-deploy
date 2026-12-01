@@ -195,7 +195,7 @@ export const sv: Dictionary = {
   'checkout.stepOrderDate': 'Orderdatum',
   'checkout.stepConfirm': 'Bekräfta',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'Kontaktuppgifter',
   'checkout.contactText': 'Vem ska vi kontakta om din beställning?',
   'checkout.fullName': 'Fullständigt namn',
@@ -207,7 +207,7 @@ export const sv: Dictionary = {
   'checkout.signedInHint': 'Inloggad med den här e-postadressen',
   'checkout.changeEmail': 'Ändra',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'Orderuppgifter',
   'checkout.detailsText': 'Välj hur och när du vill ta emot din beställning.',
   'checkout.receivingMethod': 'Leveranssätt',
@@ -229,7 +229,7 @@ export const sv: Dictionary = {
   'checkout.slotsLeft': '{count} kvar',
   'checkout.slotUnavailable': 'Upptagen',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'Bekräfta din beställning',
   'checkout.confirmText': 'Kontrollera dina uppgifter och lägg beställningen.',
   'checkout.reviewDateCountry': 'Orderdatum: {date} · Land: {country}',

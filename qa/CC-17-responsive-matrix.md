@@ -1,4 +1,4 @@
-# CC-17 — Responsive & Accessibility Matrix (`320 / 768 / 1200 px`)
+# CC-17 - Responsive & Accessibility Matrix (`320 / 768 / 1200 px`)
 
 **Legend:** `PASS (Auto + Code)` = verified by Vitest/build/CSS media-query inspection; `VERIFY ON STAGING` = manual browser DevTools / Lighthouse check target.
 

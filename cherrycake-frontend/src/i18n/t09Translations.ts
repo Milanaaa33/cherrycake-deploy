@@ -139,7 +139,7 @@ export const EASTER_EGG_TRANSLATIONS: Record<string, EasterEggTranslations> = {
         narrative:
           'February rain beats against the steamed glass of a quiet bar at the crossroads of worlds. Inside, it smells of warm espresso and damp city streets.\n\nTwo souls sit at the counter, silent as whales in oceanic depths. In their eyes lies neither sadness nor regret, but that quiet knowing that comes when a feeling is too vast for ordinary words.',
         poemTitle: 'FEBRUARY PISCES',
-        poemText: `February rain upon the pane,\nTwo silent souls without a name.\nWith eyes that speak: "I've seen your light\nIn distant dreams across the night."\n\n— A glass for each?\n— Just quiet grace.\nPhilosophers in time and space,\nSearching for where answers hide.\n\n— How is February treating you?\n— Still cold and gray.\n— And what of your tomorrow?\n— We're Pisces born. We drift our way...`,
+        poemText: `February rain upon the pane,\nTwo silent souls without a name.\nWith eyes that speak: "I've seen your light\nIn distant dreams across the night."\n\n- A glass for each?\n- Just quiet grace.\nPhilosophers in time and space,\nSearching for where answers hide.\n\n- How is February treating you?\n- Still cold and gray.\n- And what of your tomorrow?\n- We're Pisces born. We drift our way...`,
         choices: [{ text: 'Remember that very evening', nextChapter: 2 }],
       },
       2: {
@@ -209,7 +209,7 @@ export const EASTER_EGG_TRANSLATIONS: Record<string, EasterEggTranslations> = {
         hudLeft: '✨ RESONANCE COMPLETED // HARMONY 100%',
         hudRight: 'GATEWAY UNLOCKED',
         narrative:
-          'Before him stand the magnificent Northern Gates — towering snow-capped peaks wrapped in celestial light and crystal silence. Reality may pose boundaries, but true devotion neither forces nor breaches the gates.\n\nIt quietly keeps the fire alive, knowing that even the most enduring ice melts beneath rays of pure, unwavering light.',
+          'Before him stand the magnificent Northern Gates - towering snow-capped peaks wrapped in celestial light and crystal silence. Reality may pose boundaries, but true devotion neither forces nor breaches the gates.\n\nIt quietly keeps the fire alive, knowing that even the most enduring ice melts beneath rays of pure, unwavering light.',
         poemTitle: 'THE THAW',
         poemText: `Let the winter glaciers stand,\nGuarded by time's patient hand.\nWarmth inside the quiet chest\nBlesses every weary guest.\n\nWhen the morning rays arise,\nMelts the frost before our eyes.\nNorthern Gates shall swing apart,\nTo the faithful, patient heart.`,
         choices: [{ text: 'Return to the Café', nextChapter: 0 }],
@@ -233,9 +233,9 @@ export const EASTER_EGG_TRANSLATIONS: Record<string, EasterEggTranslations> = {
         hudLeft: '📍 02:00 AM // RAIN RESONANCE 84%',
         hudRight: 'PISCES CONVERGENCE',
         narrative:
-          'Февральский дождь бьёт по запотевшим стеклам бара на перепутье миров. Внутри тепло, пахнет кофе и мокрым асфальтом.\n\nЗа стойкой сидят двое. Молчат, как киты в океанской глубине. В их взглядах — не печаль, а то тихое знание, которое приходит, когда душу переполняет невысказанное чувство.',
+          'Февральский дождь бьёт по запотевшим стеклам бара на перепутье миров. Внутри тепло, пахнет кофе и мокрым асфальтом.\n\nЗа стойкой сидят двое. Молчат, как киты в океанской глубине. В их взглядах - не печаль, а то тихое знание, которое приходит, когда душу переполняет невысказанное чувство.',
         poemTitle: 'ФЕВРАЛЬСКИЕ РЫБЫ',
-        poemText: `Февральский дождь. И за окном темно.\nДва силуэта смотрят сквозь стекло.\nС глазами: "Видел тебя я во сне".\nИ кофе остывает на столе.\n\n— Вам по бокалу?\n— Нет, налей молчания.\nБармен вздыхает: "Философы, блин,\nВсё ищут тайну мироздания,\nСреди дождливых северных равнин".\n\n— Ну как вам февраль?\n— Как всегда, дождлив.\n— А планы?\n— Мы ж Рыбы. Какие нам планы? Плывём в залив...`,
+        poemText: `Февральский дождь. И за окном темно.\nДва силуэта смотрят сквозь стекло.\nС глазами: "Видел тебя я во сне".\nИ кофе остывает на столе.\n\n- Вам по бокалу?\n- Нет, налей молчания.\nБармен вздыхает: "Философы, блин,\nВсё ищут тайну мироздания,\nСреди дождливых северных равнин".\n\n- Ну как вам февраль?\n- Как всегда, дождлив.\n- А планы?\n- Мы ж Рыбы. Какие нам планы? Плывём в залив...`,
         choices: [{ text: 'Вспомнить тот самый вечер', nextChapter: 2 }],
       },
       2: {
@@ -262,7 +262,7 @@ export const EASTER_EGG_TRANSLATIONS: Record<string, EasterEggTranslations> = {
         narrative:
           'Холодный туман отступает перед золотым теплом очага. У камина устроился пушистый кот с янтарными искрами в изумрудных глазах.\n\nЕго взгляд полон неукротимого спокойствия: огонь внутри греет сильнее любых метелей.',
         poemTitle: 'ОГОНЬ ОВНА',
-        poemText: `В камине пляшет рыжий огонёк,\nМурлычет кот, прищурив умный глаз.\nПусть путь к весне порою был далёк,\nНо пламя вспыхнуло в заветный час.\n\nХарактер Овна — смелый и прямой,\nВ нём нет сомнений, робости и льда.\nХрани тепло, что связано с тобой,\nИ путеводная взойдёт звезда.`,
+        poemText: `В камине пляшет рыжий огонёк,\nМурлычет кот, прищурив умный глаз.\nПусть путь к весне порою был далёк,\nНо пламя вспыхнуло в заветный час.\n\nХарактер Овна - смелый и прямой,\nВ нём нет сомнений, робости и льда.\nХрани тепло, что связано с тобой,\nИ путеводная взойдёт звезда.`,
         choices: [
           { text: 'Следовать карте созвездий', nextChapter: 4 },
           { text: 'Оглянуться на дождь', nextChapter: 2 },
@@ -275,7 +275,7 @@ export const EASTER_EGG_TRANSLATIONS: Record<string, EasterEggTranslations> = {
         hudLeft: '🌌 LAT 44.82°N • LON 42.15°E',
         hudRight: 'ORBITAL LOCK 100%',
         narrative:
-          'Медные астролябии и звёздные карты раскрывают геометрию вселенной. Созвездия чертят невидимые нити между людьми, разделёнными сотнями километров.\n\nРасстояние — лишь условность физического мира. Истинный резонанс не подвластен границам.',
+          'Медные астролябии и звёздные карты раскрывают геометрию вселенной. Созвездия чертят невидимые нити между людьми, разделёнными сотнями километров.\n\nРасстояние - лишь условность физического мира. Истинный резонанс не подвластен границам.',
         poemTitle: 'ЗВЁЗДНАЯ КАРТА',
         poemText: `Координаты сходятся в зенит,\nМерцают нити золотых широт.\nКогда душа с другою говорит,\nБессилен времени водоворот.\n\nСквозь километры, реки и мосты,\nВедёт невидимый небесный луч.\nТуда, где посреди ночной густой темноты,\nХранится тайный от преддверия ключ.`,
         choices: [
@@ -292,7 +292,7 @@ export const EASTER_EGG_TRANSLATIONS: Record<string, EasterEggTranslations> = {
         narrative:
           'Прозрачный горный воздух, пропитанный смолой реликтовых сосен и вечными снегами. Высоко над спящим миром могучие ветви укрывают от ветра.\n\nЗдесь все тревоги растворяются в кристальном покое утреннего света.',
         poemTitle: 'КАВКАЗСКИЙ ПЕРЕВАЛ',
-        poemText: `Шумят вековые кавказские сосны,\nВ снегах серебрится крутой перевал.\nЗдесь мысли прозрачны, а ветры несносны,\nНо путник от бурь и дорог не устал.\n\nВзгляни на вершины в рассветных лучах —\nТам солнце встаёт над хрустальной стеной.\nРастает печаль на уставших плечах,\nИ мир обернётся живой тишиной.`,
+        poemText: `Шумят вековые кавказские сосны,\nВ снегах серебрится крутой перевал.\nЗдесь мысли прозрачны, а ветры несносны,\nНо путник от бурь и дорог не устал.\n\nВзгляни на вершины в рассветных лучах -\nТам солнце встаёт над хрустальной стеной.\nРастает печаль на уставших плечах,\nИ мир обернётся живой тишиной.`,
         choices: [
           { text: 'Подойти к Северным Вратам', nextChapter: 6 },
           { text: 'Посмотреть на звёзды', nextChapter: 4 },
@@ -305,7 +305,7 @@ export const EASTER_EGG_TRANSLATIONS: Record<string, EasterEggTranslations> = {
         hudLeft: '✨ RESONANCE COMPLETED // HARMONY 100%',
         hudRight: 'GATEWAY UNLOCKED',
         narrative:
-          'Перед ним встают великие Северные Врата — неприступные горные пики, окутанные космической тишиной и звёздными координатными сетками. Лёд сковал перевалы, как реальность сковала их пути.\n\nНо тот, кто по-настоящему любит, не требует и не штурмует крепость. Он хранит в груди огонь, веря, что даже самый холодный вековой лёд однажды растает под лучами чистого света.',
+          'Перед ним встают великие Северные Врата - неприступные горные пики, окутанные космической тишиной и звёздными координатными сетками. Лёд сковал перевалы, как реальность сковала их пути.\n\nНо тот, кто по-настоящему любит, не требует и не штурмует крепость. Он хранит в груди огонь, веря, что даже самый холодный вековой лёд однажды растает под лучами чистого света.',
         poemTitle: 'СЕВЕРНЫЕ ВРАТА',
         poemText: `Пусть скалы спят в объятьях ледника,\nИ время сторожит заветный вход.\nЛюбовь не ждёт расплаты и венка,\nОна сквозь бури верность пронесёт.\n\nИ дрогнет лед, когда придёт весна,\nЛуч солнца разобьёт вековой плен.\nОчнётся сердце от глухого сна,\nИ свет придёт великий взамен.`,
         choices: [{ text: 'Вернуться в Кафе', nextChapter: 0 }],
@@ -331,7 +331,7 @@ export const EASTER_EGG_TRANSLATIONS: Record<string, EasterEggTranslations> = {
         narrative:
           'თებერვლის წვიმა აწყდება სამყაროთა გზაჯვარედინზე მდებარე ბარის მინებს. შიგნით თბილა და ახალი ყავის სურნელი ტრიალებს.\n\nორნი სხედან მდუმარედ, როგორც ვეშაპები ოკეანის სიღრმეში. მათ მზერაში არა სევდა, არამედ ის სიმშვიდეა, როცა გრძნობა სიტყვებზე მეტია.',
         poemTitle: 'თებერვლის თევზები',
-        poemText: `თებერვლის წვიმა, ღამე ბნელია,\nფანჯარასთან დგანან ორნი მდუმარედ.\nმათი თვალები სიზმრებს ჰყვებიან,\nსიჩუმე ავსებს ოთახს ნელ-ნელა.\n\n— ერთი ჭიქა?\n— მხოლოდ სიმშვიდე.\nფილოსოფოსები წვიმის წვეთებში,\nეძებენ პასუხს შორეულ ცაში,\nსიყვარული კი ცოცხლობს გულებში.`,
+        poemText: `თებერვლის წვიმა, ღამე ბნელია,\nფანჯარასთან დგანან ორნი მდუმარედ.\nმათი თვალები სიზმრებს ჰყვებიან,\nსიჩუმე ავსებს ოთახს ნელ-ნელა.\n\n- ერთი ჭიქა?\n- მხოლოდ სიმშვიდე.\nფილოსოფოსები წვიმის წვეთებში,\nეძებენ პასუხს შორეულ ცაში,\nსიყვარული კი ცოცხლობს გულებში.`,
         choices: [{ text: 'იმ საღამოს გახსენება', nextChapter: 2 }],
       },
       2: {
@@ -401,7 +401,7 @@ export const EASTER_EGG_TRANSLATIONS: Record<string, EasterEggTranslations> = {
         hudLeft: '✨ რეზონანსი დასრულებულია // 100%',
         hudRight: 'კარიბჭე განბლოკილია',
         narrative:
-          'მის წინ აღმართულია დიდებული ჩრდილოეთის კარიბჭე — მიუვალი თოვლიანი მწვერვალები, შემოფარგლული ვარსკვლავთა ნათებით. ყინულმა შეკრა გზები, მაგრამ ნამდვილი ერთგულება ციხესიმაგრეს არ იპყრობს.\n\nის გულში ინახავს ცეცხლს, რადგან იცის, რომ ყველაზე მყარი ყინულიც კი დნება წმინდა სიყვარულის სხივების ქვეშ.',
+          'მის წინ აღმართულია დიდებული ჩრდილოეთის კარიბჭე - მიუვალი თოვლიანი მწვერვალები, შემოფარგლული ვარსკვლავთა ნათებით. ყინულმა შეკრა გზები, მაგრამ ნამდვილი ერთგულება ციხესიმაგრეს არ იპყრობს.\n\nის გულში ინახავს ცეცხლს, რადგან იცის, რომ ყველაზე მყარი ყინულიც კი დნება წმინდა სიყვარულის სხივების ქვეშ.',
         poemTitle: 'დათბობა',
         poemText: `დაე ეძინოს ყინულოვან კლდეებს,\nდრო იცავს საიდუმლო კარს.\nსიყვარული გადის ქარბუქებს,\nდა ერთგულებას ინახავს მყარს.\n\nდადნება ყინული, მოვა გაზაფხული,\nმზის სხივი გატეხავს ტყვეობას ცივს,\nგაიღვიძებს დაღლილი გული,\nდა სინათლე შეცვლის ყოველგვარ წყვდიადს.`,
         choices: [{ text: 'კაფეში დაბრუნება', nextChapter: 0 }],
@@ -606,7 +606,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     'spotlight.badge': "Pastry Chef's Pairing",
     'spotlight.title': 'Artisan Pastry & Coffee Pairing',
     'spotlight.desc':
-      'Every memorable dessert deserves its perfect counterpart. Enjoy our freshly whipped berry cupcakes alongside our house-specialty roast coffee — balanced to perfection for your morning coffee break or evening celebration.',
+      'Every memorable dessert deserves its perfect counterpart. Enjoy our freshly whipped berry cupcakes alongside our house-specialty roast coffee - balanced to perfection for your morning coffee break or evening celebration.',
     'spotlight.btn': 'Explore Bakery Menu',
     // Pillars
     'pillar.title1': 'Quality Ingredients, Unforgettable Taste',
@@ -976,7 +976,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
       'Выпекаем небольшими партиями каждый день на рассвете, сохраняя безупречную свежесть, текстуру и аромат.',
     'pillar.title3': 'Более 1,200 Счастливых Праздников',
     'pillar.desc3':
-      'От уютных чаепитий до пышных свадеб и дней рождения — наши десерты дарят радость во всех регионах.',
+      'От уютных чаепитий до пышных свадеб и дней рождения - наши десерты дарят радость во всех регионах.',
     // Promo Banner
     'promo.title': 'Готовы попробовать настоящее счастье?',
     'promo.desc':
@@ -1335,7 +1335,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
       'ვაცხობთ მცირე პარტიებად ყოველ დილით, რათა შევინარჩუნოთ საუკეთესო სინედლე და არომატი.',
     'pillar.title3': '1,200+ ბედნიერი დღესასწაული',
     'pillar.desc3':
-      'მყუდრო ჩაის სმიდან გრანდიოზულ ქორწილებამდე — ჩვენი დესერტები ყველას ღიმილს ჩუქნის.',
+      'მყუდრო ჩაის სმიდან გრანდიოზულ ქორწილებამდე - ჩვენი დესერტები ყველას ღიმილს ჩუქნის.',
     // Promo Banner
     'promo.title': 'მზად ხართ გასინჯოთ ბედნიერება?',
     'promo.desc':
@@ -1694,7 +1694,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
       'Betakror ta’m va xushbo‘ylikni saqlash uchun har tong kichik partiyalarda pishiriladi.',
     'pillar.title3': '1,200+ Quvonchli Bayramlar',
     'pillar.desc3':
-      'Iliq choy kechalaridan to katta to‘ylargacha — barcha hududlarda xursandchilik ulashamiz.',
+      'Iliq choy kechalaridan to katta to‘ylargacha - barcha hududlarda xursandchilik ulashamiz.',
     // Promo
     'promo.title': 'Haqiqiy shirinlikdan bahramand bo‘ling',
     'promo.desc':
@@ -2053,7 +2053,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
       'Керемет балғындық пен хош иісті сақтау үшін әр таң сайын шағын партиялармен дайындалады.',
     'pillar.title3': '1,200+ Бақытты Мерекелер',
     'pillar.desc3':
-      'Жылы шай ішуден бастап үлкен тойларға дейін — біздің десерттер барлық өңірде қуаныш сыйлайды.',
+      'Жылы шай ішуден бастап үлкен тойларға дейін - біздің десерттер барлық өңірде қуаныш сыйлайды.',
     // Promo
     'promo.title': 'Шынайы бақыт дәмін татуға дайынсыз ба?',
     'promo.desc':
@@ -2305,7 +2305,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
       'Випікаємо невеликими партіями щоранку на світанку для неперевершеної свіжості та аромату.',
     'pillar.title3': 'Понад 1,200 Щасливих Святкувань',
     'pillar.desc3':
-      'Від затишного чаювання до величних весіль — наші десерти дарують радість усюди.',
+      'Від затишного чаювання до величних весіль - наші десерти дарують радість усюди.',
     // Promo
     'promo.title': 'Готові відчути справжнє щастя?',
     'promo.desc':
@@ -4001,7 +4001,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     'pillar.title2': 'Katru Dienu Svaigi Cepts',
     'pillar.desc2': 'Cepjam nelielās partijās katru rītu nevainojamam svaigumam un aromātam.',
     'pillar.title3': '1,200+ Priecīgu Svinību',
-    'pillar.desc3': 'No mājīgām tējas stundām līdz lielām kāzām — mūsu deserti dāvā prieku ikvienam.',
+    'pillar.desc3': 'No mājīgām tējas stundām līdz lielām kāzām - mūsu deserti dāvā prieku ikvienam.',
     // Promo
     'promo.title': 'Vai esat gatavi nobaudīt patiesu laimi?',
     'promo.desc': 'Iepazīstieties ar pilnu katalogu ar reģionālajām cenām un ātru piegādi.',
@@ -4243,7 +4243,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     'pillar.title2': 'Kepama Šviežiai Kiekvieną Dieną',
     'pillar.desc2': 'Kepame mažomis partijomis kiekvieną rytą, užtikrindami nepriekaištingą šviežumą.',
     'pillar.title3': '1,200+ Laimingų Švenčių',
-    'pillar.desc3': 'Nuo jaukaus arbatos puodelio iki didelių vestuvių — mūsų desertai dovanoja šypsenas.',
+    'pillar.desc3': 'Nuo jaukaus arbatos puodelio iki didelių vestuvių - mūsų desertai dovanoja šypsenas.',
     // Promo
     'promo.title': 'Pasiruošę paragauti tikros laimės?',
     'promo.desc': 'Atraskite visą asortimentą su vietinėmis kainomis ir greitu pristatymu.',
@@ -4485,7 +4485,7 @@ export const UI_TRANSLATIONS: Record<string, Record<string, string>> = {
     'pillar.title2': 'Joka Päivä Tuoreena Leivottu',
     'pillar.desc2': 'Leivotaan pienissä erissä joka aamu takaamaan ensiluokkainen tuoreus ja aromi.',
     'pillar.title3': '1,200+ Iloista Juhlahetkeä',
-    'pillar.desc3': 'Kotoisista teehetkistä suuriin häihin — herkkumme tuovat hymyn jokaiselle.',
+    'pillar.desc3': 'Kotoisista teehetkistä suuriin häihin - herkkumme tuovat hymyn jokaiselle.',
     // Promo
     'promo.title': 'Oletko valmis maistamaan aitoa onnea?',
     'promo.desc': 'Tutustu koko valikoimaan paikallisilla hinnoilla ja nopealla toimituksella.',

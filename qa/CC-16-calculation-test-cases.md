@@ -1,4 +1,4 @@
-# CC-16 — Cart Calculation Test Cases
+# CC-16 - Cart Calculation Test Cases
 
 **Endpoint:** `POST /api/cart/calculate`  
 **Testing method:** API Testing (Postman)  
@@ -40,7 +40,7 @@ All monetary calculations must use HALF_UP rounding to 2 decimal places after ea
 
 ---
 
-## TC-01. UZB — 10% Discount for Orders Above 1000
+## TC-01. UZB - 10% Discount for Orders Above 1000
 
 **Test Scenario:**
 
@@ -79,7 +79,7 @@ Verify VAT calculation and the application of a 10% discount when the order amou
 
 ---
 
-## TC-02. KAZ — 3% Discount for an Order Amount of 480
+## TC-02. KAZ - 3% Discount for an Order Amount of 480
 
 **Test Scenario:**
 
@@ -118,7 +118,7 @@ Verify that the minimum 3% discount is applied when the order amount including V
 
 ---
 
-## TC-03. GEO — Discount Threshold Reached Due to VAT
+## TC-03. GEO - Discount Threshold Reached Due to VAT
 
 **Test Scenario:**
 
@@ -157,7 +157,7 @@ The subtotal is below 100, but the amount including VAT exceeds 100. The 3% disc
 
 ---
 
-## TC-04. UZB — Order Amount Below the Discount Threshold
+## TC-04. UZB - Order Amount Below the Discount Threshold
 
 **Test Scenario:**
 
@@ -196,7 +196,7 @@ Verify that no discount is applied when the amount including VAT is below 100.
 
 ---
 
-## TC-05. CHN — Maximum Discount of 15%
+## TC-05. CHN - Maximum Discount of 15%
 
 **Test Scenario:**
 
@@ -235,7 +235,7 @@ Verify that the maximum 15% discount is applied when the amount including VAT re
 
 ---
 
-## TC-06. KAZ — Delivery Fee Does Not Affect the Discount Threshold
+## TC-06. KAZ - Delivery Fee Does Not Affect the Discount Threshold
 
 **Test Scenario:**
 
@@ -274,7 +274,7 @@ The amount including VAT is below 100, but adding the delivery fee makes the fin
 
 ---
 
-## TC-07. UKR — Application of the 3% Discount
+## TC-07. UKR - Application of the 3% Discount
 
 **Test Scenario:**
 
@@ -313,7 +313,7 @@ Verify VAT and discount calculations for Ukraine when the amount including VAT e
 
 ---
 
-## TC-08. GEO — Application of the 10% Discount
+## TC-08. GEO - Application of the 10% Discount
 
 **Test Scenario:**
 
@@ -352,7 +352,7 @@ Verify that a 10% discount is applied when the amount including VAT reaches 1000
 
 ---
 
-## TC-09. CHN — 3% Discount for an Order Amount of 118
+## TC-09. CHN - 3% Discount for an Order Amount of 118
 
 **Test Scenario:**
 
@@ -391,7 +391,7 @@ Verify the minimum discount calculation for China.
 
 ---
 
-## TC-10. UZB — Application of the 5% Discount
+## TC-10. UZB - Application of the 5% Discount
 
 **Test Scenario:**
 
@@ -430,7 +430,7 @@ Verify that a 5% discount is applied when the amount including VAT reaches 500.
 
 ---
 
-## TC-11. UKR — 5% Discount for an Order Amount of 648
+## TC-11. UKR - 5% Discount for an Order Amount of 648
 
 **Test Scenario:**
 
@@ -469,7 +469,7 @@ Verify the application of the 5% discount when the amount including VAT reaches 
 
 ---
 
-## TC-12. KAZ — Verification of the 5000 Discount Threshold
+## TC-12. KAZ - Verification of the 5000 Discount Threshold
 
 **Test Scenario:**
 
@@ -508,7 +508,7 @@ Verify that a 10% discount is applied instead of 15% when the amount including V
 
 ---
 
-## TC-13. KAZ — Order Amount Exactly 700
+## TC-13. KAZ - Order Amount Exactly 700
 
 **Test Scenario:**
 
@@ -547,7 +547,7 @@ Verify that the 7% discount is applied when the amount including VAT is exactly 
 
 ---
 
-## TC-14. KAZ — Order Amount Slightly Below 700
+## TC-14. KAZ - Order Amount Slightly Below 700
 
 **Test Scenario:**
 
@@ -586,7 +586,7 @@ Verify that a 5% discount is applied instead of 7% when the amount including VAT
 
 ---
 
-## TC-15. UZB — Product with Modifier and Quantity
+## TC-15. UZB - Product with Modifier and Quantity
 
 **Test Scenario:**
 
@@ -755,7 +755,7 @@ Verify discount behavior below, exactly at, and above the 100 threshold for all 
 - All prices are specified in the respective country's currency.
 - Each row represents a separate API request.
 
-### UZB — VAT 15%, UZS
+### UZB - VAT 15%, UZS
 
 | Scenario | Subtotal | VAT | Amount Incl. VAT | Discount | Discount Amount | Total |
 |---|---:|---:|---:|---:|---:|---:|
@@ -763,7 +763,7 @@ Verify discount behavior below, exactly at, and above the 100 threshold for all 
 | Exactly at threshold | 86.96 | 13.04 | 100.00 | 3% | 3.00 | 97.00 |
 | Above | 86.97 | 13.05 | 100.02 | 3% | 3.00 | 97.02 |
 
-### KAZ — VAT 20%, KZT
+### KAZ - VAT 20%, KZT
 
 | Scenario | Subtotal | VAT | Amount Incl. VAT | Discount | Discount Amount | Total |
 |---|---:|---:|---:|---:|---:|---:|
@@ -771,7 +771,7 @@ Verify discount behavior below, exactly at, and above the 100 threshold for all 
 | Exactly at threshold | 83.33 | 16.67 | 100.00 | 3% | 3.00 | 97.00 |
 | Above | 83.34 | 16.67 | 100.01 | 3% | 3.00 | 97.01 |
 
-### GEO — VAT 12%, GEL
+### GEO - VAT 12%, GEL
 
 | Scenario | Subtotal | VAT | Amount Incl. VAT | Discount | Discount Amount | Total |
 |---|---:|---:|---:|---:|---:|---:|
@@ -779,7 +779,7 @@ Verify discount behavior below, exactly at, and above the 100 threshold for all 
 | Exactly at threshold | 89.29 | 10.71 | 100.00 | 3% | 3.00 | 97.00 |
 | Above | 89.30 | 10.72 | 100.02 | 3% | 3.00 | 97.02 |
 
-### UKR — VAT 8%, UAH
+### UKR - VAT 8%, UAH
 
 | Scenario | Subtotal | VAT | Amount Incl. VAT | Discount | Discount Amount | Total |
 |---|---:|---:|---:|---:|---:|---:|
@@ -787,7 +787,7 @@ Verify discount behavior below, exactly at, and above the 100 threshold for all 
 | Exactly at threshold | 92.59 | 7.41 | 100.00 | 3% | 3.00 | 97.00 |
 | Above | 92.60 | 7.41 | 100.01 | 3% | 3.00 | 97.01 |
 
-### CHN — VAT 18%, CNY
+### CHN - VAT 18%, CNY
 
 | Scenario | Subtotal | VAT | Amount Incl. VAT | Discount | Discount Amount | Total |
 |---|---:|---:|---:|---:|---:|---:|
@@ -805,7 +805,7 @@ Verify discount behavior below, exactly at, and above the 100 threshold for all 
 
 ---
 
-## TC-22. MULTI — Multiple Modifiers for One Product
+## TC-22. MULTI - Multiple Modifiers for One Product
 
 **Test Scenario:**
 
@@ -862,7 +862,7 @@ Verify that the same shopping cart is recalculated when the selected country cha
 - Regional price UZB: 100.00 UZS.
 - Regional price GEO: 90.00 GEL.
 
-### First Request — UZB
+### First Request - UZB
 
 **Calculation Steps:**
 
@@ -889,7 +889,7 @@ Verify that the same shopping cart is recalculated when the selected country cha
 }
 ```
 
-### Second Request — GEO
+### Second Request - GEO
 
 **Calculation Steps:**
 

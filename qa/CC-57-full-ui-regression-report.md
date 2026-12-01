@@ -1,6 +1,6 @@
-# CC-57 — Full Frontend UI Regression Report
+# CC-57 - Full Frontend UI Regression Report
 
-**Task:** CC-57 (QAF — Mandatory, Week 4)  
+**Task:** CC-57 (QAF - Mandatory, Week 4)  
 **Target Build:** `cherrycake-frontend` (`tsc -b && vite build` + `oxlint` + `vitest`)
 
 ---

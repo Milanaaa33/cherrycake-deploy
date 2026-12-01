@@ -1,6 +1,6 @@
-# CC-48 — Checkout Form Validation, Keyboard Navigation & Error Handling Report
+# CC-48 - Checkout Form Validation, Keyboard Navigation & Error Handling Report
 
-**Task:** CC-48 (QAF — Mandatory, Week 3)  
+**Task:** CC-48 (QAF - Mandatory, Week 3)  
 **Route:** `/checkout` (`cherrycake-frontend/src/pages/Checkout.tsx`)  
 **Automated Coverage:** `cherrycake-frontend/src/pages/Checkout.test.tsx` (`2 / 2` tests passing)
 

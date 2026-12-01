@@ -69,7 +69,7 @@ export const ka: Dictionary = {
   'home.delightsTag': 'ჩვენი საფირმო ნაწარმი',
   'home.delightsTitle': 'საფირმო დესერტები',
   'home.delightsSub':
-    'ჩვენი ხელნაკეთი დესერტების რჩეული კოლექცია — სრულყოფილად ათქვეფილი და ყოველ დილით ახლად მომზადებული.',
+    'ჩვენი ხელნაკეთი დესერტების რჩეული კოლექცია - სრულყოფილად ათქვეფილი და ყოველ დილით ახლად მომზადებული.',
   'home.treat1Tag': 'საავტორო ყავა',
   'home.treat1Alt': 'ხავერდოვანი ლატე და საავტორო სასმელები',
   'home.treat1Title': 'ხავერდოვანი ლატე და ყავა',
@@ -93,22 +93,22 @@ export const ka: Dictionary = {
   'home.spotlightAria': 'სეზონური შეთავაზება',
   'home.spotlightAlt': 'ხელნაკეთი კენკრის კაპკეიკი ნაღების ხვეულით',
   'home.spotlightBadge': 'შეფ-კონდიტრის შერჩეული წყვილი',
-  'home.spotlightTitle': 'ხელნაკეთი ნამცხვარი და ყავა — იდეალური წყვილი',
+  'home.spotlightTitle': 'ხელნაკეთი ნამცხვარი და ყავა - იდეალური წყვილი',
   'home.spotlightDesc':
-    'ყოველი დაუვიწყარი დესერტი თავის იდეალურ წყვილს იმსახურებს. დააგემოვნეთ ჩვენი ახლად ათქვეფილი კენკრის კაპკეიკები საფირმო მოხალვის ყავასთან ერთად — სრულყოფილი ბალანსი დილის ყავის შესვენებისა თუ საღამოს ზეიმისთვის.',
+    'ყოველი დაუვიწყარი დესერტი თავის იდეალურ წყვილს იმსახურებს. დააგემოვნეთ ჩვენი ახლად ათქვეფილი კენკრის კაპკეიკები საფირმო მოხალვის ყავასთან ერთად - სრულყოფილი ბალანსი დილის ყავის შესვენებისა თუ საღამოს ზეიმისთვის.',
   'home.spotlightBtn': 'საცხობის მენიუს ნახვა',
 
   // Home: value pillars
   'home.pillarsAria': 'საცხობის სტანდარტები და გარანტიები',
   'home.pillar1Title': 'ხარისხიანი ინგრედიენტები, დაუვიწყარი გემო',
   'home.pillar1Desc':
-    'ვიყენებთ მხოლოდ ნატურალურ ნაღებს, ორგანულ ფქვილს და ფერმის ახალ კენკრას — ხელოვნური საღებავებისა და კონსერვანტების გარეშე.',
+    'ვიყენებთ მხოლოდ ნატურალურ ნაღებს, ორგანულ ფქვილს და ფერმის ახალ კენკრას - ხელოვნური საღებავებისა და კონსერვანტების გარეშე.',
   'home.pillar2Title': 'ყოველდღე ახლად გამომცხვარი',
   'home.pillar2Desc':
     'ვაცხობთ მცირე პარტიებად ყოველ დილით, რათა ყოველ ნაჭერში შეუდარებელი ტექსტურა, სინაზე და ნაზი არომატი იყოს.',
   'home.pillar3Title': '1 200+ ბედნიერი ზეიმი',
   'home.pillar3Desc':
-    'მყუდრო ჩაის სმიდან დიდ იუბილეებსა და ქორწილებამდე — ჩვენი დესერტები ღიმილს ჰფენს ყველა ჩვენს რეგიონში.',
+    'მყუდრო ჩაის სმიდან დიდ იუბილეებსა და ქორწილებამდე - ჩვენი დესერტები ღიმილს ჰფენს ყველა ჩვენს რეგიონში.',
 
   // Home: promo banner
   'home.promoAria': 'მენიუზე გადასვლის ბანერი',
@@ -141,7 +141,7 @@ export const ka: Dictionary = {
 
   // Order success
   'orderSuccess.noOrderTitle': 'საჩვენებელი შეკვეთა არ არის',
-  'orderSuccess.noOrderText': 'ჯერ განათავსეთ შეკვეთა — მისი დადასტურება აქ გამოჩნდება.',
+  'orderSuccess.noOrderText': 'ჯერ განათავსეთ შეკვეთა - მისი დადასტურება აქ გამოჩნდება.',
   'orderSuccess.backToMenu': 'მენიუში დაბრუნება',
   'orderSuccess.eyebrow': 'CHERRY CAKE · გმადლობთ',
   'orderSuccess.title': 'თქვენი შეკვეთა მიღებულია!',
@@ -165,9 +165,9 @@ export const ka: Dictionary = {
   // Cart page: items list
   'cart.itemsTitle': 'კალათის პროდუქტები',
   'cart.eachPrice': '{price} ცალი',
-  'cart.decreaseQuantity': '{name} — რაოდენობის შემცირება',
-  'cart.increaseQuantity': '{name} — რაოდენობის გაზრდა',
-  'cart.removeFromCart': '{name} — კალათიდან წაშლა',
+  'cart.decreaseQuantity': '{name} - რაოდენობის შემცირება',
+  'cart.increaseQuantity': '{name} - რაოდენობის გაზრდა',
+  'cart.removeFromCart': '{name} - კალათიდან წაშლა',
   'cart.remove': 'წაშლა',
 
   // Cart page: order summary
@@ -182,7 +182,7 @@ export const ka: Dictionary = {
   // Checkout page: headings, empty state, navigation
   'checkout.eyebrow': 'CHERRY CAKE · თქვენი შეკვეთა',
   'checkout.title': 'შეკვეთის გაფორმება',
-  'checkout.subtitle': 'რამდენიმე დეტალი — და თქვენი ტკბილი წუთი უკვე გზაშია.',
+  'checkout.subtitle': 'რამდენიმე დეტალი - და თქვენი ტკბილი წუთი უკვე გზაშია.',
   'checkout.emptyTitle': 'თქვენი კალათა ცარიელია',
   'checkout.emptyText': 'შეკვეთის გაფორმებამდე კალათაში რამე ტკბილი დაამატეთ.',
   'checkout.browseMenu': 'მენიუს დათვალიერება',
@@ -195,7 +195,7 @@ export const ka: Dictionary = {
   'checkout.stepOrderDate': 'შეკვეთის თარიღი',
   'checkout.stepConfirm': 'დადასტურება',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'საკონტაქტო ინფორმაცია',
   'checkout.contactText': 'ვის დავუკავშირდეთ შეკვეთის თაობაზე?',
   'checkout.fullName': 'სახელი და გვარი',
@@ -207,7 +207,7 @@ export const ka: Dictionary = {
   'checkout.signedInHint': 'შესული ხართ ამ ელფოსტით',
   'checkout.changeEmail': 'შეცვლა',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'შეკვეთის დეტალები',
   'checkout.detailsText': 'აირჩიეთ, როგორ და როდის გსურთ შეკვეთის მიღება.',
   'checkout.receivingMethod': 'მიღების წესი',
@@ -229,7 +229,7 @@ export const ka: Dictionary = {
   'checkout.slotsLeft': 'დარჩა: {count}',
   'checkout.slotUnavailable': 'მიუწვდომელია',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'დაადასტურეთ შეკვეთა',
   'checkout.confirmText': 'შეამოწმეთ მონაცემები და განათავსეთ შეკვეთა.',
   'checkout.reviewDateCountry': 'შეკვეთის თარიღი: {date} · ქვეყანა: {country}',

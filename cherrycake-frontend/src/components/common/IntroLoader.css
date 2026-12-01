@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Cherry Cake — Magnificent Intro Loading Experience
+   Cherry Cake - Magnificent Intro Loading Experience
    ========================================================================== */
 
 .cc-intro-overlay {
@@ -50,24 +50,68 @@
   animation: ccIntroPetalFall linear infinite;
 }
 
-.cc-intro-petal.p1 { left: 12%; width: 12px; height: 18px; animation-duration: 9.5s; animation-delay: 0s; }
-.cc-intro-petal.p2 { left: 26%; width: 9px; height: 14px; animation-duration: 11.5s; animation-delay: 1.4s; }
-.cc-intro-petal.p3 { left: 45%; width: 14px; height: 20px; animation-duration: 10.2s; animation-delay: 2.6s; }
-.cc-intro-petal.p4 { left: 66%; width: 10px; height: 15px; animation-duration: 12.2s; animation-delay: 0.7s; }
-.cc-intro-petal.p5 { left: 81%; width: 13px; height: 18px; animation-duration: 9.8s; animation-delay: 1.9s; }
-.cc-intro-petal.p6 { left: 91%; width: 9px; height: 13px; animation-duration: 11.0s; animation-delay: 3.1s; }
+.cc-intro-petal.p1 {
+  left: 12%;
+  width: 12px;
+  height: 18px;
+  animation-duration: 9.5s;
+  animation-delay: 0s;
+}
+
+.cc-intro-petal.p2 {
+  left: 26%;
+  width: 9px;
+  height: 14px;
+  animation-duration: 11.5s;
+  animation-delay: 1.4s;
+}
+
+.cc-intro-petal.p3 {
+  left: 45%;
+  width: 14px;
+  height: 20px;
+  animation-duration: 10.2s;
+  animation-delay: 2.6s;
+}
+
+.cc-intro-petal.p4 {
+  left: 66%;
+  width: 10px;
+  height: 15px;
+  animation-duration: 12.2s;
+  animation-delay: 0.7s;
+}
+
+.cc-intro-petal.p5 {
+  left: 81%;
+  width: 13px;
+  height: 18px;
+  animation-duration: 9.8s;
+  animation-delay: 1.9s;
+}
+
+.cc-intro-petal.p6 {
+  left: 91%;
+  width: 9px;
+  height: 13px;
+  animation-duration: 11.0s;
+  animation-delay: 3.1s;
+}
 
 @keyframes ccIntroPetalFall {
   0% {
     transform: translate3d(0, -10vh, 0) rotate(0deg);
     opacity: 0;
   }
+
   12% {
     opacity: 0.85;
   }
+
   88% {
     opacity: 0.75;
   }
+
   100% {
     transform: translate3d(-48px, 115vh, 0) rotate(280deg);
     opacity: 0;
@@ -107,6 +151,7 @@
     opacity: 0;
     transform: translateY(16px) scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -163,23 +208,49 @@
 }
 
 @keyframes ccIntroSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes ccIntroSpinReverse {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
 }
 
 @keyframes ccIntroPulse {
-  0%, 100% { opacity: 0.72; transform: scale(0.95); }
-  50% { opacity: 1; transform: scale(1.06); }
+
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
 }
 
 @keyframes ccIntroFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
 }
 
 .cc-intro-eyebrow {
@@ -235,8 +306,13 @@
 }
 
 @keyframes ccIntroShimmer {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
 }
 
 .cc-intro-meta-row {
@@ -301,7 +377,55 @@
   transform: translateY(-1px);
 }
 
+@media (max-width: 380px) {
+  .cc-intro-overlay {
+    padding: 12px;
+  }
+
+  .cc-intro-card {
+    padding: 26px 16px 22px;
+    border-radius: 20px;
+    gap: 12px;
+  }
+
+  .cc-intro-emblem {
+    width: 84px;
+    height: 84px;
+  }
+
+  .cc-intro-logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .cc-intro-title {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 280px) {
+  .cc-intro-overlay {
+    padding: 8px;
+  }
+
+  .cc-intro-card {
+    padding: 18px 10px;
+    border-radius: 16px;
+  }
+
+  .cc-intro-emblem {
+    width: 68px;
+    height: 68px;
+  }
+
+  .cc-intro-logo {
+    width: 36px;
+    height: 36px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+
   .cc-intro-petal,
   .cc-intro-ring,
   .cc-intro-halo,

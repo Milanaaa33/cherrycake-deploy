@@ -11,27 +11,29 @@ import Footer from './components/layout/Footer';
 import Toast from './components/ui/Toast';
 import RequireSignIn from './components/auth/RequireSignIn';
 import RequireRole from './components/auth/RequireRole';
-import UIKit from './pages/UIKit';
 
 import Home from './pages/Home';
-import Menu from './pages/Menu';
-import Cart from './pages/Cart';
-import Reports from './pages/Reports';
-import Checkout from './pages/Checkout';
-import OrderSuccess from './pages/OrderSuccess';
-import Account from './pages/Account';
-import Booking from './pages/Booking';
 import Loader from './components/ui/Loader';
 import SakuraBackground from './components/common/SakuraBackground';
 import AudioPlayer from './components/common/AudioPlayer';
 import CartDrawer from './components/common/CartDrawer';
 import AboutHoursModal from './components/common/AboutHoursModal';
 import IntroLoader from './components/common/IntroLoader';
-import { FreyjaEasterEgg } from './components/common/FreyjaEasterEgg';
 
-// Loaded on demand: the About page carries three.js and the globe, the admin panel is for staff only.
+// Code-split secondary routes and heavy visual/chart modules for fast initial load.
+const Menu = lazy(() => import('./pages/Menu'));
+const Cart = lazy(() => import('./pages/Cart'));
+const Reports = lazy(() => import('./pages/Reports'));
+const Checkout = lazy(() => import('./pages/Checkout'));
+const OrderSuccess = lazy(() => import('./pages/OrderSuccess'));
+const Account = lazy(() => import('./pages/Account'));
+const Booking = lazy(() => import('./pages/Booking'));
+const UIKit = lazy(() => import('./pages/UIKit'));
 const About = lazy(() => import('./pages/About'));
 const Admin = lazy(() => import('./pages/Admin'));
+const FreyjaEasterEgg = lazy(() =>
+  import('./components/common/FreyjaEasterEgg').then((m) => ({ default: m.FreyjaEasterEgg })),
+);
 
 import './App.css';
 
@@ -118,37 +120,37 @@ export default function App() {
 
       <main ref={mainRef} className="cc-content">
         <div key={location.pathname} className="cc-page-transition">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/menu" element={<Menu />} />
-            <Route path="/booking" element={<Booking />} />
-            <Route path="/about" element={<Suspense fallback={<Loader label={t('common.loading', 'Loading…')} />}><About /></Suspense>} />
-            <Route
-              path="/admin"
-              element={
-                <RequireRole minimum="VIEWER">
-                  <Suspense fallback={<Loader label={t('common.loading', 'Loading…')} />}>
+          <Suspense fallback={<Loader label={t('common.loading', 'Loading…')} />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/menu" element={<Menu />} />
+              <Route path="/booking" element={<Booking />} />
+              <Route path="/about" element={<About />} />
+              <Route
+                path="/admin"
+                element={
+                  <RequireRole minimum="VIEWER">
                     <Admin />
-                  </Suspense>
-                </RequireRole>
-              }
-            />
-            <Route path="/admin/catalog" element={<Navigate to="/admin" replace />} />
-            <Route path="/cart" element={<RequireSignIn><Cart /></RequireSignIn>} />
-            <Route
-              path="/reports"
-              element={
-                <RequireRole minimum="STAFF">
-                  <Reports />
-                </RequireRole>
-              }
-            />
-            <Route path="/checkout" element={<RequireSignIn><Checkout /></RequireSignIn>} />
-            <Route path="/order-success" element={<OrderSuccess />} />
-            <Route path="/account" element={<Account />} />
-            <Route path="/login" element={<Navigate to="/account" replace />} />
-            <Route path="/ui-kit" element={<UIKit />} />
-          </Routes>
+                  </RequireRole>
+                }
+              />
+              <Route path="/admin/catalog" element={<Navigate to="/admin" replace />} />
+              <Route path="/cart" element={<RequireSignIn><Cart /></RequireSignIn>} />
+              <Route
+                path="/reports"
+                element={
+                  <RequireRole minimum="STAFF">
+                    <Reports />
+                  </RequireRole>
+                }
+              />
+              <Route path="/checkout" element={<RequireSignIn><Checkout /></RequireSignIn>} />
+              <Route path="/order-success" element={<OrderSuccess />} />
+              <Route path="/account" element={<Account />} />
+              <Route path="/login" element={<Navigate to="/account" replace />} />
+              <Route path="/ui-kit" element={<UIKit />} />
+            </Routes>
+          </Suspense>
         </div>
       </main>
 
@@ -163,7 +165,9 @@ export default function App() {
       <AudioPlayer />
       <CartDrawer />
       <AboutHoursModal />
-      <FreyjaEasterEgg />
+      <Suspense fallback={null}>
+        <FreyjaEasterEgg />
+      </Suspense>
     </div>
   );
 }

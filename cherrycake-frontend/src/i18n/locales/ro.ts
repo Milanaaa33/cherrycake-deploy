@@ -95,7 +95,7 @@ export const ro: Dictionary = {
   'home.spotlightBadge': 'Asocierea chefului patiser',
   'home.spotlightTitle': 'Patiserie artizanală & Cafea',
   'home.spotlightDesc':
-    'Orice desert memorabil merită partenerul perfect. Savurează brioșele noastre cu fructe de pădure alături de cafeaua prăjită în casă — echilibrate la perfecțiune pentru pauza de dimineață sau sărbătoarea de seară.',
+    'Orice desert memorabil merită partenerul perfect. Savurează brioșele noastre cu fructe de pădure alături de cafeaua prăjită în casă - echilibrate la perfecțiune pentru pauza de dimineață sau sărbătoarea de seară.',
   'home.spotlightBtn': 'Descoperă meniul cofetăriei',
 
   // Home: value pillars
@@ -195,7 +195,7 @@ export const ro: Dictionary = {
   'checkout.stepOrderDate': 'Data comenzii',
   'checkout.stepConfirm': 'Confirmare',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'Date de contact',
   'checkout.contactText': 'Pe cine contactăm în legătură cu comanda ta?',
   'checkout.fullName': 'Nume complet',
@@ -207,7 +207,7 @@ export const ro: Dictionary = {
   'checkout.signedInHint': 'Autentificat cu acest e-mail',
   'checkout.changeEmail': 'Schimbă',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'Detalii comandă',
   'checkout.detailsText': 'Alege cum și când vrei să primești comanda.',
   'checkout.receivingMethod': 'Mod de primire',
@@ -229,7 +229,7 @@ export const ro: Dictionary = {
   'checkout.slotsLeft': '{count} rămase',
   'checkout.slotUnavailable': 'Indisponibil',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'Confirmă comanda',
   'checkout.confirmText': 'Verifică datele și plasează comanda.',
   'checkout.reviewDateCountry': 'Data comenzii: {date} · Țara: {country}',

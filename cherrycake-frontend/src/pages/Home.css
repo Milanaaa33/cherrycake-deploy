@@ -28,7 +28,8 @@
   border-radius: 32px;
   padding: 56px 64px;
   box-shadow: 0 20px 50px rgba(123, 30, 60, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02);
-  overflow: visible;
+  overflow-x: clip;
+  overflow-y: visible;
   box-sizing: border-box;
 }
 
@@ -38,8 +39,8 @@
   position: absolute;
   top: -80px;
   right: -80px;
-  width: 450px;
-  height: 450px;
+  width: min(450px, 85vw);
+  height: min(450px, 85vw);
   background: radial-gradient(circle, rgba(235, 170, 185, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
   border-radius: 50%;
   pointer-events: none;
@@ -51,8 +52,8 @@
   position: absolute;
   bottom: -40px;
   left: 20%;
-  width: 320px;
-  height: 320px;
+  width: min(320px, 75vw);
+  height: min(320px, 75vw);
   background: radial-gradient(circle, rgba(245, 230, 211, 0.5) 0%, rgba(255, 255, 255, 0) 70%);
   border-radius: 50%;
   pointer-events: none;
@@ -879,6 +880,55 @@
     top: 8px;
     right: 8px;
     transform: scale(0.85);
+  }
+}
+
+@media (max-width: 440px) {
+  .cc-home-hero {
+    padding: 24px 14px;
+    border-radius: 22px;
+    gap: 24px;
+  }
+
+  .cc-hero-title {
+    font-size: clamp(1.85rem, 9vw, 2.5rem);
+  }
+
+  .cc-floating-card-left,
+  .cc-floating-card-right,
+  .cc-floating-rating {
+    display: none;
+  }
+
+  .cc-spotlight-banner,
+  .cc-home-pillars,
+  .cc-home-promo-banner {
+    padding: 22px 14px;
+    border-radius: 20px;
+  }
+
+  .cc-hero-primary-btn,
+  .cc-hero-secondary-btn,
+  .cc-promo-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 300px) {
+  .cc-home-hero {
+    padding: 16px 10px;
+    border-radius: 16px;
+  }
+
+  .cc-hero-title {
+    font-size: 1.5rem;
+  }
+
+  .cc-spotlight-banner,
+  .cc-home-pillars,
+  .cc-home-promo-banner {
+    padding: 16px 10px;
   }
 }
 

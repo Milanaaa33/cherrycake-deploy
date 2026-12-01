@@ -27,7 +27,8 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Pickup points, delivery zones and time slots (CC-25) and their checks for a new order (CC-38).
+ * Pickup points, delivery zones and time slots (CC-25) and their checks for a
+ * new order (CC-38).
  */
 @Service
 @Transactional(readOnly = true)
@@ -68,7 +69,8 @@ public class FulfillmentService {
     }
 
     /**
-     * Delivery price of a zone in the region's currency, used to show the total before the order is placed.
+     * Delivery price of a zone in the region's currency, used to show the total
+     * before the order is placed.
      */
     public BigDecimal getDeliveryFee(Long deliveryZoneId, Region region) {
         DeliveryZone zone = deliveryZoneRepository.findById(deliveryZoneId)
@@ -82,9 +84,12 @@ public class FulfillmentService {
     }
 
     /**
-     * All slots of the day with the places left; a full or closed slot stays in the list with isAvailable = false.
-     * "remaining" = capacity minus everything already in the slot on that date (checkout orders and table bookings),
-     * so creating an order or a booking lowers it by one. A slot is available only while remaining > 0, it is open,
+     * All slots of the day with the places left; a full or closed slot stays in the
+     * list with isAvailable = false.
+     * "remaining" = capacity minus everything already in the slot on that date
+     * (checkout orders and table bookings),
+     * so creating an order or a booking lowers it by one. A slot is available only
+     * while remaining > 0, it is open,
      * and at least one table is still free for a booking.
      */
     public List<TimeSlotResponse> getTimeSlots(LocalDate date) {
@@ -107,8 +112,10 @@ public class FulfillmentService {
     }
 
     /**
-     * Checks the pickup or delivery fields of an order and prices the delivery in the region's currency.
-     * Does not reserve the slot: call {@link #reserveSlot} right before saving the order.
+     * Checks the pickup or delivery fields of an order and prices the delivery in
+     * the region's currency.
+     * Does not reserve the slot: call {@link #reserveSlot} right before saving the
+     * order.
      */
     public FulfillmentChoice resolve(
             FulfillmentType type, Long pickupPointId, Long deliveryZoneId, Long timeSlotId, Region region) {
@@ -143,7 +150,7 @@ public class FulfillmentService {
                 throw new ConflictException("Pickup point " + pickupPointId + " is not available");
             }
             String pointLabel = point.getName()
-                    + (point.getAddress() != null && !point.getAddress().isBlank() ? " — " + point.getAddress() : "");
+                    + (point.getAddress() != null && !point.getAddress().isBlank() ? " - " + point.getAddress() : "");
             return new FulfillmentChoice(type, point.getId(), null, slot.getId(), NO_FEE, pointLabel, describe(slot));
         }
 
@@ -166,8 +173,10 @@ public class FulfillmentService {
     }
 
     /**
-     * Locks the slot until the order's transaction ends and fails with 409 when it has no places left on that date.
-     * Places are counted the same way as in {@link #getTimeSlots}: orders plus table bookings.
+     * Locks the slot until the order's transaction ends and fails with 409 when it
+     * has no places left on that date.
+     * Places are counted the same way as in {@link #getTimeSlots}: orders plus
+     * table bookings.
      */
     @Transactional(propagation = Propagation.MANDATORY)
     public void reserveSlot(Long timeSlotId, LocalDate date) {

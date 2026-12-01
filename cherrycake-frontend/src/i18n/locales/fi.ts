@@ -195,7 +195,7 @@ export const fi: Dictionary = {
   'checkout.stepOrderDate': 'Tilauspäivä',
   'checkout.stepConfirm': 'Vahvistus',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'Yhteystiedot',
   'checkout.contactText': 'Keneen otamme yhteyttä tilaukseesi liittyen?',
   'checkout.fullName': 'Koko nimi',
@@ -207,7 +207,7 @@ export const fi: Dictionary = {
   'checkout.signedInHint': 'Kirjautunut tällä sähköpostilla',
   'checkout.changeEmail': 'Vaihda',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'Tilauksen tiedot',
   'checkout.detailsText': 'Valitse, miten ja milloin haluat vastaanottaa tilauksesi.',
   'checkout.receivingMethod': 'Toimitustapa',
@@ -229,7 +229,7 @@ export const fi: Dictionary = {
   'checkout.slotsLeft': '{count} jäljellä',
   'checkout.slotUnavailable': 'Ei saatavilla',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'Vahvista tilauksesi',
   'checkout.confirmText': 'Tarkista tiedot ja tee tilaus.',
   'checkout.reviewDateCountry': 'Tilauspäivä: {date} · Maa: {country}',

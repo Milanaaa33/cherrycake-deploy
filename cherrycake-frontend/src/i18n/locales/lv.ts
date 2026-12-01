@@ -95,7 +95,7 @@ export const lv: Dictionary = {
   'home.spotlightBadge': 'Konditora ieteiktais pāris',
   'home.spotlightTitle': 'Amatnieku konditoreja & kafija',
   'home.spotlightDesc':
-    'Katrs neaizmirstams deserts ir pelnījis ideālu pavadoni. Baudiet mūsu svaigi saputotos ogu kēksus kopā ar mājas grauzdēto kafiju — ideāli līdzsvaroti gan rīta kafijas pauzei, gan vakara svinībām.',
+    'Katrs neaizmirstams deserts ir pelnījis ideālu pavadoni. Baudiet mūsu svaigi saputotos ogu kēksus kopā ar mājas grauzdēto kafiju - ideāli līdzsvaroti gan rīta kafijas pauzei, gan vakara svinībām.',
   'home.spotlightBtn': 'Atklāt ceptuves ēdienkarti',
 
   // Home: value pillars
@@ -108,7 +108,7 @@ export const lv: Dictionary = {
     'Cepts mazās partijās katru rītu, lai katrā kumosā būtu nepārspējama tekstūra, sulīgums un smalks aromāts.',
   'home.pillar3Title': '1200+ laimīgu svinību',
   'home.pillar3Desc':
-    'No mājīgas pēcpusdienas tējas līdz lielām jubilejām un kāzām — mūsu deserti dāvā smaidus visos mūsu reģionos.',
+    'No mājīgas pēcpusdienas tējas līdz lielām jubilejām un kāzām - mūsu deserti dāvā smaidus visos mūsu reģionos.',
 
   // Home: promo banner
   'home.promoAria': 'Ēdienkartes baneris',
@@ -195,7 +195,7 @@ export const lv: Dictionary = {
   'checkout.stepOrderDate': 'Pasūtījuma datums',
   'checkout.stepConfirm': 'Apstiprināšana',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'Kontaktinformācija',
   'checkout.contactText': 'Ar ko mums sazināties par jūsu pasūtījumu?',
   'checkout.fullName': 'Vārds, uzvārds',
@@ -207,7 +207,7 @@ export const lv: Dictionary = {
   'checkout.signedInHint': 'Pieteicies ar šo e-pastu',
   'checkout.changeEmail': 'Mainīt',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'Pasūtījuma informācija',
   'checkout.detailsText': 'Izvēlieties, kā un kad vēlaties saņemt pasūtījumu.',
   'checkout.receivingMethod': 'Saņemšanas veids',
@@ -229,7 +229,7 @@ export const lv: Dictionary = {
   'checkout.slotsLeft': 'Atlikuši: {count}',
   'checkout.slotUnavailable': 'Nav pieejams',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'Apstipriniet pasūtījumu',
   'checkout.confirmText': 'Pārbaudiet datus un veiciet pasūtījumu.',
   'checkout.reviewDateCountry': 'Pasūtījuma datums: {date} · Valsts: {country}',

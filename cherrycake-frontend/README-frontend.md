@@ -1,4 +1,4 @@
-# Cherry Cake — Frontend
+# Cherry Cake - Frontend
 
 Single-page web application of the Cherry Cake café (EPAM University course project, team *Cherry Cake*):
 multi-country menu with modifiers, cart and checkout with pickup / delivery and time slots, table booking, email-code
@@ -129,7 +129,7 @@ states are explicit; exports are disabled until data is loaded.
 
 ### Languages
 `useTranslation()` returns `t(key, englishFallback, params)`. Dictionaries are flat key → text maps in
-`src/i18n/locales/<lang>.ts` (en, ru, uz, kk, ka, uk, zh, tr, hy, az, ro, et, lv, lt, fi, sv — the same 424 keys each).
+`src/i18n/locales/<lang>.ts` (en, ru, uz, kk, ka, uk, zh, tr, hy, az, ro, et, lv, lt, fi, sv - the same 424 keys each).
 Lookup order: current language → English → inline fallback, so a missing key never renders blank. The choice is saved as
 `cc_language`; switching the country suggests its language until a language is picked explicitly. `<html lang>` follows
 the language. To add a text: add the key to `locales/en.ts`, then to the other locales. Product and category names come

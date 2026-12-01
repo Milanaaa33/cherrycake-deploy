@@ -95,7 +95,7 @@ export const et: Dictionary = {
   'home.spotlightBadge': 'Kondiitri paarituskomplekt',
   'home.spotlightTitle': 'Käsitööküpsetis & kohv',
   'home.spotlightDesc':
-    'Iga meeldejääv magustoit väärib täiuslikku kaaslast. Naudi meie värskeid marjamuffineid koos maja röstitud kohviga — täiuslikult tasakaalus nii hommikuseks kohvipausiks kui ka õhtuseks tähistamiseks.',
+    'Iga meeldejääv magustoit väärib täiuslikku kaaslast. Naudi meie värskeid marjamuffineid koos maja röstitud kohviga - täiuslikult tasakaalus nii hommikuseks kohvipausiks kui ka õhtuseks tähistamiseks.',
   'home.spotlightBtn': 'Avasta pagarimenüüd',
 
   // Home: value pillars
@@ -108,7 +108,7 @@ export const et: Dictionary = {
     'Küpsetatud väikeste partiidena igal hommikul, et iga suutäis oleks võrreldamatu tekstuuri, mahlasuse ja õrna aroomiga.',
   'home.pillar3Title': '1200+ õnnelikku tähistamist',
   'home.pillar3Desc':
-    'Hubasest pärastlõunateest suurte aastapäevade ja pulmadeni — meie magustoidud toovad naeratuse kõigis meie piirkondades.',
+    'Hubasest pärastlõunateest suurte aastapäevade ja pulmadeni - meie magustoidud toovad naeratuse kõigis meie piirkondades.',
 
   // Home: promo banner
   'home.promoAria': 'Menüü bänner',
@@ -195,7 +195,7 @@ export const et: Dictionary = {
   'checkout.stepOrderDate': 'Tellimuse kuupäev',
   'checkout.stepConfirm': 'Kinnitus',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'Kontaktandmed',
   'checkout.contactText': 'Kellega peaksime tellimuse asjus ühendust võtma?',
   'checkout.fullName': 'Täisnimi',
@@ -207,7 +207,7 @@ export const et: Dictionary = {
   'checkout.signedInHint': 'Sisse logitud selle e-postiga',
   'checkout.changeEmail': 'Muuda',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'Tellimuse andmed',
   'checkout.detailsText': 'Vali, kuidas ja millal soovid tellimuse kätte saada.',
   'checkout.receivingMethod': 'Kättesaamise viis',
@@ -229,7 +229,7 @@ export const et: Dictionary = {
   'checkout.slotsLeft': '{count} vaba',
   'checkout.slotUnavailable': 'Pole saadaval',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'Kinnita tellimus',
   'checkout.confirmText': 'Kontrolli andmed üle ja esita tellimus.',
   'checkout.reviewDateCountry': 'Tellimuse kuupäev: {date} · Riik: {country}',

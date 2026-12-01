@@ -195,7 +195,7 @@ export const lt: Dictionary = {
   'checkout.stepOrderDate': 'Užsakymo data',
   'checkout.stepConfirm': 'Patvirtinimas',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'Kontaktinė informacija',
   'checkout.contactText': 'Su kuo susisiekti dėl jūsų užsakymo?',
   'checkout.fullName': 'Vardas ir pavardė',
@@ -207,7 +207,7 @@ export const lt: Dictionary = {
   'checkout.signedInHint': 'Prisijungta šiuo el. paštu',
   'checkout.changeEmail': 'Keisti',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'Užsakymo informacija',
   'checkout.detailsText': 'Pasirinkite, kaip ir kada norite gauti užsakymą.',
   'checkout.receivingMethod': 'Gavimo būdas',
@@ -229,7 +229,7 @@ export const lt: Dictionary = {
   'checkout.slotsLeft': 'Liko {count}',
   'checkout.slotUnavailable': 'Negalima',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'Patvirtinkite užsakymą',
   'checkout.confirmText': 'Patikrinkite duomenis ir pateikite užsakymą.',
   'checkout.reviewDateCountry': 'Užsakymo data: {date} · Šalis: {country}',

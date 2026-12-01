@@ -95,7 +95,7 @@ export const tr: Dictionary = {
   'home.spotlightBadge': 'Pasta Şefinin Eşleşmesi',
   'home.spotlightTitle': 'El Yapımı Tatlı & Kahve Eşleşmesi',
   'home.spotlightDesc':
-    'Her unutulmaz tatlı, kusursuz bir eşlikçiyi hak eder. Taze çırpılmış orman meyveli cupcake\'lerimizi evin özel kavrulmuş kahvesiyle birlikte deneyin — sabah kahve molanız ya da akşam kutlamanız için kusursuz bir denge.',
+    'Her unutulmaz tatlı, kusursuz bir eşlikçiyi hak eder. Taze çırpılmış orman meyveli cupcake\'lerimizi evin özel kavrulmuş kahvesiyle birlikte deneyin - sabah kahve molanız ya da akşam kutlamanız için kusursuz bir denge.',
   'home.spotlightBtn': 'Pastane Menüsünü Keşfet',
 
   // Home: value pillars
@@ -195,7 +195,7 @@ export const tr: Dictionary = {
   'checkout.stepOrderDate': 'Sipariş tarihi',
   'checkout.stepConfirm': 'Onay',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'İletişim bilgileri',
   'checkout.contactText': 'Siparişinizle ilgili kiminle iletişime geçelim?',
   'checkout.fullName': 'Ad soyad',
@@ -207,7 +207,7 @@ export const tr: Dictionary = {
   'checkout.signedInHint': 'Bu e-posta ile giriş yapıldı',
   'checkout.changeEmail': 'Değiştir',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'Sipariş ayrıntıları',
   'checkout.detailsText': 'Siparişinizi nasıl ve ne zaman almak istediğinizi seçin.',
   'checkout.receivingMethod': 'Teslim yöntemi',
@@ -229,7 +229,7 @@ export const tr: Dictionary = {
   'checkout.slotsLeft': '{count} kaldı',
   'checkout.slotUnavailable': 'Dolu',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'Siparişinizi onaylayın',
   'checkout.confirmText': 'Bilgilerinizi kontrol edin ve siparişi verin.',
   'checkout.reviewDateCountry': 'Sipariş tarihi: {date} · Ülke: {country}',

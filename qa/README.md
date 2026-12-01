@@ -1,4 +1,4 @@
-# Cherry Cake — QA Suite Directory (`/qa`)
+# Cherry Cake - QA Suite Directory (`/qa`)
 
 Complete Quality Assurance documentation, Postman/Newman suites, SQL reconciliation scripts, and bug templates for **QA Java (QAJ)** and **QA Frontend (QAF)**.
 
@@ -32,8 +32,8 @@ Complete Quality Assurance documentation, Postman/Newman suites, SQL reconciliat
 ## 2. Automated QA Tests in Codebase
 
 ### Backend (`cherrycake-backend/src/test/java`)
-- `com.cherrycake.pricing.service.QaFormulaVerificationTests` — 37 automated assertions covering all 25+ CC-16 pricing & boundary cases.
-- `com.cherrycake.report.QaReportReconciliationTests` — MockMvc + JDBC + PDF text extraction reconciling `Web JSON = Exported PDF = SQL` across all 3 CC-56 filter sets.
+- `com.cherrycake.pricing.service.QaFormulaVerificationTests` - 37 automated assertions covering all 25+ CC-16 pricing & boundary cases.
+- `com.cherrycake.report.QaReportReconciliationTests` - MockMvc + JDBC + PDF text extraction reconciling `Web JSON = Exported PDF = SQL` across all 3 CC-56 filter sets.
 
 ### Frontend (`cherrycake-frontend/src/pages`)
 - `UIKit.test.tsx` (CC-17)

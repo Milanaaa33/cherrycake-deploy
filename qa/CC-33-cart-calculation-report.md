@@ -1,6 +1,6 @@
-# CC-33 — Cart Calculation Verification Report (`POST /api/cart/calculate`)
+# CC-33 - Cart Calculation Verification Report (`POST /api/cart/calculate`)
 
-**Task:** CC-33 (QAJ — Mandatory, Week 2)  
+**Task:** CC-33 (QAJ - Mandatory, Week 2)  
 **Target Endpoint:** `POST /api/cart/calculate`  
 **Verified Against:**
 - Unit formula suite: `PriceCalculatorServiceTests` + `QaFormulaVerificationTests`

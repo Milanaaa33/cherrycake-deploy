@@ -1,4 +1,4 @@
-# CC-17 — QAF Frontend UI, Design Tokens & Accessibility Checklist
+# CC-17 - QAF Frontend UI, Design Tokens & Accessibility Checklist
 
 **Role:** QA Frontend (QAF)  
 **Target App:** `cherrycake-frontend` (`https://cherrycake-deploy.vercel.app` / `http://localhost:5173`)  

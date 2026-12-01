@@ -70,7 +70,7 @@ export function About() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
             gap: '16px',
             maxWidth: '920px',
             margin: '0 auto'
@@ -119,7 +119,7 @@ export function About() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
             gap: '32px',
             alignItems: 'center'
           }}
@@ -280,7 +280,7 @@ export function About() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))',
             gap: '20px'
           }}
         >
@@ -391,7 +391,7 @@ export function About() {
           </button>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px' }}>
           {/* Café Dining */}
           <div style={{ background: 'var(--color-surface-soft)', border: '1px solid var(--cherry-border)', borderRadius: '16px', padding: '20px' }}>
             <div style={{ fontSize: '1.6rem', marginBottom: '6px' }}>☕</div>
@@ -448,7 +448,7 @@ export function About() {
           </h2>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '20px' }}>
           <div style={{ background: 'var(--cherry-card)', border: '1.5px solid var(--cherry-border)', borderRadius: '20px', padding: '24px', textAlign: 'center' }}>
             <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: 'rgba(230, 57, 96, 0.2)', border: '2px solid var(--raspberry-coulis)', margin: '0 auto 12px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '32px' }}>
               👨‍🍳

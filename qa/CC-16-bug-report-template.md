@@ -1,4 +1,4 @@
-# CC-16 / CC-17 — Standardized Bug Report Template (GitHub Issues)
+# CC-16 / CC-17 - Standardized Bug Report Template (GitHub Issues)
 
 All QAJ and QAF defects must be logged in **GitHub Issues** using this structure (also available directly as `.github/ISSUE_TEMPLATE/bug_report.md`).
 
