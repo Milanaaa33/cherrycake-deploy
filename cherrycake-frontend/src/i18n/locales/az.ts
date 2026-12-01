@@ -95,7 +95,7 @@ export const az: Dictionary = {
   'home.spotlightBadge': 'Şirniyyat Şefinin Tandemi',
   'home.spotlightTitle': 'Əl İşi Şirniyyat & Qəhvə Tandemi',
   'home.spotlightDesc':
-    'Hər yaddaqalan desert mükəmməl yoldaşa layiqdir. Təzə çalınmış giləmeyvəli kapkeyklərimizi evin xüsusi qovrulmuş qəhvəsi ilə dadın — səhər qəhvə fasiləniz və ya axşam bayramınız üçün mükəmməl tarazlıq.',
+    'Hər yaddaqalan desert mükəmməl yoldaşa layiqdir. Təzə çalınmış giləmeyvəli kapkeyklərimizi evin xüsusi qovrulmuş qəhvəsi ilə dadın - səhər qəhvə fasiləniz və ya axşam bayramınız üçün mükəmməl tarazlıq.',
   'home.spotlightBtn': 'Çörəkxana Menyusunu Kəşf Et',
 
   // Home: value pillars
@@ -195,7 +195,7 @@ export const az: Dictionary = {
   'checkout.stepOrderDate': 'Sifariş tarixi',
   'checkout.stepConfirm': 'Təsdiq',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'Əlaqə məlumatları',
   'checkout.contactText': 'Sifarişinizlə bağlı kiminlə əlaqə saxlayaq?',
   'checkout.fullName': 'Ad, soyad',
@@ -207,7 +207,7 @@ export const az: Dictionary = {
   'checkout.signedInHint': 'Bu e-poçtla daxil olmusunuz',
   'checkout.changeEmail': 'Dəyiş',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'Sifariş təfərrüatları',
   'checkout.detailsText': 'Sifarişi necə və nə vaxt almaq istədiyinizi seçin.',
   'checkout.receivingMethod': 'Alma üsulu',
@@ -229,7 +229,7 @@ export const az: Dictionary = {
   'checkout.slotsLeft': '{count} qalıb',
   'checkout.slotUnavailable': 'Məşğuldur',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'Sifarişinizi təsdiqləyin',
   'checkout.confirmText': 'Məlumatlarınızı yoxlayın və sifarişi verin.',
   'checkout.reviewDateCountry': 'Sifariş tarixi: {date} · Ölkə: {country}',

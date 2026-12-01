@@ -314,7 +314,7 @@ export default function Booking() {
               borderRadius: "14px",
               padding: "16px",
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 110px), 1fr))",
               gap: "12px",
               marginBottom: "24px",
               textAlign: "center",
@@ -394,7 +394,7 @@ export default function Booking() {
               gap: 18,
             }}
           >
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 14 }}>
               <DatePicker
                 label={t("booking.date", "Booking date")}
                 value={date}
@@ -439,7 +439,7 @@ export default function Booking() {
                 </p>
               )}
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 14 }}>
               <CustomSelect
                 label={t("booking.guests", "Number of guests")}
                 value={guestsCount}
@@ -457,7 +457,7 @@ export default function Booking() {
               />
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 14 }}>
               <Input
                 label={t("booking.phone", "Phone number")}
                 type="tel"

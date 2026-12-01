@@ -139,7 +139,7 @@ export default function IntroLoader() {
 
   let statusText = t('intro.preparing', 'Preparing seasonal menu & artisan visuals…');
   if (backendUp) {
-    statusText = t('intro.ready', 'Patisserie kitchen ready — welcome!');
+    statusText = t('intro.ready', 'Patisserie kitchen ready - welcome!');
   } else if (elapsedSec >= 3) {
     statusText = t(
       'intro.wakingServer',

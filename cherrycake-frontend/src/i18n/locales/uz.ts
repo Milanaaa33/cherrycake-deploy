@@ -95,20 +95,20 @@ export const uz: Dictionary = {
   'home.spotlightBadge': 'Bosh qandolatchi juftligi',
   'home.spotlightTitle': 'Mualliflik pishiriq va qahva juftligi',
   'home.spotlightDesc':
-    'Har bir esda qolarli desert o\'zining mukammal juftiga loyiq. Yangi rezavorli kapkeyklarimizni uy qovurmasidagi maxsus qahva bilan tatib ko\'ring — ertalabki qahva tanaffusi yoki kechki bayram uchun mukammal uyg\'unlik.',
+    'Har bir esda qolarli desert o\'zining mukammal juftiga loyiq. Yangi rezavorli kapkeyklarimizni uy qovurmasidagi maxsus qahva bilan tatib ko\'ring - ertalabki qahva tanaffusi yoki kechki bayram uchun mukammal uyg\'unlik.',
   'home.spotlightBtn': 'Novvoyxona menyusini ochish',
 
   // Home: value pillars
   'home.pillarsAria': 'Novvoyxona standartlari va kafolatlari',
   'home.pillar1Title': 'Sifatli masalliqlar, unutilmas ta\'m',
   'home.pillar1Desc':
-    'Biz faqat tabiiy qaymoq, organik un va fermerlarning yangi rezavorlaridan foydalanamiz — sun\'iy bo\'yoqlar va konservantlarsiz.',
+    'Biz faqat tabiiy qaymoq, organik un va fermerlarning yangi rezavorlaridan foydalanamiz - sun\'iy bo\'yoqlar va konservantlarsiz.',
   'home.pillar2Title': 'Har kuni yangi pishiriladi',
   'home.pillar2Desc':
     'Har tong kichik partiyalarda pishiramiz, shunda har bir luqmada mukammal tekstura, namlik va nozik hid bo\'ladi.',
   'home.pillar3Title': '1 200+ baxtli bayram',
   'home.pillar3Desc':
-    'Shinam choy ziyofatidan tortib katta yubiley va to\'ylargacha — desertlarimiz barcha mintaqalarimizda tabassum ulashadi.',
+    'Shinam choy ziyofatidan tortib katta yubiley va to\'ylargacha - desertlarimiz barcha mintaqalarimizda tabassum ulashadi.',
 
   // Home: promo banner
   'home.promoAria': 'Menyuga o\'tish banneri',
@@ -141,7 +141,7 @@ export const uz: Dictionary = {
 
   // Order success
   'orderSuccess.noOrderTitle': 'Ko\'rsatish uchun buyurtma yo\'q',
-  'orderSuccess.noOrderText': 'Avval buyurtma bering — uning tasdig\'i shu yerda ko\'rinadi.',
+  'orderSuccess.noOrderText': 'Avval buyurtma bering - uning tasdig\'i shu yerda ko\'rinadi.',
   'orderSuccess.backToMenu': 'Menyuga qaytish',
   'orderSuccess.eyebrow': 'CHERRY CAKE · RAHMAT',
   'orderSuccess.title': 'Buyurtmangiz qabul qilindi!',
@@ -182,7 +182,7 @@ export const uz: Dictionary = {
   // Checkout page: headings, empty state, navigation
   'checkout.eyebrow': 'CHERRY CAKE · SIZNING BUYURTMANGIZ',
   'checkout.title': 'Buyurtmani rasmiylashtirish',
-  'checkout.subtitle': 'Yana bir-ikki ma\'lumot — va shirin lahzangiz yo\'lga chiqadi.',
+  'checkout.subtitle': 'Yana bir-ikki ma\'lumot - va shirin lahzangiz yo\'lga chiqadi.',
   'checkout.emptyTitle': 'Savatingiz bo\'sh',
   'checkout.emptyText': 'Buyurtmani rasmiylashtirishdan oldin savatga biror shirinlik qo\'shing.',
   'checkout.browseMenu': 'Menyuga o\'tish',
@@ -195,7 +195,7 @@ export const uz: Dictionary = {
   'checkout.stepOrderDate': 'Buyurtma sanasi',
   'checkout.stepConfirm': 'Tasdiqlash',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'Aloqa ma\'lumotlari',
   'checkout.contactText': 'Buyurtma bo\'yicha kim bilan bog\'lanamiz?',
   'checkout.fullName': 'To\'liq ism',
@@ -207,7 +207,7 @@ export const uz: Dictionary = {
   'checkout.signedInHint': 'Siz shu pochta bilan kirgansiz',
   'checkout.changeEmail': 'O\'zgartirish',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'Buyurtma tafsilotlari',
   'checkout.detailsText': 'Buyurtmani qanday va qachon olishni tanlang.',
   'checkout.receivingMethod': 'Olish usuli',
@@ -229,7 +229,7 @@ export const uz: Dictionary = {
   'checkout.slotsLeft': '{count} ta qoldi',
   'checkout.slotUnavailable': 'Band',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'Buyurtmani tasdiqlang',
   'checkout.confirmText': 'Ma\'lumotlarni tekshirib, buyurtma bering.',
   'checkout.reviewDateCountry': 'Buyurtma sanasi: {date} · Mamlakat: {country}',

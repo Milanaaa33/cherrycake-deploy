@@ -90,6 +90,8 @@ export default function Home() {
               alt="Artisan Strawberry Charlotte Cake"
               className="cc-hero-cake-image"
               loading="eager"
+              decoding="async"
+              fetchPriority="high"
             />
 
             {/* Floating Left Card: Chocolate Indulgence */}
@@ -105,6 +107,8 @@ export default function Home() {
                 src={treatChocolate}
                 alt="Chocolate cake thumbnail"
                 className="cc-floating-thumb"
+                loading="lazy"
+                decoding="async"
               />
               <div className="cc-floating-info">
                 <span className="cc-floating-title">{t('hero.chocolate', 'Chocolate Indulgence')}</span>
@@ -127,6 +131,8 @@ export default function Home() {
                 src={treatCupcake}
                 alt="Strawberry treat thumbnail"
                 className="cc-floating-thumb"
+                loading="lazy"
+                decoding="async"
               />
               <div className="cc-floating-info">
                 <span className="cc-floating-title">{t('hero.strawberry', 'Strawberry Bliss')}</span>
@@ -173,6 +179,7 @@ export default function Home() {
                 alt="Velvet Latte & Specialty Brews"
                 className="cc-treat-img"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="cc-treat-body">
@@ -202,6 +209,7 @@ export default function Home() {
                 alt="Artisan Chocolate Truffle Cake"
                 className="cc-treat-img"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="cc-treat-body">
@@ -231,6 +239,7 @@ export default function Home() {
                 alt="Golden Honey & Vanilla Cake Slices"
                 className="cc-treat-img"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="cc-treat-body">
@@ -257,6 +266,7 @@ export default function Home() {
             alt="Handcrafted berry cupcake with swirl cream"
             className="cc-spotlight-img"
             loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -270,7 +280,7 @@ export default function Home() {
           </h2>
 
           <p className="cc-spotlight-text">
-            {t('spotlight.desc', 'Every memorable dessert deserves its perfect counterpart. Enjoy our freshly whipped berry cupcakes alongside our house-specialty roast coffee — balanced to perfection for your morning coffee break or evening celebration.')}
+            {t('spotlight.desc', 'Every memorable dessert deserves its perfect counterpart. Enjoy our freshly whipped berry cupcakes alongside our house-specialty roast coffee - balanced to perfection for your morning coffee break or evening celebration.')}
           </p>
 
           <div>

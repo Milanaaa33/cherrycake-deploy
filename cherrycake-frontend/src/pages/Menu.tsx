@@ -286,11 +286,11 @@ function ProductModal({
             <legend style={{ fontWeight: 700, marginBottom: 4 }}>
               {group.isRequired
                 ? t('menu.groupRequired', '{name} (Required)', {
-                    name: translateModifierGroupName(t, group.name),
-                  })
+                  name: translateModifierGroupName(t, group.name),
+                })
                 : t('menu.groupOptional', '{name} (Optional)', {
-                    name: translateModifierGroupName(t, group.name),
-                  })}
+                  name: translateModifierGroupName(t, group.name),
+                })}
             </legend>
             {group.modifiers.map((modifier) => {
               const checked = selectedModifiers[group.id]?.includes(modifier.id) ?? false;
@@ -298,13 +298,13 @@ function ProductModal({
               const label =
                 modifier.priceDelta > 0
                   ? t('menu.modifierWithPrice', '{name} (+{symbol} {price} {currency})', {
-                      name: translatedModifierName,
-                      symbol,
-                      price: modifier.priceDelta.toLocaleString('en-US', {
-                        maximumFractionDigits: 2,
-                      }),
-                      currency,
-                    })
+                    name: translatedModifierName,
+                    symbol,
+                    price: modifier.priceDelta.toLocaleString('en-US', {
+                      maximumFractionDigits: 2,
+                    }),
+                    currency,
+                  })
                   : translatedModifierName;
 
               return group.type === 'SINGLE' ? (
@@ -318,23 +318,23 @@ function ProductModal({
                   onClick={
                     !group.isRequired
                       ? () => {
-                          if (checked) {
-                            updateModifierSelection(group, modifier.id, false);
-                          }
+                        if (checked) {
+                          updateModifierSelection(group, modifier.id, false);
                         }
+                      }
                       : undefined
                   }
                   onKeyDown={
                     !group.isRequired
                       ? (event) => {
-                          if (
-                            checked &&
-                            (event.key === ' ' || event.key === 'Backspace' || event.key === 'Delete')
-                          ) {
-                            event.preventDefault();
-                            updateModifierSelection(group, modifier.id, false);
-                          }
+                        if (
+                          checked &&
+                          (event.key === ' ' || event.key === 'Backspace' || event.key === 'Delete')
+                        ) {
+                          event.preventDefault();
+                          updateModifierSelection(group, modifier.id, false);
                         }
+                      }
                       : undefined
                   }
                 />
@@ -648,7 +648,7 @@ export default function Menu() {
         style={{
           display: 'grid',
           gap: 20,
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
         }}
       >
         {isWaitingForDb ? (
@@ -664,11 +664,11 @@ export default function Menu() {
                 <span className="cc-menu-db-countdown">
                   {remainingSeconds > 0
                     ? t('menu.dbEstimatedRemaining', '~{time} remaining', {
-                        time: formatDbClock(remainingSeconds),
-                      })
+                      time: formatDbClock(remainingSeconds),
+                    })
                     : t('menu.dbFinalizing', 'Finalizing DB connection ({time})', {
-                        time: formatDbClock(elapsedSeconds),
-                      })}
+                      time: formatDbClock(elapsedSeconds),
+                    })}
                 </span>
               </div>
 
@@ -682,9 +682,9 @@ export default function Menu() {
               <div className="cc-menu-db-timer-foot">
                 <span>
                   {isAutoRetrying
-                    ? t('menu.dbRetryingIn', 'PostgreSQL is still booting — checking again in {seconds}s…', {
-                        seconds: String(retryCountdown),
-                      })
+                    ? t('menu.dbRetryingIn', 'PostgreSQL is still booting - checking again in {seconds}s…', {
+                      seconds: String(retryCountdown),
+                    })
                     : t('menu.dbConnecting', 'Starting cloud server & loading today’s artisanal pastries…')}
                 </span>
                 <Button type="button" variant="secondary" onClick={triggerImmediateCheck}>
@@ -737,6 +737,8 @@ export default function Menu() {
                       alt={displayProductName}
                       className="cc-menu-card-img"
                       style={imageStyle}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <p style={{ color: 'var(--text-dim)', fontSize: '0.92rem', lineHeight: 1.55, margin: '0 0 16px 0' }}>

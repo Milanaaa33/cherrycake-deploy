@@ -2,11 +2,23 @@
 @import './reset.css';
 
 /* Base Body Styles */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
 body {
   background-color: var(--cherry-void);
   color: var(--color-text);
   font-family: var(--font-sans);
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -402,6 +414,8 @@ body {
   flex-direction: column;
   gap: 6px;
   padding: 16px 24px 20px;
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
   background: var(--nav-bg);
   border-bottom: 1px solid var(--cherry-border);
   backdrop-filter: blur(20px);
@@ -488,6 +502,18 @@ body {
   }
   .theme-toggle-btn {
     padding: 6px 10px;
+  }
+}
+
+.navbar-desktop-switchers {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .navbar-desktop-switchers {
+    display: none !important;
   }
 }
 
@@ -2378,8 +2404,9 @@ textarea,
 
 .cake-display-plate {
   position: relative;
-  width: 340px;
+  width: min(340px, 100%);
   height: 380px;
+  max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2898,8 +2925,8 @@ textarea,
   top: calc(100% + 8px);
   left: 0;
   z-index: 90;
-  width: 320px;
-  max-width: calc(100vw - 32px);
+  width: min(320px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
   padding: 16px;
   border-radius: 18px;
   background: var(--color-surface);
@@ -3269,5 +3296,133 @@ textarea,
   font-family: inherit;
   box-sizing: border-box;
 }
+
+/* ==========================================================================
+   ADAPTABILITY FOR ALL RESOLUTIONS (ULTRA-WIDE TO 240px "NOKIA 3310" MODE)
+   ========================================================================== */
+h1,
+h2,
+h3,
+h4,
+p,
+.cc-card {
+  overflow-wrap: anywhere;
+}
+
+table {
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .audio-bar .audio-right {
+    display: none;
+  }
+
+  .audio-bar {
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .storefront-footer {
+    padding: 44px 16px 88px;
+  }
+
+  .custom-cake-tiers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .cc-navbar {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .navbar-title {
+    font-size: 0.94rem;
+  }
+
+  .navbar-actions {
+    gap: 6px;
+  }
+
+  .theme-toggle-btn,
+  .cart-trigger-btn,
+  .navbar-hamburger-btn {
+    padding: 6px 8px;
+    min-height: 36px;
+  }
+
+  .cc-card {
+    padding: 14px !important;
+  }
+
+  .cc-btn {
+    padding: 10px 14px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .cc-menu-tab {
+    padding: 8px 12px !important;
+    font-size: 0.8rem !important;
+  }
+
+  .cc-menu-db-timer {
+    padding: 14px;
+  }
+
+  .audio-bar {
+    width: calc(100% - 14px);
+    bottom: 8px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .audio-bar .audio-status-label {
+    display: none;
+  }
+
+  .audio-bar .audio-track-name {
+    font-size: 0.76rem;
+    max-width: 100px;
+  }
+
+  .footer-container {
+    padding: 0 10px;
+  }
+
+  .footer-bottom-links {
+    gap: 10px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 280px) {
+  .navbar-brand-text {
+    display: none;
+  }
+
+  .cc-card {
+    padding: 10px !important;
+  }
+
+  .audio-bar .audio-disc {
+    display: none;
+  }
+
+  .audio-bar .audio-track-name {
+    max-width: 72px;
+  }
+
+  .cc-date-popover {
+    padding: 10px;
+  }
+
+  .cc-date-day {
+    font-size: 0.72rem;
+    min-height: 28px;
+  }
+}
+
 
 

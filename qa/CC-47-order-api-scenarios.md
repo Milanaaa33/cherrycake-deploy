@@ -1,8 +1,8 @@
-# CC-47 — Order API Scenarios (`POST /api/orders`, `GET /api/orders/my`, `POST /api/orders/my/claim`)
+# CC-47 - Order API Scenarios (`POST /api/orders`, `GET /api/orders/my`, `POST /api/orders/my/claim`)
 
 **Controller:** `OrderController` (`/api/orders`)  
 **Swagger Tag:** `Orders`  
-**Requirement:** Mandatory (Week 3) — Guest checkout validation, server-side recalculation, and persistence.
+**Requirement:** Mandatory (Week 3) - Guest checkout validation, server-side recalculation, and persistence.
 
 ---
 

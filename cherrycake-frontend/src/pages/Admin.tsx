@@ -330,53 +330,53 @@ function CatalogTab({ t, categories, products, canEdit, onChanged, onFlash }: Ca
       <section className="admin-card">
         <h2>{t('admin.categoriesTitle', 'Categories')}</h2>
         <div className="admin-table-wrap">
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th scope="col">{t('admin.colName', 'Name')}</th>
-              <th scope="col">{t('admin.colOrder', 'Order')}</th>
-              <th scope="col">{t('admin.colProducts', 'Products')}</th>
-              {canEdit && <th scope="col">{t('admin.colActions', 'Actions')}</th>}
-            </tr>
-          </thead>
-          <tbody>
-            {categories.map((category) => (
-              <tr key={category.id}>
-                <td>{category.name}</td>
-                <td>{category.sortOrder}</td>
-                <td>{category.productCount}</td>
-                {canEdit && (
-                  <td className="admin-actions">
-                    <button
-                      type="button"
-                      className="admin-link"
-                      onClick={() => {
-                        setEditingCategory(category);
-                        setCategoryName(category.name);
-                        setCategoryOrder(String(category.sortOrder));
-                      }}
-                    >
-                      {t('common.edit', 'Edit')}
-                    </button>
-                    <button
-                      type="button"
-                      className="admin-link admin-link--danger"
-                      disabled={category.productCount > 0}
-                      title={
-                        category.productCount > 0
-                          ? t('admin.categoryNotEmpty', 'Move or delete its products first')
-                          : undefined
-                      }
-                      onClick={() => removeCategory(category)}
-                    >
-                      {t('common.delete', 'Delete')}
-                    </button>
-                  </td>
-                )}
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th scope="col">{t('admin.colName', 'Name')}</th>
+                <th scope="col">{t('admin.colOrder', 'Order')}</th>
+                <th scope="col">{t('admin.colProducts', 'Products')}</th>
+                {canEdit && <th scope="col">{t('admin.colActions', 'Actions')}</th>}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {categories.map((category) => (
+                <tr key={category.id}>
+                  <td>{category.name}</td>
+                  <td>{category.sortOrder}</td>
+                  <td>{category.productCount}</td>
+                  {canEdit && (
+                    <td className="admin-actions">
+                      <button
+                        type="button"
+                        className="admin-link"
+                        onClick={() => {
+                          setEditingCategory(category);
+                          setCategoryName(category.name);
+                          setCategoryOrder(String(category.sortOrder));
+                        }}
+                      >
+                        {t('common.edit', 'Edit')}
+                      </button>
+                      <button
+                        type="button"
+                        className="admin-link admin-link--danger"
+                        disabled={category.productCount > 0}
+                        title={
+                          category.productCount > 0
+                            ? t('admin.categoryNotEmpty', 'Move or delete its products first')
+                            : undefined
+                        }
+                        onClick={() => removeCategory(category)}
+                      >
+                        {t('common.delete', 'Delete')}
+                      </button>
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
         {canEdit && (
@@ -426,50 +426,50 @@ function CatalogTab({ t, categories, products, canEdit, onChanged, onFlash }: Ca
       <section className="admin-card">
         <h2>{t('admin.productsTitle', 'Products')}</h2>
         <div className="admin-table-wrap">
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th scope="col">{t('admin.colProduct', 'Product')}</th>
-              <th scope="col">{t('admin.colCategory', 'Category')}</th>
-              <th scope="col">{t('admin.colAvailableIn', 'Available in')}</th>
-              {canEdit && <th scope="col">{t('admin.colActions', 'Actions')}</th>}
-            </tr>
-          </thead>
-          <tbody>
-            {products.map((product) => {
-              const available = product.prices.filter((price) => price.inStock).length;
-              return (
-                <tr key={product.id}>
-                  <td>
-                    <strong>{product.name}</strong>
-                    {product.description && <div className="admin-muted">{product.description}</div>}
-                  </td>
-                  <td>{product.categoryName}</td>
-                  <td>
-                    {t('admin.availableCount', '{available} of {total} regions', {
-                      available,
-                      total: product.prices.length,
-                    })}
-                  </td>
-                  {canEdit && (
-                    <td className="admin-actions">
-                      <button type="button" className="admin-link" onClick={() => startEditProduct(product)}>
-                        {t('common.edit', 'Edit')}
-                      </button>
-                      <button
-                        type="button"
-                        className="admin-link admin-link--danger"
-                        onClick={() => removeProduct(product)}
-                      >
-                        {t('common.delete', 'Delete')}
-                      </button>
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th scope="col">{t('admin.colProduct', 'Product')}</th>
+                <th scope="col">{t('admin.colCategory', 'Category')}</th>
+                <th scope="col">{t('admin.colAvailableIn', 'Available in')}</th>
+                {canEdit && <th scope="col">{t('admin.colActions', 'Actions')}</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {products.map((product) => {
+                const available = product.prices.filter((price) => price.inStock).length;
+                return (
+                  <tr key={product.id}>
+                    <td>
+                      <strong>{product.name}</strong>
+                      {product.description && <div className="admin-muted">{product.description}</div>}
                     </td>
-                  )}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                    <td>{product.categoryName}</td>
+                    <td>
+                      {t('admin.availableCount', '{available} of {total} regions', {
+                        available,
+                        total: product.prices.length,
+                      })}
+                    </td>
+                    {canEdit && (
+                      <td className="admin-actions">
+                        <button type="button" className="admin-link" onClick={() => startEditProduct(product)}>
+                          {t('common.edit', 'Edit')}
+                        </button>
+                        <button
+                          type="button"
+                          className="admin-link admin-link--danger"
+                          onClick={() => removeProduct(product)}
+                        >
+                          {t('common.delete', 'Delete')}
+                        </button>
+                      </td>
+                    )}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
 
         {canEdit && (
@@ -964,7 +964,7 @@ function UsersTab({ t, users, canEdit, selfEmail, onChanged, onFlash }: UsersTab
                   </Badge>
                   {user.bootstrap && <span className="admin-muted"> · {t('admin.bootstrap', 'from ADMIN_EMAILS')}</span>}
                 </td>
-                <td className="admin-muted">{user.grantedBy ?? '—'}</td>
+                <td className="admin-muted">{user.grantedBy ?? '-'}</td>
                 {canEdit && (
                   <td className="admin-actions">
                     <button

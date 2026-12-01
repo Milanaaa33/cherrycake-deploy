@@ -95,20 +95,20 @@ export const kk: Dictionary = {
   'home.spotlightBadge': 'Бас кондитердің үйлесімі',
   'home.spotlightTitle': 'Авторлық пісірме мен кофе үйлесімі',
   'home.spotlightDesc':
-    'Әрбір есте қаларлық десерт өзінің мінсіз жұбына лайық. Жаңа жидекті капкейктерімізді үйде қуырылған фирмалық кофемен бірге татып көріңіз — таңғы кофе үзілісіне де, кешкі мерекеге де тамаша үйлесім.',
+    'Әрбір есте қаларлық десерт өзінің мінсіз жұбына лайық. Жаңа жидекті капкейктерімізді үйде қуырылған фирмалық кофемен бірге татып көріңіз - таңғы кофе үзілісіне де, кешкі мерекеге де тамаша үйлесім.',
   'home.spotlightBtn': 'Наубайхана мәзірін ашу',
 
   // Home: value pillars
   'home.pillarsAria': 'Наубайхана стандарттары мен кепілдіктері',
   'home.pillar1Title': 'Сапалы ингредиенттер, ұмытылмас дәм',
   'home.pillar1Desc':
-    'Біз тек табиғи кілегей, органикалық ұн және фермерлердің жаңа жидектерін қолданамыз — жасанды бояғыштар мен консерванттарсыз.',
+    'Біз тек табиғи кілегей, органикалық ұн және фермерлердің жаңа жидектерін қолданамыз - жасанды бояғыштар мен консерванттарсыз.',
   'home.pillar2Title': 'Күн сайын жаңа пісірілген',
   'home.pillar2Desc':
     'Әр таңертең шағын партиялармен пісіреміз, сондықтан әрбір тілімде мінсіз текстура, шырындылық және нәзік хош иіс болады.',
   'home.pillar3Title': '1 200+ бақытты мереке',
   'home.pillar3Desc':
-    'Жайлы шай ішуден бастап үлкен мерейтойлар мен тойларға дейін — десерттеріміз барлық аймақтарымызда күлкі сыйлайды.',
+    'Жайлы шай ішуден бастап үлкен мерейтойлар мен тойларға дейін - десерттеріміз барлық аймақтарымызда күлкі сыйлайды.',
 
   // Home: promo banner
   'home.promoAria': 'Мәзірге өту баннері',
@@ -141,7 +141,7 @@ export const kk: Dictionary = {
 
   // Order success
   'orderSuccess.noOrderTitle': 'Көрсетілетін тапсырыс жоқ',
-  'orderSuccess.noOrderText': 'Алдымен тапсырыс беріңіз — оның растауы осы жерде көрсетіледі.',
+  'orderSuccess.noOrderText': 'Алдымен тапсырыс беріңіз - оның растауы осы жерде көрсетіледі.',
   'orderSuccess.backToMenu': 'Мәзірге оралу',
   'orderSuccess.eyebrow': 'CHERRY CAKE · РАХМЕТ',
   'orderSuccess.title': 'Тапсырысыңыз қабылданды!',
@@ -182,7 +182,7 @@ export const kk: Dictionary = {
   // Checkout page: headings, empty state, navigation
   'checkout.eyebrow': 'CHERRY CAKE · СІЗДІҢ ТАПСЫРЫСЫҢЫЗ',
   'checkout.title': 'Тапсырысты рәсімдеу',
-  'checkout.subtitle': 'Тағы бірнеше мәлімет — және тәтті сәтіңіз жолға шығады.',
+  'checkout.subtitle': 'Тағы бірнеше мәлімет - және тәтті сәтіңіз жолға шығады.',
   'checkout.emptyTitle': 'Себетіңіз бос',
   'checkout.emptyText': 'Тапсырысты рәсімдеу алдында себетке тәтті бірдеңе қосыңыз.',
   'checkout.browseMenu': 'Мәзірге өту',
@@ -195,7 +195,7 @@ export const kk: Dictionary = {
   'checkout.stepOrderDate': 'Тапсырыс күні',
   'checkout.stepConfirm': 'Растау',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'Байланыс деректері',
   'checkout.contactText': 'Тапсырыс бойынша кіммен хабарласамыз?',
   'checkout.fullName': 'Толық аты-жөні',
@@ -207,7 +207,7 @@ export const kk: Dictionary = {
   'checkout.signedInHint': 'Сіз осы поштамен кірдіңіз',
   'checkout.changeEmail': 'Өзгерту',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'Тапсырыс мәліметтері',
   'checkout.detailsText': 'Тапсырысты қалай және қашан алғыңыз келетінін таңдаңыз.',
   'checkout.receivingMethod': 'Алу тәсілі',
@@ -229,7 +229,7 @@ export const kk: Dictionary = {
   'checkout.slotsLeft': '{count} қалды',
   'checkout.slotUnavailable': 'Бос емес',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'Тапсырысты растаңыз',
   'checkout.confirmText': 'Деректерді тексеріп, тапсырыс беріңіз.',
   'checkout.reviewDateCountry': 'Тапсырыс күні: {date} · Ел: {country}',
@@ -500,7 +500,7 @@ export const kk: Dictionary = {
   'admin.confirmRevoke': '{email} рөлі алынсын ба? Ол қарапайым клиентке айналады.',
   'admin.roleRevoked': '{email} рөлі алынды.',
   'admin.usersTitle': 'Пайдаланушылар мен рөлдер',
-  'admin.usersHint': 'Барлығы поштаға келген кодпен кіреді. ADMIN бәрін басқарады, STAFF бағалар мен қолжетімділікті өзгертеді, VIEWER тек қарайды. Рөлі жоқ пошталар — қарапайым клиенттер. Бастапқы администраторлар сервердегі ADMIN_EMAILS параметрінен алынады.',
+  'admin.usersHint': 'Барлығы поштаға келген кодпен кіреді. ADMIN бәрін басқарады, STAFF бағалар мен қолжетімділікті өзгертеді, VIEWER тек қарайды. Рөлі жоқ пошталар - қарапайым клиенттер. Бастапқы администраторлар сервердегі ADMIN_EMAILS параметрінен алынады.',
   'admin.colEmail': 'Эл. пошта',
   'admin.colRole': 'Рөл',
   'admin.colGrantedBy': 'Кім берді',

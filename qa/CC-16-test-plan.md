@@ -1,6 +1,6 @@
-# Cherry Cake — Master QA Test Plan (QAJ & QAF)
+# Cherry Cake - Master QA Test Plan (QAJ & QAF)
 
-**Project:** Cherry Cake Café Web Application (ITPU Teamwork 2026 — Team 9)  
+**Project:** Cherry Cake Café Web Application (ITPU Teamwork 2026 - Team 9)  
 **Staging Frontend:** `https://cherrycake-deploy.vercel.app`  
 **Staging Backend & Swagger UI:** `https://cherrycake-deploy.onrender.com/swagger-ui/index.html`  
 **OpenAPI Spec:** `https://cherrycake-deploy.onrender.com/v3/api-docs`  
@@ -10,14 +10,14 @@
 
 ## 1. Scope Boundaries
 
-### In Scope — Mandatory (Platform Stages 1, 2, 3, 5)
+### In Scope - Mandatory (Platform Stages 1, 2, 3, 5)
 1. **Catalog & Multi-Region Pricing:** Regions (17 configured countries, currency codes, VAT rates, hidden `exchangeRate`), categories, products, and modifier groups (`SINGLE` / `MULTI`).
 2. **Cart Calculation Engine (`POST /api/cart/calculate`):** Line totals `(unitPrice + modifiersPrice) * quantity`, regional VAT, `HALF_UP` 2-decimal rounding per step, threshold selection based strictly on `amountInclVat` (`100 -> 3%`, `500 -> 5%`, `700 -> 7%`, `1000 -> 10%`, `5000 -> 15%`), exchange-rate-scaled thresholds, error statuses (`400`, `404`, `409`).
 3. **Guest Checkout & Orders (`POST /api/orders`, `GET /api/orders/my`, `POST /api/orders/my/claim`):** Customer validation (name, phone, email), `orderDate >= today`, server-side recalculation matching `/api/cart/calculate`, order number generation (`CC-YYYY-NNNNNN`), database persistence, and validation error handling.
 4. **Sales Reports & PDF Export (`GET /api/reports/sales`, `GET /api/reports/export`):** Date/region/grouping filters (`MONTH`, `REGION`), KPIs (`ordersCount`, `subtotalSum`, `vatSum`, `discountSum`, `totalSum`, `averageOrderValue`), `MIXED` multi-currency handling, Chart.js web charts = PDF report (with JFreeChart histograms) = PostgreSQL SQL snapshot, and RBAC (`STAFF` / `ADMIN` required).
 5. **Frontend UI & Accessibility (QAF):** Design tokens (`tokens.css`, `dark.css`), `/ui-kit` showcase, component states (hover, focus-visible, error, disabled, loading), keyboard navigation, WCAG AA contrast (`>= 4.5:1`), `aria-label` / `aria-invalid`, responsive breakpoints (`320px`, `768px`, `1200px`), `200%` zoom, `>= 44px` touch targets, `axe-core` and Lighthouse (`>= 90`).
 
-### In Scope — Bonus (Platform Stage 4 — Tested Separately After Mandatory)
+### In Scope - Bonus (Platform Stage 4 - Tested Separately After Mandatory)
 - **Fulfillment:** `GET /api/pickup-points`, `GET /api/delivery-zones`, `GET /api/time-slots`, delivery fee added *after* discount without shifting thresholds, slot capacity enforcement & `409 Conflict` when full.
 - **Table Bookings:** `POST /api/bookings`, table capacity selection, shared time-slot quota with orders, past date / invalid guest count (`1–12`) `400` checks, and `409 Conflict` when no tables fit/remain.
 

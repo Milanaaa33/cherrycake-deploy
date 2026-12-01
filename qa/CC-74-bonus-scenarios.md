@@ -1,4 +1,4 @@
-# CC-74 — Bonus Stage 4 Scenarios (Fulfillment, Time Slots & Table Bookings)
+# CC-74 - Bonus Stage 4 Scenarios (Fulfillment, Time Slots & Table Bookings)
 
 **Scope:** Platform Stage 4 Bonus (executed independently after mandatory core checks pass).  
 **Controllers:** `FulfillmentController` (`/api/pickup-points`, `/api/delivery-zones`, `/api/time-slots`), `CartController` (`/api/cart/calculate`), `OrderController` (`/api/orders`), `BookingController` (`/api/bookings`).

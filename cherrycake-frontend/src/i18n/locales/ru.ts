@@ -95,20 +95,20 @@ export const ru: Dictionary = {
   'home.spotlightBadge': 'Сочетание от шеф-кондитера',
   'home.spotlightTitle': 'Авторская выпечка и кофе',
   'home.spotlightDesc':
-    'Каждый запоминающийся десерт заслуживает идеальную пару. Попробуйте наши свежие ягодные капкейки вместе с фирменным кофе домашней обжарки — идеальный баланс для утреннего кофе-брейка или вечернего праздника.',
+    'Каждый запоминающийся десерт заслуживает идеальную пару. Попробуйте наши свежие ягодные капкейки вместе с фирменным кофе домашней обжарки - идеальный баланс для утреннего кофе-брейка или вечернего праздника.',
   'home.spotlightBtn': 'Открыть меню пекарни',
 
   // Home: value pillars
   'home.pillarsAria': 'Стандарты и гарантии пекарни',
   'home.pillar1Title': 'Качественные ингредиенты, незабываемый вкус',
   'home.pillar1Desc':
-    'Мы используем только натуральные сливки, органическую муку и свежие фермерские ягоды — без искусственных красителей и консервантов.',
+    'Мы используем только натуральные сливки, органическую муку и свежие фермерские ягоды - без искусственных красителей и консервантов.',
   'home.pillar2Title': 'Свежая выпечка каждый день',
   'home.pillar2Desc':
     'Выпекаем небольшими партиями каждое утро, чтобы в каждом кусочке были идеальная текстура, сочность и нежный аромат.',
   'home.pillar3Title': '1 200+ счастливых праздников',
   'home.pillar3Desc':
-    'От уютного чаепития до больших юбилеев и свадеб — наши десерты дарят улыбки во всех наших регионах.',
+    'От уютного чаепития до больших юбилеев и свадеб - наши десерты дарят улыбки во всех наших регионах.',
 
   // Home: promo banner
   'home.promoAria': 'Баннер с переходом в меню',
@@ -141,7 +141,7 @@ export const ru: Dictionary = {
 
   // Order success
   'orderSuccess.noOrderTitle': 'Нет заказа для показа',
-  'orderSuccess.noOrderText': 'Сначала оформите заказ — его подтверждение появится здесь.',
+  'orderSuccess.noOrderText': 'Сначала оформите заказ - его подтверждение появится здесь.',
   'orderSuccess.backToMenu': 'Назад в меню',
   'orderSuccess.eyebrow': 'CHERRY CAKE · СПАСИБО',
   'orderSuccess.title': 'Ваш заказ оформлен!',
@@ -182,7 +182,7 @@ export const ru: Dictionary = {
   // Checkout page: headings, empty state, navigation
   'checkout.eyebrow': 'CHERRY CAKE · ВАШ ЗАКАЗ',
   'checkout.title': 'Оформление заказа',
-  'checkout.subtitle': 'Ещё пара деталей — и ваш сладкий момент уже в пути.',
+  'checkout.subtitle': 'Ещё пара деталей - и ваш сладкий момент уже в пути.',
   'checkout.emptyTitle': 'Ваша корзина пуста',
   'checkout.emptyText': 'Добавьте что-нибудь сладкое в корзину, прежде чем оформлять заказ.',
   'checkout.browseMenu': 'Перейти в меню',
@@ -195,7 +195,7 @@ export const ru: Dictionary = {
   'checkout.stepOrderDate': 'Дата заказа',
   'checkout.stepConfirm': 'Подтверждение',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'Контактные данные',
   'checkout.contactText': 'С кем связаться по поводу заказа?',
   'checkout.fullName': 'Полное имя',
@@ -207,7 +207,7 @@ export const ru: Dictionary = {
   'checkout.signedInHint': 'Вы вошли с этой почтой',
   'checkout.changeEmail': 'Изменить',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'Детали заказа',
   'checkout.detailsText': 'Выберите, как и когда вы хотите получить заказ.',
   'checkout.receivingMethod': 'Способ получения',
@@ -229,7 +229,7 @@ export const ru: Dictionary = {
   'checkout.slotsLeft': 'Осталось: {count}',
   'checkout.slotUnavailable': 'Недоступно',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'Подтвердите заказ',
   'checkout.confirmText': 'Проверьте данные и оформите заказ.',
   'checkout.reviewDateCountry': 'Дата заказа: {date} · Страна: {country}',
@@ -500,7 +500,7 @@ export const ru: Dictionary = {
   'admin.confirmRevoke': 'Снять роль с {email}? Пользователь станет обычным клиентом.',
   'admin.roleRevoked': 'Роль {email} снята.',
   'admin.usersTitle': 'Пользователи и роли',
-  'admin.usersHint': 'Все входят по коду из письма. ADMIN управляет всем, STAFF меняет цены и наличие, VIEWER только просматривает. Почты без роли — обычные клиенты. Первые администраторы берутся из настройки ADMIN_EMAILS на сервере.',
+  'admin.usersHint': 'Все входят по коду из письма. ADMIN управляет всем, STAFF меняет цены и наличие, VIEWER только просматривает. Почты без роли - обычные клиенты. Первые администраторы берутся из настройки ADMIN_EMAILS на сервере.',
   'admin.colEmail': 'Эл. почта',
   'admin.colRole': 'Роль',
   'admin.colGrantedBy': 'Выдал',

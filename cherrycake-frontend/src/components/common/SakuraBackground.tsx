@@ -17,22 +17,35 @@ export function SakuraBackground() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.innerWidth < 320) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationId: number;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const runtime = {
+      animationId: 0,
+      resizeFrameId: 0,
+      paused: typeof document !== 'undefined' ? document.hidden : false,
+    };
 
-    const handleResize = () => {
-      if (!canvas) return;
+    const syncCanvasSize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
-    window.addEventListener('resize', handleResize);
+    syncCanvasSize();
 
-    const petalCount = 28;
+    const handleResize = () => {
+      if (runtime.resizeFrameId) cancelAnimationFrame(runtime.resizeFrameId);
+      runtime.resizeFrameId = requestAnimationFrame(() => {
+        runtime.resizeFrameId = 0;
+        syncCanvasSize();
+      });
+    };
+    window.addEventListener('resize', handleResize, { passive: true });
+
+    const petalCount = window.innerWidth < 600 ? 10 : window.innerWidth < 1024 ? 18 : 24;
     const petals: Petal[] = [];
     for (let i = 0; i < petalCount; i++) {
       petals.push({
@@ -67,6 +80,10 @@ export function SakuraBackground() {
     };
 
     const animate = () => {
+      if (runtime.paused) {
+        runtime.animationId = 0;
+        return;
+      }
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
@@ -82,14 +99,32 @@ export function SakuraBackground() {
         if (p.x < -20) p.x = w + 20;
         drawPetal(p.x, p.y, p.size, p.rotation, p.opacity);
       });
-      animationId = requestAnimationFrame(animate);
+      runtime.animationId = requestAnimationFrame(animate);
     };
 
-    animate();
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        runtime.paused = true;
+        if (runtime.animationId) {
+          cancelAnimationFrame(runtime.animationId);
+          runtime.animationId = 0;
+        }
+      } else if (runtime.paused) {
+        runtime.paused = false;
+        runtime.animationId = requestAnimationFrame(animate);
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    if (!runtime.paused) {
+      runtime.animationId = requestAnimationFrame(animate);
+    }
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      cancelAnimationFrame(animationId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      if (runtime.animationId) cancelAnimationFrame(runtime.animationId);
+      if (runtime.resizeFrameId) cancelAnimationFrame(runtime.resizeFrameId);
     };
   }, []);
 

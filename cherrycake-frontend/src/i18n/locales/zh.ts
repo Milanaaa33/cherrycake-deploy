@@ -95,7 +95,7 @@ export const zh: Dictionary = {
   'home.spotlightBadge': '甜点主厨推荐搭配',
   'home.spotlightTitle': '手工糕点与咖啡的绝配',
   'home.spotlightDesc':
-    '每一款难忘的甜点都值得一个完美搭档。新鲜打发的莓果纸杯蛋糕，配上我们招牌烘焙的咖啡——无论是清晨的咖啡时光还是夜晚的庆祝，都恰到好处。',
+    '每一款难忘的甜点都值得一个完美搭档。新鲜打发的莓果纸杯蛋糕，配上我们招牌烘焙的咖啡--无论是清晨的咖啡时光还是夜晚的庆祝，都恰到好处。',
   'home.spotlightBtn': '查看烘焙菜单',
 
   // Home: value pillars
@@ -195,7 +195,7 @@ export const zh: Dictionary = {
   'checkout.stepOrderDate': '订单日期',
   'checkout.stepConfirm': '确认',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': '联系信息',
   'checkout.contactText': '关于此订单，我们应联系谁？',
   'checkout.fullName': '姓名',
@@ -207,7 +207,7 @@ export const zh: Dictionary = {
   'checkout.signedInHint': '已使用此邮箱登录',
   'checkout.changeEmail': '更改',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': '订单详情',
   'checkout.detailsText': '选择收货方式和时间。',
   'checkout.receivingMethod': '收货方式',
@@ -229,7 +229,7 @@ export const zh: Dictionary = {
   'checkout.slotsLeft': '剩余 {count}',
   'checkout.slotUnavailable': '不可选',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': '确认订单',
   'checkout.confirmText': '请核对信息并提交订单。',
   'checkout.reviewDateCountry': '订单日期：{date} · 国家：{country}',

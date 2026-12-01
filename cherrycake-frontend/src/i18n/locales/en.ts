@@ -97,7 +97,7 @@ export const en: Dictionary = {
   'home.spotlightBadge': "Pastry Chef's Pairing",
   'home.spotlightTitle': 'Artisan Pastry & Coffee Pairing',
   'home.spotlightDesc':
-    'Every memorable dessert deserves its perfect counterpart. Enjoy our freshly whipped berry cupcakes alongside our house-specialty roast coffee — balanced to perfection for your morning coffee break or evening celebration.',
+    'Every memorable dessert deserves its perfect counterpart. Enjoy our freshly whipped berry cupcakes alongside our house-specialty roast coffee - balanced to perfection for your morning coffee break or evening celebration.',
   'home.spotlightBtn': 'Explore Bakery Menu',
 
   // Home: value pillars
@@ -197,7 +197,7 @@ export const en: Dictionary = {
   'checkout.stepOrderDate': 'Order date',
   'checkout.stepConfirm': 'Confirm',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'Contact information',
   'checkout.contactText': 'Who should we contact about your order?',
   'checkout.fullName': 'Full name',
@@ -209,7 +209,7 @@ export const en: Dictionary = {
   'checkout.signedInHint': 'Signed in with this email',
   'checkout.changeEmail': 'Change',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'Order details',
   'checkout.detailsText': 'Choose how and when you want to receive your order.',
   'checkout.receivingMethod': 'Receiving method',
@@ -231,7 +231,7 @@ export const en: Dictionary = {
   'checkout.slotsLeft': '{count} left',
   'checkout.slotUnavailable': 'Unavailable',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'Confirm your order',
   'checkout.confirmText': 'Check your details and place the order.',
   'checkout.reviewDateCountry': 'Order date: {date} · Country: {country}',

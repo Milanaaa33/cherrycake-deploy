@@ -1,4 +1,4 @@
-# Cherry Cake — Backend
+# Cherry Cake - Backend
 
 REST API for the Cherry Cake café web application (EPAM University course project, team *Cherry Cake*).
 It serves the catalog with regional prices, calculates carts and orders, handles pickup / delivery / time slots,
@@ -18,7 +18,7 @@ table bookings, passwordless sign-in, the admin panel with roles, and sales repo
 | Layer | Technology |
 |---|---|
 | Language / runtime | Java 17 (Dockerfile builds and runs on Temurin 21) |
-| Framework | Spring Boot 3.3.4 — Web, Validation, Data JPA, Mail |
+| Framework | Spring Boot 3.3.4 - Web, Validation, Data JPA, Mail |
 | Database | PostgreSQL 15+ (Neon in production), H2 in tests |
 | Migrations | Flyway (`src/main/resources/db/migration`, V1 … V10) |
 | API docs | springdoc-openapi 2.6 (Swagger UI) |
@@ -45,9 +45,9 @@ com.cherrycake
 └── common       GlobalExceptionHandler, ErrorResponse, CORS, OpenAPI config
 ```
 
-- `controller` — HTTP only: validates the request DTO, calls a service, returns a response DTO.
-- `service` — business rules and transactions (pricing, slot capacity, booking conflicts, role checks).
-- `repository` — Spring Data JPA for read models; `JdbcTemplate` for auth, bookings, admin and reports.
+- `controller` - HTTP only: validates the request DTO, calls a service, returns a response DTO.
+- `service` - business rules and transactions (pricing, slot capacity, booking conflicts, role checks).
+- `repository` - Spring Data JPA for read models; `JdbcTemplate` for auth, bookings, admin and reports.
 - DTOs are Java records named `XxxRequest` / `XxxResponse`; JPA entities never leave the service layer.
 - One exception handler (`GlobalExceptionHandler`) turns every error into the same `ErrorResponse` JSON.
 

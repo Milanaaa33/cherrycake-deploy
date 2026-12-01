@@ -111,6 +111,14 @@
   .checkout-button { flex:1; }
   .checkout-summary { padding:20px; }
 }
+@media (max-width: 360px) {
+  .checkout-main, .checkout-summary { padding:14px 10px; border-radius:14px; }
+  .checkout-stepper { flex-wrap:wrap; }
+  .checkout-step-rail { display:none; }
+  .checkout-summary-product { flex-wrap:wrap; }
+  .checkout-summary-total strong { font-size:18px; }
+  .checkout-slot-grid { grid-template-columns:1fr; }
+}
 
 /* Delivery / pickup select, same look as the inputs */
 .checkout-field select {

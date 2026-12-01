@@ -76,3 +76,10 @@
 .account-welcome p { margin:0; color:#6f5d63; font-size:14px; line-height:1.55; }
 .account-login.is-focused { margin-top:0; }
 @media (max-width: 600px) { .account-welcome { padding:16px; } }
+@media (max-width: 360px) {
+  .account-main, .account-login { padding:14px 10px; border-radius:14px; }
+  .account-stats { grid-template-columns:1fr; }
+  .account-order { padding:12px 10px; }
+  .account-welcome { flex-direction:column; text-align:center; padding:14px 10px; }
+  .account-signed { flex-direction:column; align-items:flex-start; }
+}

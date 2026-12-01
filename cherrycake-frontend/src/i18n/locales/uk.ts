@@ -95,7 +95,7 @@ export const uk: Dictionary = {
   'home.spotlightBadge': 'Поєднання від шеф-кондитера',
   'home.spotlightTitle': 'Крафтова випічка та кава: ідеальна пара',
   'home.spotlightDesc':
-    'Кожен незабутній десерт заслуговує на ідеальну пару. Скуштуйте наші свіжі ягідні капкейки разом із кавою фірмового обсмаження — ідеальний баланс для ранкової кави чи вечірнього свята.',
+    'Кожен незабутній десерт заслуговує на ідеальну пару. Скуштуйте наші свіжі ягідні капкейки разом із кавою фірмового обсмаження - ідеальний баланс для ранкової кави чи вечірнього свята.',
   'home.spotlightBtn': 'Переглянути меню пекарні',
 
   // Home: value pillars
@@ -108,7 +108,7 @@ export const uk: Dictionary = {
     'Випікаємо невеликими партіями щоранку, щоб кожен шматочок мав бездоганну текстуру, соковитість і ніжний аромат.',
   'home.pillar3Title': '1 200+ щасливих свят',
   'home.pillar3Desc':
-    'Від затишного чаювання до великих ювілеїв і весіль — наші десерти дарують усмішки в усіх наших регіонах.',
+    'Від затишного чаювання до великих ювілеїв і весіль - наші десерти дарують усмішки в усіх наших регіонах.',
 
   // Home: promo banner
   'home.promoAria': 'Банер із переходом до меню',
@@ -141,7 +141,7 @@ export const uk: Dictionary = {
 
   // Order success
   'orderSuccess.noOrderTitle': 'Немає замовлення для показу',
-  'orderSuccess.noOrderText': 'Спочатку оформіть замовлення — його підтвердження з\'явиться тут.',
+  'orderSuccess.noOrderText': 'Спочатку оформіть замовлення - його підтвердження з\'явиться тут.',
   'orderSuccess.backToMenu': 'Назад до меню',
   'orderSuccess.eyebrow': 'CHERRY CAKE · ДЯКУЄМО',
   'orderSuccess.title': 'Ваше замовлення оформлено!',
@@ -182,7 +182,7 @@ export const uk: Dictionary = {
   // Checkout page: headings, empty state, navigation
   'checkout.eyebrow': 'CHERRY CAKE · ВАШЕ ЗАМОВЛЕННЯ',
   'checkout.title': 'Оформлення замовлення',
-  'checkout.subtitle': 'Кілька деталей — і ваш солодкий момент уже в дорозі.',
+  'checkout.subtitle': 'Кілька деталей - і ваш солодкий момент уже в дорозі.',
   'checkout.emptyTitle': 'Ваш кошик порожній',
   'checkout.emptyText': 'Додайте щось солодке до кошика, перш ніж оформлювати замовлення.',
   'checkout.browseMenu': 'Перейти до меню',
@@ -195,7 +195,7 @@ export const uk: Dictionary = {
   'checkout.stepOrderDate': 'Дата замовлення',
   'checkout.stepConfirm': 'Підтвердження',
 
-  // Checkout page: step 1 — contact
+  // Checkout page: step 1 - contact
   'checkout.contactTitle': 'Контактна інформація',
   'checkout.contactText': 'З ким нам зв\'язатися щодо замовлення?',
   'checkout.fullName': 'Повне ім\'я',
@@ -207,7 +207,7 @@ export const uk: Dictionary = {
   'checkout.signedInHint': 'Ви увійшли з цією поштою',
   'checkout.changeEmail': 'Змінити',
 
-  // Checkout page: step 2 — order details
+  // Checkout page: step 2 - order details
   'checkout.detailsTitle': 'Деталі замовлення',
   'checkout.detailsText': 'Оберіть, як і коли ви хочете отримати замовлення.',
   'checkout.receivingMethod': 'Спосіб отримання',
@@ -229,7 +229,7 @@ export const uk: Dictionary = {
   'checkout.slotsLeft': 'Залишилось: {count}',
   'checkout.slotUnavailable': 'Недоступно',
 
-  // Checkout page: step 3 — confirmation
+  // Checkout page: step 3 - confirmation
   'checkout.confirmTitle': 'Підтвердьте замовлення',
   'checkout.confirmText': 'Перевірте дані та оформіть замовлення.',
   'checkout.reviewDateCountry': 'Дата замовлення: {date} · Країна: {country}',
@@ -500,7 +500,7 @@ export const uk: Dictionary = {
   'admin.confirmRevoke': 'Зняти роль із {email}? Користувач стане звичайним клієнтом.',
   'admin.roleRevoked': 'Роль {email} знято.',
   'admin.usersTitle': 'Користувачі та ролі',
-  'admin.usersHint': 'Усі входять за кодом із пошти. ADMIN керує всім, STAFF змінює ціни та наявність, VIEWER лише переглядає. Пошти без ролі — звичайні клієнти. Початкові адміністратори беруться з налаштування ADMIN_EMAILS на сервері.',
+  'admin.usersHint': 'Усі входять за кодом із пошти. ADMIN керує всім, STAFF змінює ціни та наявність, VIEWER лише переглядає. Пошти без ролі - звичайні клієнти. Початкові адміністратори беруться з налаштування ADMIN_EMAILS на сервері.',
   'admin.colEmail': 'Пошта',
   'admin.colRole': 'Роль',
   'admin.colGrantedBy': 'Надав',

@@ -340,7 +340,7 @@ export default function Checkout() {
     } else if (!resolvedSlot || !resolvedSlot.isAvailable) {
       next.timeSlotId = slotsLoading
         ? t('checkout.loadingSlots', 'Loading availability...')
-        : t('checkout.noNowSlots', 'No immediate slots left today — please choose a specific time.');
+        : t('checkout.noNowSlots', 'No immediate slots left today - please choose a specific time.');
     }
 
     setErrors(next);
@@ -387,12 +387,12 @@ export default function Checkout() {
           // Out of stock, time slot is full or zone/point is closed: the backend message says which one.
           setSubmitError(
             error.response?.data?.message ??
-              t('checkout.submitErrorUnavailable', 'Your order could not be placed because something is no longer available. Please review your order and try again.'),
+            t('checkout.submitErrorUnavailable', 'Your order could not be placed because something is no longer available. Please review your order and try again.'),
           );
         } else {
           setSubmitError(
             error.response?.data?.message ??
-              t('checkout.submitError', 'Unable to place the order. Please try again.'),
+            t('checkout.submitError', 'Unable to place the order. Please try again.'),
           );
         }
       })
@@ -579,7 +579,7 @@ export default function Checkout() {
                           },
                           ...pickupPoints.map((point) => ({
                             value: String(point.id),
-                            label: `${point.name} — ${point.address}`,
+                            label: `${point.name} - ${point.address}`,
                           })),
                         ]}
                         onChange={(value) => {
@@ -704,11 +704,11 @@ export default function Checkout() {
                     <p>
                       {deliveryType === 'delivery'
                         ? t('checkout.reviewDelivery', 'Delivery · {zone}', {
-                            zone: translateDeliveryZoneName(t, selectedZone?.name ?? ''),
-                          })
+                          zone: translateDeliveryZoneName(t, selectedZone?.name ?? ''),
+                        })
                         : t('checkout.reviewPickup', 'Pickup · {point}', {
-                            point: `${selectedPoint?.name ?? ''}${selectedPoint ? `, ${selectedPoint.address}` : ''}`,
-                          })}
+                          point: `${selectedPoint?.name ?? ''}${selectedPoint ? `, ${selectedPoint.address}` : ''}`,
+                        })}
                     </p>
                     {timingMode === 'now' ? (
                       <p>{t('checkout.reviewNow', 'Timing: As soon as possible (Today)')}</p>
