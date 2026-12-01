@@ -1006,14 +1006,21 @@ body {
 
 @media (max-width: 600px) {
   .audio-bar {
-    right: 50%;
-    transform: translateX(50%);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
     min-width: 0;
-    width: calc(100% - 32px);
-    max-width: 420px;
-    bottom: 16px;
+    width: fit-content;
+    max-width: calc(100vw - 16px);
+    bottom: 12px;
     padding: 8px 14px;
-    gap: 10px;
+    gap: 0;
+    justify-content: center;
+  }
+
+  .audio-bar .audio-left,
+  .audio-bar .audio-right {
+    display: none;
   }
 }
 
@@ -3314,15 +3321,6 @@ table {
 }
 
 @media (max-width: 480px) {
-  .audio-bar .audio-right {
-    display: none;
-  }
-
-  .audio-bar {
-    gap: 8px;
-    padding: 8px 12px;
-  }
-
   .storefront-footer {
     padding: 44px 16px 88px;
   }
@@ -3371,22 +3369,6 @@ table {
     padding: 14px;
   }
 
-  .audio-bar {
-    width: calc(100% - 14px);
-    bottom: 8px;
-    padding: 6px 10px;
-    gap: 6px;
-  }
-
-  .audio-bar .audio-status-label {
-    display: none;
-  }
-
-  .audio-bar .audio-track-name {
-    font-size: 0.76rem;
-    max-width: 100px;
-  }
-
   .footer-container {
     padding: 0 10px;
   }
@@ -3406,12 +3388,9 @@ table {
     padding: 10px !important;
   }
 
-  .audio-bar .audio-disc {
-    display: none;
-  }
-
-  .audio-bar .audio-track-name {
-    max-width: 72px;
+  .audio-bar {
+    bottom: 8px;
+    padding: 6px 10px;
   }
 
   .cc-date-popover {
