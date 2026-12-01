@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -21,6 +21,11 @@ import { useTranslation } from '../i18n/useTranslation';
 import type { TranslateFn } from '../i18n/useTranslation';
 import { addToCart, showToast } from '../store';
 import type { AppDispatch, RootState } from '../store';
+import {
+  ESTIMATED_COLD_START_SECONDS,
+  getWarmupStartedAt,
+  markBackendReady,
+} from '../utils/backendWarmup';
 
 type Category = {
   id: number;
@@ -370,6 +375,16 @@ function ProductModal({
   );
 }
 
+const MENU_RETRY_INTERVAL_SECONDS = 4;
+const MENU_MAX_AUTO_RETRIES = 18;
+
+function formatDbClock(seconds: number): string {
+  const safe = Math.max(0, Math.floor(seconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
 export default function Menu() {
   const dispatch = useDispatch<AppDispatch>();
   const currentRegion = useSelector((state: RootState) => state.region.code);
@@ -380,38 +395,55 @@ export default function Menu() {
   const categoryParam = searchParams.get('category');
   const selectedCategoryId = categoryParam ? Number(categoryParam) : undefined;
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [attemptSeq, setAttemptSeq] = useState(0);
+  const [autoRetryCount, setAutoRetryCount] = useState(0);
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const handledFailureRef = useRef<number | null>(null);
+
   const [categoriesResult, setCategoriesResult] = useState<{
-    loaded: boolean;
+    attempt: number;
     data: Category[];
     error: LoadError;
-  }>({ loaded: false, data: [], error: '' });
-  const productsKey = `${currentRegion}:${selectedCategoryId ?? 'all'}`;
+    failedAt?: number;
+  } | null>(null);
+  const productsKey = `${currentRegion}:${selectedCategoryId ?? 'all'}:${attemptSeq}`;
   const [productsResult, setProductsResult] = useState<{
     key: string;
     data: Product[];
     error: LoadError;
+    failedAt?: number;
   } | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
 
     api
-      .get<Category[]>('/categories', { signal: controller.signal })
+      .get<Category[]>('/categories', {
+        signal: controller.signal,
+        silent: true,
+        timeout: 65000,
+      })
       .then(({ data }) => {
         if (!controller.signal.aborted) {
-          setCategoriesResult({ loaded: true, data, error: '' });
+          markBackendReady();
+          setCategoriesResult({ attempt: attemptSeq, data, error: '' });
         }
       })
       .catch((err) => {
         if (!controller.signal.aborted && !axios.isCancel(err)) {
-          setCategoriesResult({ loaded: true, data: [], error: 'categories' });
+          setCategoriesResult({
+            attempt: attemptSeq,
+            data: [],
+            error: 'categories',
+            failedAt: Date.now(),
+          });
         }
       });
 
     return () => {
       controller.abort();
     };
-  }, []);
+  }, [attemptSeq]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -421,15 +453,26 @@ export default function Menu() {
     }
 
     api
-      .get<Product[]>('/products', { params, signal: controller.signal })
+      .get<Product[]>('/products', {
+        params,
+        signal: controller.signal,
+        silent: true,
+        timeout: 65000,
+      })
       .then(({ data }) => {
         if (!controller.signal.aborted) {
+          markBackendReady();
           setProductsResult({ key: productsKey, data, error: '' });
         }
       })
       .catch((err) => {
         if (!controller.signal.aborted && !axios.isCancel(err)) {
-          setProductsResult({ key: productsKey, data: [], error: 'products' });
+          setProductsResult({
+            key: productsKey,
+            data: [],
+            error: 'products',
+            failedAt: Date.now(),
+          });
         }
       });
 
@@ -438,12 +481,61 @@ export default function Menu() {
     };
   }, [currentRegion, selectedCategoryId, productsKey]);
 
+  const activeCategoriesResult =
+    categoriesResult?.attempt === attemptSeq ? categoriesResult : null;
   const activeProductsResult = productsResult?.key === productsKey ? productsResult : null;
-  const categories = categoriesResult.data;
+  const categories = activeCategoriesResult?.data?.length
+    ? activeCategoriesResult.data
+    : (categoriesResult?.data ?? []);
   const products = activeProductsResult?.data ?? [];
-  const loadingCategories = !categoriesResult.loaded;
+  const loadingCategories = activeCategoriesResult === null;
   const loadingProducts = activeProductsResult === null;
-  const error = categoriesResult.error || activeProductsResult?.error || '';
+  const rawError: LoadError = activeCategoriesResult?.error || activeProductsResult?.error || '';
+  const isAutoRetrying = Boolean(rawError) && autoRetryCount < MENU_MAX_AUTO_RETRIES;
+  const isWaitingForDb = loadingCategories || loadingProducts || isAutoRetrying;
+  const latestFailedAt =
+    activeCategoriesResult?.failedAt ?? activeProductsResult?.failedAt ?? null;
+
+  useEffect(() => {
+    if (!isWaitingForDb) return;
+
+    const timer = window.setInterval(() => {
+      const current = Date.now();
+      setNowMs(current);
+
+      if (
+        isAutoRetrying &&
+        latestFailedAt !== null &&
+        handledFailureRef.current !== latestFailedAt &&
+        current - latestFailedAt >= MENU_RETRY_INTERVAL_SECONDS * 1000
+      ) {
+        handledFailureRef.current = latestFailedAt;
+        setAutoRetryCount((n) => n + 1);
+        setAttemptSeq((n) => n + 1);
+      }
+    }, 500);
+
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [isWaitingForDb, isAutoRetrying, latestFailedAt]);
+
+  const elapsedSeconds = Math.max(0, Math.floor((nowMs - getWarmupStartedAt()) / 1000));
+  const remainingSeconds = Math.max(0, ESTIMATED_COLD_START_SECONDS - elapsedSeconds);
+  const progressPercent = Math.min(
+    94,
+    Math.max(12, Math.round((elapsedSeconds / ESTIMATED_COLD_START_SECONDS) * 90)),
+  );
+  const retryCountdown =
+    isAutoRetrying && latestFailedAt !== null
+      ? Math.max(0, MENU_RETRY_INTERVAL_SECONDS - Math.floor((nowMs - latestFailedAt) / 1000))
+      : 0;
+
+  function triggerImmediateCheck() {
+    handledFailureRef.current = latestFailedAt;
+    setAutoRetryCount(0);
+    setAttemptSeq((n) => n + 1);
+  }
 
   function selectCategory(categoryId?: number) {
     if (categoryId === undefined) {
@@ -559,10 +651,59 @@ export default function Menu() {
           gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
         }}
       >
-        {loadingCategories || loadingProducts ? (
-          <p>{t('menu.loadingProducts', 'Loading products...')}</p>
-        ) : error ? (
-          <p role="alert">{loadErrorText(t, error)}</p>
+        {isWaitingForDb ? (
+          <>
+            <div className="cc-menu-db-timer" role="status" aria-live="polite">
+              <div className="cc-menu-db-timer-head">
+                <div className="cc-menu-db-title-wrap">
+                  <span className="cc-menu-db-beacon" aria-hidden="true" />
+                  <h3 className="cc-menu-db-title">
+                    {t('menu.dbWakingTitle', 'Waking up the Database & Menu')}
+                  </h3>
+                </div>
+                <span className="cc-menu-db-countdown">
+                  {remainingSeconds > 0
+                    ? t('menu.dbEstimatedRemaining', '~{time} remaining', {
+                        time: formatDbClock(remainingSeconds),
+                      })
+                    : t('menu.dbFinalizing', 'Finalizing DB connection ({time})', {
+                        time: formatDbClock(elapsedSeconds),
+                      })}
+                </span>
+              </div>
+
+              <div className="cc-menu-db-progress-track" aria-hidden="true">
+                <div
+                  className="cc-menu-db-progress-fill"
+                  style={{ width: `${progressPercent}%` }}
+                />
+              </div>
+
+              <div className="cc-menu-db-timer-foot">
+                <span>
+                  {isAutoRetrying
+                    ? t('menu.dbRetryingIn', 'PostgreSQL is still booting — checking again in {seconds}s…', {
+                        seconds: String(retryCountdown),
+                      })
+                    : t('menu.dbConnecting', 'Starting cloud server & loading today’s artisanal pastries…')}
+                </span>
+                <Button type="button" variant="secondary" onClick={triggerImmediateCheck}>
+                  {t('menu.dbCheckNow', 'Check Now')}
+                </Button>
+              </div>
+            </div>
+
+            {Array.from({ length: 4 }).map((_, idx) => (
+              <div key={idx} className="cc-menu-skeleton-card" aria-hidden="true" />
+            ))}
+          </>
+        ) : rawError ? (
+          <div className="cc-menu-error-card" role="alert">
+            <span>{loadErrorText(t, rawError)}</span>
+            <Button type="button" onClick={triggerImmediateCheck}>
+              {t('common.tryAgain', 'Try Again')}
+            </Button>
+          </div>
         ) : products.length === 0 ? (
           <p>{t('menu.noProducts', 'No products are available for this selection.')}</p>
         ) : (

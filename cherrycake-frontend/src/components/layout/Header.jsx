@@ -11,7 +11,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 export function Header() {
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  const { isSignedIn, canSeeAdmin, canEditPrices } = useAuthRole();
+  const { isSignedIn, canSeeAdmin, canEditPrices, isAdmin } = useAuthRole();
   const currentTheme = useSelector((state) => state.ui?.theme || 'dark');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -79,14 +79,16 @@ export function Header() {
               <span>{t('nav.reports', 'Reports')}</span>
             </NavLink>
           )}
-          <a
-            href="/swagger.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-link nav-link-extra"
-          >
-            {t('nav.apiDocs', 'API Docs')}
-          </a>
+          {isAdmin && (
+            <a
+              href="/swagger.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-link nav-link-extra"
+            >
+              {t('nav.apiDocs', 'API Docs')}
+            </a>
+          )}
           <NavLink to="/account" className={({ isActive }) => `nav-link nav-link-extra${isActive ? ' active' : ''}`}>
             <span>{isSignedIn ? t('nav.account', 'Account') : t('nav.login', 'Sign In')}</span>
           </NavLink>
@@ -185,15 +187,17 @@ export function Header() {
               <span>{t('nav.reports', 'Reports')}</span>
             </NavLink>
           )}
-          <a
-            href="/swagger.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mobile-nav-link"
-            onClick={closeMobileMenu}
-          >
-            {t('nav.apiDocs', 'API Docs')}
-          </a>
+          {isAdmin && (
+            <a
+              href="/swagger.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mobile-nav-link"
+              onClick={closeMobileMenu}
+            >
+              {t('nav.apiDocs', 'API Docs')}
+            </a>
+          )}
           <NavLink to="/account" className="mobile-nav-link" onClick={closeMobileMenu}>
             <span>{isSignedIn ? t('nav.account', 'Account') : t('nav.login', 'Sign In')}</span>
           </NavLink>
