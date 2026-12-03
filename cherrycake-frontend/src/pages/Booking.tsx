@@ -480,6 +480,7 @@ export default function Booking() {
             <Button
               type="submit"
               loading={submitting}
+              loadingLabel={t("common.loading", "Loading...")}
               disabled={
                 slotsLoading ||
                 Boolean(slotsError) ||

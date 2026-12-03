@@ -4,12 +4,14 @@ type ToastProps = {
   message: string;
   onClose: () => void;
   type?: 'success' | 'error' | 'warning';
+  closeLabel?: string;
 };
 
 export default function Toast({
   message,
   onClose,
   type = 'error',
+  closeLabel = 'Close notification',
 }: ToastProps) {
   useEffect(() => {
     if (!message) return;
@@ -93,7 +95,7 @@ export default function Toast({
       <button
         type="button"
         onClick={onClose}
-        aria-label="Close notification"
+        aria-label={closeLabel}
         style={{
           background: 'none',
           border: 'none',

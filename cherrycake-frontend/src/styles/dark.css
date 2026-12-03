@@ -54,7 +54,6 @@
 [data-theme="dark"] .cc-language-switcher select,
 [data-theme="dark"] .cc-cart-badge,
 [data-theme="dark"] .cc-input,
-[data-theme="dark"] .cc-select,
 [data-theme="dark"] input,
 [data-theme="dark"] select,
 [data-theme="dark"] textarea {
@@ -138,8 +137,9 @@
 [data-theme="dark"] .checkout-choice.is-selected,
 [data-theme="dark"] .checkout-payment.selected,
 [data-theme="dark"] .checkout-slot.is-selected {
-  background: var(--color-accent);
-  border-color: var(--color-primary);
+  background: rgba(230, 57, 96, 0.2);
+  border-color: var(--raspberry-coulis);
+  box-shadow: 0 0 0 1px rgba(230, 57, 96, 0.35), 0 8px 22px rgba(230, 57, 96, 0.16);
 }
 
 [data-theme="dark"] .checkout-field input,

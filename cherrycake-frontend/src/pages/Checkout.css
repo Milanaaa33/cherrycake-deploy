@@ -162,3 +162,156 @@
 [data-theme="dark"] .checkout-summary-product { border-bottom-color: rgba(255, 183, 197, 0.1); }
 [data-theme="dark"] .checkout-product-thumb { background: var(--color-surface-soft); border-color: rgba(255, 183, 197, 0.22); }
 [data-theme="dark"] .checkout-product-qty { background: rgba(230, 57, 96, 0.22); color: var(--sakura-pink) !important; }
+[data-theme="dark"] .checkout-page { color: var(--text-main); }
+[data-theme="dark"] .checkout-eyebrow { color: var(--sakura-pink); }
+[data-theme="dark"] .checkout-heading h2 { color: var(--cheesecake-cream); }
+[data-theme="dark"] .checkout-subtitle { color: var(--text-dim); }
+[data-theme="dark"] .checkout-back-link,
+[data-theme="dark"] .checkout-edit-cart { color: var(--sakura-pink); }
+[data-theme="dark"] .checkout-product-info strong,
+[data-theme="dark"] .checkout-product-price { color: var(--text-main); }
+[data-theme="dark"] .checkout-product-info span,
+[data-theme="dark"] .checkout-product-info small,
+[data-theme="dark"] .checkout-summary-line { color: var(--text-dim); }
+[data-theme="dark"] .checkout-summary-line strong { color: var(--cheesecake-cream); }
+[data-theme="dark"] .checkout-summary-total { border-top-color: var(--cherry-border); }
+[data-theme="dark"] .checkout-summary-total span { color: var(--text-main); }
+[data-theme="dark"] .checkout-summary-total strong { color: var(--crust-gold); }
+[data-theme="dark"] .checkout-summary-note { background: var(--cherry-panel); border: 1px solid var(--cherry-border); color: var(--sakura-pink); }
+[data-theme="dark"] .checkout-summary-note p { color: var(--text-dim); }
+
+[data-theme="dark"] .checkout-section-icon {
+  background: rgba(230, 57, 96, 0.16);
+  color: var(--sakura-pink);
+  border: 1px solid rgba(255, 183, 197, 0.22);
+}
+[data-theme="dark"] .checkout-section-title h3 { color: var(--cheesecake-cream); }
+[data-theme="dark"] .checkout-section-title p { color: var(--text-dim); }
+
+[data-theme="dark"] .checkout-field label,
+[data-theme="dark"] .checkout-label,
+[data-theme="dark"] .checkout-field .cc-select-label {
+  color: var(--cheesecake-cream);
+}
+[data-theme="dark"] .checkout-field label span,
+[data-theme="dark"] .checkout-label span {
+  color: var(--text-dim);
+}
+[data-theme="dark"] .checkout-field input::placeholder,
+[data-theme="dark"] .checkout-section textarea::placeholder {
+  color: var(--text-faint);
+}
+[data-theme="dark"] .checkout-field input:focus,
+[data-theme="dark"] .checkout-field select:focus,
+[data-theme="dark"] .checkout-section textarea:focus {
+  border-color: var(--raspberry-coulis);
+  box-shadow: 0 0 0 3px rgba(230, 57, 96, 0.18);
+}
+[data-theme="dark"] .checkout-field input[readonly] {
+  background: rgba(255, 183, 197, 0.05);
+  border-color: rgba(255, 183, 197, 0.14);
+  color: var(--text-dim);
+}
+[data-theme="dark"] .checkout-field-error { color: #ff6b81; }
+[data-theme="dark"] .checkout-hint,
+[data-theme="dark"] .checkout-field-hint { color: var(--text-dim); }
+[data-theme="dark"] .checkout-field-hint a { color: var(--sakura-pink); }
+
+[data-theme="dark"] .checkout-choice,
+[data-theme="dark"] .checkout-payment,
+[data-theme="dark"] .checkout-slot {
+  background: var(--cherry-panel);
+  border-color: rgba(255, 183, 197, 0.2);
+  color: var(--text-main);
+}
+[data-theme="dark"] .checkout-choice:hover,
+[data-theme="dark"] .checkout-payment:hover,
+[data-theme="dark"] .checkout-slot:hover:not(:disabled) {
+  border-color: rgba(255, 183, 197, 0.45);
+  background: rgba(255, 183, 197, 0.06);
+}
+[data-theme="dark"] .checkout-choice-title,
+[data-theme="dark"] .checkout-payment strong,
+[data-theme="dark"] .checkout-slot strong {
+  color: var(--text-main);
+}
+[data-theme="dark"] .checkout-choice-description,
+[data-theme="dark"] .checkout-payment small,
+[data-theme="dark"] .checkout-slot small {
+  color: var(--text-dim);
+}
+[data-theme="dark"] .checkout-choice.selected,
+[data-theme="dark"] .checkout-choice.is-selected,
+[data-theme="dark"] .checkout-payment.selected,
+[data-theme="dark"] .checkout-slot.is-selected {
+  background: rgba(230, 57, 96, 0.2);
+  border-color: var(--raspberry-coulis);
+  box-shadow: 0 0 0 1px rgba(230, 57, 96, 0.35), 0 8px 22px rgba(230, 57, 96, 0.16);
+}
+[data-theme="dark"] .checkout-choice.selected .checkout-choice-title,
+[data-theme="dark"] .checkout-choice.is-selected .checkout-choice-title,
+[data-theme="dark"] .checkout-payment.selected strong,
+[data-theme="dark"] .checkout-slot.is-selected strong {
+  color: var(--cheesecake-cream);
+}
+[data-theme="dark"] .checkout-choice.selected .checkout-choice-description,
+[data-theme="dark"] .checkout-choice.is-selected .checkout-choice-description,
+[data-theme="dark"] .checkout-payment.selected small,
+[data-theme="dark"] .checkout-slot.is-selected small {
+  color: var(--sakura-glow);
+}
+[data-theme="dark"] .checkout-choice-icon,
+[data-theme="dark"] .checkout-payment-symbol {
+  color: var(--sakura-pink);
+}
+[data-theme="dark"] .checkout-choice-price { color: var(--crust-gold); }
+[data-theme="dark"] .checkout-radio {
+  border-color: rgba(255, 183, 197, 0.35);
+  color: var(--sakura-pink);
+}
+[data-theme="dark"] .checkout-payment.selected .checkout-radio {
+  border-color: var(--raspberry-coulis);
+}
+[data-theme="dark"] .checkout-slot:disabled {
+  background: rgba(255, 183, 197, 0.03);
+  border-color: rgba(255, 183, 197, 0.1);
+  color: var(--text-faint);
+}
+
+[data-theme="dark"] .checkout-review {
+  background: var(--cherry-panel);
+  border: 1px solid rgba(255, 183, 197, 0.16);
+}
+[data-theme="dark"] .checkout-review-check {
+  background: rgba(56, 193, 114, 0.2);
+  color: #8fe3b0;
+}
+[data-theme="dark"] .checkout-review p,
+[data-theme="dark"] .checkout-success p {
+  color: var(--text-dim);
+}
+[data-theme="dark"] .checkout-form-actions {
+  border-top-color: rgba(255, 183, 197, 0.16);
+}
+[data-theme="dark"] .checkout-button.primary {
+  background: var(--raspberry-coulis);
+  border-color: var(--raspberry-coulis);
+  color: #fff;
+}
+[data-theme="dark"] .checkout-button.primary:hover {
+  background: var(--raspberry-bright);
+  border-color: var(--raspberry-bright);
+}
+[data-theme="dark"] .checkout-button.secondary {
+  background: rgba(255, 183, 197, 0.06);
+  border-color: rgba(255, 183, 197, 0.24);
+  color: var(--text-main);
+}
+[data-theme="dark"] .checkout-button.secondary:hover {
+  background: rgba(255, 183, 197, 0.12);
+  border-color: rgba(255, 183, 197, 0.42);
+}
+[data-theme="dark"] .checkout-success a {
+  background: var(--raspberry-coulis);
+  color: #fff;
+}

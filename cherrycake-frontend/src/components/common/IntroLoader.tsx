@@ -152,7 +152,7 @@ export default function IntroLoader() {
       className={`cc-intro-overlay${phase === 'exiting' ? ' exiting' : ''}`}
       role="status"
       aria-live="polite"
-      aria-label="Loading Cherry Cake"
+      aria-label={t('intro.loadingAria', 'Loading Cherry Cake')}
     >
       <div className="cc-intro-petals" aria-hidden="true">
         <span className="cc-intro-petal p1" />
@@ -199,8 +199,8 @@ export default function IntroLoader() {
               <span className="cc-intro-timer-pill">
                 <span className="cc-intro-timer-dot" aria-hidden="true" />
                 {remainingSec > 0
-                  ? `~${formatClock(remainingSec)} DB warm-up`
-                  : `${formatClock(elapsedSec)} elapsed`}
+                  ? t('intro.dbWarmup', '~{time} DB warm-up', { time: formatClock(remainingSec) })
+                  : t('intro.elapsed', '{time} elapsed', { time: formatClock(elapsedSec) })}
               </span>
             )}
           </div>

@@ -403,7 +403,7 @@ function CatalogTab({ t, categories, products, canEdit, onChanged, onFlash }: Ca
               onChange={(event) => setCategoryOrder(event.target.value)}
             />
             <div className="admin-form-actions">
-              <Button type="submit" loading={busy}>
+              <Button type="submit" loading={busy} loadingLabel={t('common.loading', 'Loading...')}>
                 {t('common.save', 'Save')}
               </Button>
               {editingCategory && (
@@ -522,7 +522,7 @@ function CatalogTab({ t, categories, products, canEdit, onChanged, onFlash }: Ca
               />
             )}
             <div className="admin-form-actions">
-              <Button type="submit" loading={busy}>
+              <Button type="submit" loading={busy} loadingLabel={t('common.loading', 'Loading...')}>
                 {t('common.save', 'Save')}
               </Button>
               {editingProduct && (
@@ -714,6 +714,7 @@ function PricesTab({ t, products, regions, canEdit, onProduct, onFlash }: Prices
                         type="button"
                         variant="secondary"
                         loading={busy}
+                        loadingLabel={t('common.loading', 'Loading...')}
                         disabled={draft === undefined || draft === String(current.price)}
                         onClick={() => savePrice(product, current)}
                       >
@@ -858,7 +859,7 @@ function RegionsTab({ t, regions, canEdit, onChanged, onFlash }: RegionsTabProps
             </p>
           )}
           <div className="admin-form-actions">
-            <Button type="submit" loading={busy}>
+            <Button type="submit" loading={busy} loadingLabel={t('common.loading', 'Loading...')}>
               {t('common.save', 'Save')}
             </Button>
             <Button type="button" variant="secondary" onClick={() => setEditing(null)}>
@@ -1008,7 +1009,7 @@ function UsersTab({ t, users, canEdit, selfEmail, onChanged, onFlash }: UsersTab
             </p>
           )}
           <div className="admin-form-actions">
-            <Button type="submit" loading={busy}>
+            <Button type="submit" loading={busy} loadingLabel={t('common.loading', 'Loading...')}>
               {t('common.save', 'Save')}
             </Button>
           </div>

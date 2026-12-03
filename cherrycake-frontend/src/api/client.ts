@@ -1,5 +1,6 @@
 import axios from "axios";
 import { store, showToast } from "../store";
+import { getUIText } from "../i18n/translations";
 import { getClientId } from "../utils/clientId";
 import { getAuthToken } from "../utils/auth";
 
@@ -51,7 +52,10 @@ api.interceptors.response.use(
     }
 
     if (!error.config?.silent) {
-      const message = data?.message || "Cannot reach the server. Please try again.";
+      const lang = store.getState().language?.current || "en";
+      const message =
+        data?.message ||
+        getUIText(lang, "toast.serverUnreachable", "Cannot reach the server. Please try again.");
       store.dispatch(showToast(message));
     }
 

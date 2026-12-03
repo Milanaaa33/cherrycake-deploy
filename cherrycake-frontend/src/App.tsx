@@ -159,6 +159,7 @@ export default function App() {
       <Toast
         message={toast}
         type={toastType}
+        closeLabel={t('toast.close', 'Close notification')}
         onClose={() => dispatch(hideToast())}
       />
 
